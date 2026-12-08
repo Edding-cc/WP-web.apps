@@ -232,7 +232,7 @@
       "linear-gradient(140deg,rgba(var(--h-hc-rgb),.34),rgba(255,255,255,.06) 38%,rgba(var(--h-hp-rgb),.28)) border-box";
     return "html{color-scheme:dark}body{font-family:\"Segoe UI Variable Text\",\"Segoe UI\",system-ui,-apple-system,Roboto,sans-serif;" +
       "background:radial-gradient(900px 420px at 50% -180px,var(--h-hi2) 0%,transparent 70%),radial-gradient(700px 420px at 110% 105%,var(--h-hi3) 0%,transparent 60%)," + t.bg + ";background-attachment:fixed}" +
-      "header.top h1{font-weight:800;color:transparent;background:linear-gradient(180deg,#fff 0%,var(--h-ht) 35%,#a9acdf 55%,#e3e6ff 80%,#fff 100%);-webkit-background-clip:text;background-clip:text}" +
+      "header.top h1{padding-bottom:.15em;margin-bottom:-.15em;font-weight:800;color:transparent;background:linear-gradient(180deg,#fff 0%,var(--h-ht) 35%,#a9acdf 55%,#e3e6ff 80%,#fff 100%);-webkit-background-clip:text;background-clip:text}" +
       ".tool,.card{border:1px solid transparent;background:" + frame + ";box-shadow:0 18px 40px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}" +
       ".tool{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}" +
       ".tool .ic{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);color:#fff}" +
@@ -251,7 +251,7 @@
       ".tg{background:rgba(255,255,255,.14)}.tg[aria-pressed=\"true\"]{background:" + holo + ";box-shadow:0 0 14px -4px rgba(var(--h-hc-rgb),.8)}" +
       ".hint{background:rgba(var(--h-hc-rgb),.07);border:1px solid rgba(var(--h-hc-rgb),.14)}" +
       "#lbPanel{box-shadow:0 20px 60px -10px rgba(0,0,0,.8),0 0 40px -14px rgba(var(--h-hc-rgb),.6)}" +
-      "#lbPanel .lb-rank{color:transparent;background:linear-gradient(180deg,#fff,#ffe27a 60%,#c9961f);-webkit-background-clip:text;background-clip:text}";
+      "#lbPanel .lb-rank{display:inline-block;padding-bottom:.15em;margin-bottom:-.15em;color:transparent;background:linear-gradient(180deg,#fff,#ffe27a 60%,#c9961f);-webkit-background-clip:text;background-clip:text}";
   }
   function saveSettings() { store.set("settings", settings); }
   /* Seiten können eigene Farbregeln ergänzen: themeCss(function (t) { return "..."; }) */
