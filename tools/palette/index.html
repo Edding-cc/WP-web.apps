@@ -14,13 +14,13 @@
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Farbe &amp; Palette</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
-<div class="hint">Die Systemfarbe deines Handys kann eine Webseite nicht ändern. Hier wählst du die Akzentfarbe dieser Web-App und bekommst die passenden Farbtöne im Stil von Material You. Tippe auf einen Farbton, um den Hex-Wert zu kopieren.</div>
+<div class="hint">Wähle eine Farbe und bekomm die passenden Farbtöne im Stil von Material You. Tippe auf einen Farbton, um den Hex-Wert zu kopieren. Die Akzentfarbe der Apps selbst stellst du zentral auf der edding-Startseite ein.</div>
 <div class="card">
-  <h3>Akzentfarbe</h3>
+  <h3>Grundfarbe</h3>
   <div id="sw"></div>
   <div class="row" style="margin-top:12px">
     <input type="text" id="hex" class="mono" maxlength="7" aria-label="Hex-Wert" style="width:140px">
-    <button class="btn text" id="reset">Zurücksetzen</button>
+    <button class="btn text" id="reset">Aktuelle Akzentfarbe</button>
   </div>
 </div>
 <div class="card"><h3>Primär</h3><div class="tones" id="tP"></div></div>
@@ -47,8 +47,10 @@
     }
     $(sel).innerHTML = h;
   }
+  /* Erzeugt Farbtöne zu einer beliebigen Farbe; die Akzentfarbe der Apps wird zentral auf der edding-Startseite eingestellt */
+  var cur = window.UI ? UI.accent : "#1F3A5F";
   function draw() {
-    var c = settings.accent, h = "", i, bs;
+    var c = cur, h = "", i, bs;
     for (i = 0; i < PRESETS.length; i++) {
       h += '<button class="sw" style="background:' + PRESETS[i][1] + '" data-c="' + PRESETS[i][1] + '" title="' + PRESETS[i][0] + '" aria-label="' + PRESETS[i][0] + '" aria-pressed="' + (PRESETS[i][1].toLowerCase() === c.toLowerCase() ? "true" : "false") + '"></button>';
     }
@@ -56,7 +58,7 @@
     $("#hex").value = c.toUpperCase();
     tones("#tP", tonalPalette(c, 1)); tones("#tS", tonalPalette(c, 0.35)); tones("#tN", tonalPalette(c, 0.08));
   }
-  function set(c) { settings.accent = c; saveSettings(); draw(); }
+  function set(c) { cur = c; draw(); }
 
   $("#sw").onclick = function (e) { var b = closest(e.target, ".sw"); if (b) { set(b.getAttribute("data-c")); } };
   $("#hex").onchange = function (e) {
@@ -65,7 +67,7 @@
     if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) { set(v.length === 4 ? "#" + v.slice(1).replace(/(.)/g, "$1$1") : v); }
     else { toast("Ungültiger Hex-Wert"); draw(); }
   };
-  $("#reset").onclick = function () { set("#1F3A5F"); };
+  $("#reset").onclick = function () { set(window.UI ? UI.accent : "#1F3A5F"); };
   document.querySelector("main").onclick = function (e) {
     var t = closest(e.target, ".tone"); if (t) { copy(t.getAttribute("data-c").toUpperCase()); }
   };

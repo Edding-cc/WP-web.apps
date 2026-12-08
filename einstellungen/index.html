@@ -24,10 +24,8 @@
   <div id="lbSet"></div>
 </div>
 <div class="card">
-  <h3>Hell und dunkel</h3>
-  <div class="seg" id="themeSeg"><button data-v="light">Hell</button><button data-v="dark">Dunkel</button></div>
-  <div class="switch" style="margin-top:8px"><span>OLED-Schwarz im Dunkelmodus (reiner schwarzer Hintergrund)</span><button class="tg" id="oled" aria-pressed="false" aria-label="OLED-Schwarz"></button></div>
-  <p class="muted" style="font-size:14px;margin:4px 0 0">Gilt für die Designs Neutral und Metro, Holo ist immer dunkel. OLED-Schwarz gilt nur für Neutral. Die Akzentfarbe stellst du im Werkzeug <a href="../tools/palette/">Farbe &amp; Palette</a> ein.</p>
+  <h3>Farben</h3>
+  <p class="muted" style="font-size:14px;margin:0" id="palNote"></p>
 </div>
 <div class="card">
   <h3>Offline</h3>
@@ -47,17 +45,10 @@
   "use strict";
   UI.switcher($("#designSw"));
   LBC.settings($("#lbSet"));
-  function draw() {
-    var bs = $$("#themeSeg button"), i;
-    for (i = 0; i < bs.length; i++) { bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-v") === settings.theme ? "true" : "false"); }
-    $("#oled").setAttribute("aria-pressed", settings.oled ? "true" : "false");
-  }
-  draw();
-  $("#themeSeg").onclick = function (e) {
-    var b = closest(e.target, "button"); if (!b) { return; }
-    settings.theme = b.getAttribute("data-v"); saveSettings(); draw();
-  };
-  $("#oled").onclick = function () { settings.oled = !settings.oled; saveSettings(); draw(); };
+  /* Akzentfarbe und Hell/Dunkel gelten für alle Seiten und werden nur auf der edding-Startseite eingestellt */
+  $("#palNote").innerHTML = UI.onServer
+    ? 'Akzentfarbe, Hell/Dunkel und OLED-Schwarz stellst du für alle Seiten zentral auf der <a href="/">edding-Startseite</a> ein.'
+    : "Akzentfarbe und Hell/Dunkel werden zentral auf der edding-Startseite eingestellt. Hier gelten die Standardfarben.";
   function offDraw(o) {
     var t = {
       none: "Offline-Speicher wird von diesem Browser nicht unterstützt oder ist noch nicht eingerichtet. Öffne die Seite einmal mit Internetverbindung.",

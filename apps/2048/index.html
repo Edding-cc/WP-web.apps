@@ -35,7 +35,7 @@
 (function () {
   "use strict";
   var N = 4, st = store.get("g2048", null), prev = null, board = $("#b2"), best = store.get("g2048.best", 0);
-  var acHue = rgbToHsl(hexToRgb(settings.accent))[0];
+  var acHue = rgbToHsl(hexToRgb(getTheme().ac || "#1F3A5F"))[0];
 
   themeCss(function (t) { return "#b2{background:" + t.sf2 + "}#b2 .e{background:" + t.bd + "}"; });
 
@@ -93,7 +93,7 @@
   }
   function maxTile() { var m = 0; for (var i = 0; i < st.g.length; i++) { m = Math.max(m, st.g[i]); } return m; }
   function color(v) {
-    var k = Math.round(Math.log(v) / Math.LN2), l = settings.theme === "dark" ? 30 + Math.min(k, 11) * 3 : 82 - Math.min(k, 11) * 4.5;
+    var k = Math.round(Math.log(v) / Math.LN2), l = getTheme().dark ? 30 + Math.min(k, 11) * 3 : 82 - Math.min(k, 11) * 4.5;
     return hslToHex((acHue + (k - 1) * 28) % 360, 55, l);
   }
   function render(pops) {

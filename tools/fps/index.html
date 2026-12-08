@@ -105,7 +105,7 @@
     var max = Math.max.apply(null, deltas.concat([med * 3])), T = getTheme();
     ctx.strokeStyle = T.bd; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, hh - med / max * hh); ctx.lineTo(w, hh - med / max * hh); ctx.stroke();
-    ctx.strokeStyle = T.dark ? "#ffffff" : settings.accent; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = T.dark ? "#ffffff" : T.ac; ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (k = 0; k < deltas.length; k++) {
       var x = k / 239 * w, y = hh - deltas[k] / max * hh;

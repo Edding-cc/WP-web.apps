@@ -133,3 +133,12 @@ canvas.chart { width: 100%; height: 120px; display: block; border-radius: 12px; 
 .flex > .grow { -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; }
 .flex > * + * { margin-left: 8px; }
 .timebig { font-size: 56px; font-weight: 700; line-height: 1.1; font-family: Consolas, "Courier New", monospace; text-align: center; margin: 8px 0; }
+
+/* Eindrücken beim Drücken (alle Designs). transform statt scale-Eigenschaft, damit es auch im IE11 wirkt. */
+.btn, .tool, .seg button, .chips button, .ui-switch button, .iconbtn, .ctl button, .keys button, .sw, .tone, .tg, .pos-grid button {
+  -webkit-transition: -webkit-transform .12s ease-out; transition: transform .12s ease-out, background-color .2s, color .2s, box-shadow .2s, border-color .2s;
+}
+.btn:active, .seg button:active, .chips button:active, .ui-switch button:active, .iconbtn:active, .ctl button:active, .keys button:active,
+.sw:active, .tone:active, .tg:active, .pos-grid button:active { -webkit-transform: scale(.94); -ms-transform: scale(.94); transform: scale(.94); }
+.tool:active { -webkit-transform: scale(.98); -ms-transform: scale(.98); transform: scale(.98); }
+.btn:disabled:active { -webkit-transform: none; -ms-transform: none; transform: none; }
