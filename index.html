@@ -6,14 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Windows Phone 8.1 Web Apps</title>
+<script src="assets/design.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <script>var ROOT="";</script>
 <script src="assets/common.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1 class="brand">Windows Phone 8.1 Web Apps</h1><a class="iconbtn" href="einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<header class="top"><div class="wrap"><a class="iconbtn" id="homeBtn" href="/" aria-label="Zurück zur edding-Startseite" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1 class="brand">Windows Phone 8.1 Web Apps</h1><a class="iconbtn" href="einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
-<p class="sub">Werkzeuge, Alltagshelfer und Spiele, direkt im Browser</p>
+<div class="areas" id="areas" role="tablist" aria-label="Bereiche">
+<a href="?bereich=tools" data-a="tools" role="tab">Tools &amp; Nützliches</a><a href="?bereich=spiele" data-a="spiele" role="tab">Unterhaltung &amp; Spiele</a>
+</div>
+<p class="sub" id="areaSub">Werkzeuge, Alltagshelfer und Spiele, direkt im Browser</p>
 <input class="search" id="q" type="search" placeholder="Suchen …" aria-label="Apps durchsuchen">
 <div id="toolList">
 <div class="home-group"><h2>Werkzeuge</h2>
@@ -82,12 +86,14 @@
 <!--/apps-->
 </div>
 <p class="muted" id="noHit" hidden>Kein Werkzeug gefunden.</p>
+<div id="nopeBox">
 <h2>Nicht enthalten</h2>
 <div class="card"><ul class="nope">
 <li><b>Akku, Sensoren, Taschenlampe (Blitz), Wach halten, Vibration, Verbundene Geräte (Kamera, Mikrofon, USB, Bluetooth, Seriell)</b>: Der Browser des Windows Phones bietet diese Schnittstellen nicht.</li>
 <li><b>Transkription</b>: Braucht WebAssembly und WebGPU, die der Browser des Windows Phones nicht kennt.</li>
 <li><b>Netzwerkscan</b>: Browser können keine rohen Netzwerkverbindungen öffnen.</li>
 </ul></div>
+</div>
 <h2>Startbildschirm-Symbol</h2>
 <div class="card">
 <p class="muted" style="font-size:14px;margin:0 0 10px">Zeigt das Symbol groß, bündig oben, links und rechts. Antippen schließt es wieder. Lass es angezeigt und füge die Seite dann im Browsermenü zum Startbildschirm hinzu, damit die Kachel das Symbol zeigt. Die Farbe folgt deiner Akzentfarbe.</p>
@@ -106,17 +112,58 @@
 <div class="toast" id="toast" role="status"><span></span></div>
 <script>
 (function () {
-  var list = $$("#toolList .tool"), groups = $$("#toolList .home-group");
-  $("#q").oninput = function () {
-    var q = this.value.replace(/^\s+|\s+$/g, "").toLowerCase(), n = 0, i, hit;
-    for (i = 0; i < list.length; i++) {
-      hit = !q || list[i].textContent.toLowerCase().indexOf(q) >= 0;
-      list[i].style.display = hit ? "" : "none";
+  /* Auf dem edding-Server führt der Pfeil oben links zurück zur Startseite */
+  if (window.UI && UI.onServer) { $("#homeBtn").style.display = ""; }
+  var list = $$("#toolList .tool"), groups = $$("#toolList .home-group"), i;
+  /* Zwei Bereiche: Tools & Nützliches, Unterhaltung & Spiele. Gewählt über ?bereich=… (z. B. von der
+     edding-Startseite), sonst der zuletzt benutzte. Beim Suchen werden beide Bereiche durchsucht. */
+  var AREAS = {
+    tools: "Werkzeuge, Rechner und Helfer für den Alltag, direkt im Browser",
+    spiele: "Spiele und Unterhaltung, viele mit Ranglisten auf dem edding-Server"
+  };
+  var GAMES = { "Spiele": 1, "Unterhaltung": 1 };
+  for (i = 0; i < groups.length; i++) {
+    var h = groups[i].getElementsByTagName("h2")[0];
+    groups[i].setAttribute("data-area", h && GAMES[h.textContent] ? "spiele" : "tools");
+  }
+  var m = /[?&]bereich=([a-z]+)/.exec(location.search), area = m && AREAS[m[1]] ? m[1] : store.get("area", "tools");
+  if (!AREAS[area]) { area = "tools"; }
+  var tabs = $$("#areas a");
+  function filter() {
+    var q = $("#q").value.replace(/^\s+|\s+$/g, "").toLowerCase(), n = 0, j, hit, g;
+    for (j = 0; j < list.length; j++) {
+      g = closest(list[j], ".home-group");
+      hit = q ? list[j].textContent.toLowerCase().indexOf(q) >= 0 : (g && g.getAttribute("data-area") === area);
+      list[j].style.display = hit ? "" : "none";
       if (hit) { n++; }
     }
-    for (i = 0; i < groups.length; i++) { groups[i].style.display = $$(".tool", groups[i]).filter(function (a) { return a.style.display !== "none"; }).length ? "" : "none"; }
+    for (j = 0; j < groups.length; j++) { groups[j].style.display = $$(".tool", groups[j]).filter(function (a) { return a.style.display !== "none"; }).length ? "" : "none"; }
     $("#noHit").hidden = n > 0;
+    $("#noHit").style.display = n > 0 ? "none" : "";
+  }
+  function setArea(a, push) {
+    area = a; store.set("area", a);
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k].getAttribute("data-a") === a;
+      tabs[k].className = on ? "on" : ""; tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    // Metro-Pivot auf schmalen Bildschirmen: gewählten Bereich an den Anfang rollen
+    var box = $("#areas"), cur = $('#areas a[data-a="' + a + '"]');
+    box.scrollLeft = cur ? cur.offsetLeft - box.offsetLeft : 0;
+    $("#areaSub").innerHTML = AREAS[a];
+    $("#nopeBox").style.display = a === "tools" ? "" : "none";
+    if (push && history.replaceState) { try { history.replaceState(null, "", "?bereich=" + a); } catch (e) {} }
+    filter();
+  }
+  $("#areas").onclick = function (e) {
+    e = e || window.event;
+    var t = closest(e.target || e.srcElement, "a");
+    if (!t || !t.getAttribute("data-a")) { return; }
+    if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
+    setArea(t.getAttribute("data-a"), true);
   };
+  $("#q").oninput = filter;
+  setArea(area, false);
   var ov = $("#iconOv");
   $("#iconBtn").onclick = function () { ov.className = "show"; };
   ov.onclick = function () { ov.className = ""; };

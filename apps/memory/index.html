@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Memory · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #mg { font-size: 0; -ms-touch-action: manipulation; touch-action: manipulation; }
@@ -15,6 +16,7 @@
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Memory</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -117,6 +119,7 @@
       var b = best[pairs], rec = !b || moves < b.m || (moves === b.m && t < b.t);
       if (rec) { best[pairs] = { m: moves, t: t }; store.set("mem.best", best); }
       $("#mMsg").textContent = "Geschafft: " + moves + " Züge in " + t + " s" + (rec ? " – Rekord!" : "");
+      if (window.LBC) { LBC.submit("memory." + pairs, moves, t, "Memory", pairs * 2 + " Karten"); }
     }
   }
   $("#mg").onclick = function (e) { var k = closest(e.target, ".k"); if (k) { flip(parseInt(k.getAttribute("data-i"), 10)); } };

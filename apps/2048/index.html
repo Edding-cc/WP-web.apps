@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>2048 · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #b2 { border-radius: 12px; }
@@ -16,6 +17,7 @@
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>2048</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -33,7 +35,7 @@
 (function () {
   "use strict";
   var N = 4, st = store.get("g2048", null), prev = null, board = $("#b2"), best = store.get("g2048.best", 0);
-  var acHue = rgbToHsl(hexToRgb(settings.accent))[0];
+  var acHue = rgbToHsl(hexToRgb(getTheme().ac || "#1F3A5F"))[0];
 
   themeCss(function (t) { return "#b2{background:" + t.sf2 + "}#b2 .e{background:" + t.bd + "}"; });
 
@@ -77,7 +79,7 @@
     if (st.s > best) { best = st.s; store.set("g2048.best", best); }
     var msg = "";
     if (!st.won && maxTile() >= 2048) { st.won = true; msg = "2048 erreicht! Du kannst weiterspielen."; }
-    if (!canMove(g)) { msg = "Keine Züge mehr. Endstand: " + st.s; }
+    if (!canMove(g)) { msg = "Keine Züge mehr. Endstand: " + st.s; if (window.LBC) { LBC.submit("2048", st.s, null, "2048", ""); } }
     $("#gMsg").textContent = msg;
     save(); render(pops);
   }
@@ -91,7 +93,7 @@
   }
   function maxTile() { var m = 0; for (var i = 0; i < st.g.length; i++) { m = Math.max(m, st.g[i]); } return m; }
   function color(v) {
-    var k = Math.round(Math.log(v) / Math.LN2), l = settings.theme === "dark" ? 30 + Math.min(k, 11) * 3 : 82 - Math.min(k, 11) * 4.5;
+    var k = Math.round(Math.log(v) / Math.LN2), l = getTheme().dark ? 30 + Math.min(k, 11) * 3 : 82 - Math.min(k, 11) * 4.5;
     return hslToHex((acHue + (k - 1) * 28) % 360, 55, l);
   }
   function render(pops) {
