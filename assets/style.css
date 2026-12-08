@@ -145,3 +145,10 @@ canvas.chart { width: 100%; height: 120px; display: block; border-radius: 12px; 
 
 /* Holo-Grundfarben als Rückfall, falls design.js (noch) fehlt; design.js überschreibt sie am <html> */
 :root{--h-hc:#7cf7ff;--h-hp:#ff7ad9;--h-hg:#ffe27a;--h-hv:#8a7dff;--h-hv2:#c9b8ff;--h-hp2:#ff9ee4;--h-hl:#9cf9ff;--h-hi:#120f2b;--h-hi2:#2a2468;--h-hi3:#1d1a4a;--h-hs:#1b1740;--h-hs2:#262158;--h-hs3:#221d4c;--h-hs4:#17133a;--h-hb:#36306e;--h-hsoft:#2f2a6e;--h-hcard:#2b2570;--h-ht:#eef0ff;--h-ht2:#d9dbff;--h-hm:#a5a8d6;--h-hf:#7c7eb3;--h-tt1:#2449c9;--h-tg1:#5aa2ff;--h-tt2:#5a3d0a;--h-tg2:#ffd257;--h-tt3:#8f1569;--h-tg3:#ff6fd0;--h-tt4:#11663f;--h-tg4:#45e59a;--h-tt5:#0f5e6b;--h-tg5:#4fe3f0;--h-tt6:#4a24a8;--h-tg6:#a88bff;--h-l1:#5b3dff;--h-l2:#ff3fb8;--h-l3:#1fd6e6;--h-hc-rgb:124,247,255;--h-hp-rgb:255,122,217;--h-hg-rgb:255,226,122;--h-hv-rgb:138,125,255;--h-hi-rgb:18,15,43;--h-hm-rgb:165,168,214;--h-hs-rgb:27,23,64}
+
+/* Bereiche auf der Startseite: Tools & Nützliches | Unterhaltung & Spiele (Farben: common.js) */
+.areas { display: -ms-flexbox; display: flex; margin: 4px 0 6px; overflow: hidden; }
+.areas a { -ms-flex: 1 1 0px; flex: 1 1 0; text-align: center; white-space: nowrap; padding: 11px 10px; margin-right: 8px; border-radius: 16px; border: 1px solid; text-decoration: none; font-weight: 600;
+  -webkit-transition: -webkit-transform .12s ease-out; transition: transform .12s ease-out, background-color .2s, color .2s; }
+.areas a:last-child { margin-right: 0; }
+.areas a:active { -webkit-transform: scale(.94); -ms-transform: scale(.94); transform: scale(.94); }
