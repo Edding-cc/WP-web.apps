@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Code knacken · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #kRows { -ms-user-select: none; user-select: none; }
@@ -26,6 +27,7 @@ html.fs #kPal button { width: 40px; height: 40px; margin-bottom: 4px; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Code knacken</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -131,6 +133,7 @@ html.fs #kPal button { width: 40px; height: 40px; margin-bottom: 4px; }
       over = true; st.wins++; if (!pos && (!st.best || rows.length < st.best)) { st.best = rows.length; }
       store.set("code.stats", st);
       $("#kMsg").textContent = "Geknackt in " + rows.length + (rows.length === 1 ? " Zug!" : " Zügen!");
+      if (!pos && window.LBC) { LBC.submit("codeknacken." + (rep ? 1 : 0), rows.length, null, "Code knacken", rep ? "Farben doppelt erlaubt" : "ohne doppelte Farben"); }
     } else if (rows.length >= TRIES) {
       over = true; $("#kMsg").textContent = "Leider nicht geknackt – so lautete der Code:";
     }

@@ -6,12 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Mauerbrecher · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #cv { display: block; border-radius: 12px; -ms-touch-action: none; touch-action: none; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Mauerbrecher</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -99,7 +101,7 @@
   }
   function lose() {
     lives--;
-    if (lives <= 0) { state = "over"; msg = "Spiel vorbei – " + score + " Punkte"; }
+    if (lives <= 0) { state = "over"; msg = "Spiel vorbei – " + score + " Punkte"; if (window.LBC) { LBC.submit("mauerbrecher", score, null, "Mauerbrecher", ""); } }
     else { stick(); state = "ready"; msg = "Noch " + lives + " Leben – tippe zum Abschießen"; }
     hud();
   }

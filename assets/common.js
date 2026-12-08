@@ -126,21 +126,34 @@
   var extraCss = [];
   settings.theme = settings.theme === "light" ? "light" : "dark";
   function isDark() { return settings.theme === "dark"; }
+  /* Design (Holo, Neutral, Metro) wählt assets/design.js. Hell/Dunkel und Akzentfarbe gelten für Neutral und Metro,
+     Holo hat feste Farben. Spiele lesen die Farben über getTheme(), passen sich also automatisch an. */
+  var DESIGN = w.UI ? w.UI.design : "neutral";
   function applyTheme() {
-    var dark = isDark(), t;
-    if (dark) {
+    var dark = isDark() || DESIGN === "holo", t, ac;
+    if (DESIGN === "holo") {
+      t = { bg: "#120f2b", sf: "#1b1740", sf2: "#262158", tx: "#eef0ff", mu: "#a5a8d6", bd: "#36306e", ok: "#5ef0a0", err: "#ff8fa8" };
+    } else if (DESIGN === "metro") {
+      t = dark ? { bg: "#000000", sf: "#000000", sf2: "#1f1f1f", tx: "#ffffff", mu: "#a6a6a6", bd: "#4d4d4d", ok: "#60a917", err: "#e51400" }
+               : { bg: "#ffffff", sf: "#ffffff", sf2: "#f0f0f0", tx: "#000000", mu: "#666666", bd: "#b3b3b3", ok: "#008a00", err: "#e51400" };
+    } else if (dark) {
       t = { bg: "#111316", sf: "#1b1e22", sf2: "#24282d", tx: "#e6e8eb", mu: "#9aa1aa", bd: "#30353b", ok: "#7bc47f", err: "#f08a80" };
       if (settings.oled) { t.bg = "#000000"; t.sf = "#0b0b0c"; t.sf2 = "#151618"; t.bd = "#26292d"; }
     } else {
       t = { bg: "#f5f6f8", sf: "#ffffff", sf2: "#eef0f3", tx: "#1a1c1f", mu: "#5d636b", bd: "#dde1e6", ok: "#2E7D32", err: "#C0362C" };
     }
-    var ac = settings.accent;
-    if (dark && luminance(ac) < 0.18) { var hs = rgbToHsl(hexToRgb(ac)); ac = hslToHex(hs[0], Math.min(hs[1], 70), 72); }
+    if (DESIGN === "holo") { ac = "#7cf7ff"; }
+    else if (DESIGN === "metro") { ac = settings.accent.toUpperCase() === "#1F3A5F" ? "#1BA1E2" : settings.accent; }
+    else {
+      ac = settings.accent;
+      if (dark && luminance(ac) < 0.18) { var hs = rgbToHsl(hexToRgb(ac)); ac = hslToHex(hs[0], Math.min(hs[1], 70), 72); }
+    }
     t.ac = ac;
     t.onac = luminance(ac) > 0.4 ? "#111111" : "#ffffff";
-    t.acs = mix(ac, t.bg, dark ? 0.30 : 0.14);
-    t.link = dark ? mix(ac, "#ffffff", 0.45) : ac;
+    t.acs = DESIGN === "metro" ? t.sf2 : DESIGN === "holo" ? "#2f2a6e" : mix(ac, t.bg, dark ? 0.30 : 0.14);
+    t.link = DESIGN === "holo" ? "#9cf9ff" : dark ? mix(ac, "#ffffff", 0.45) : ac;
     t.dark = dark;
+    t.design = DESIGN;
     T = t;
     var css =
       "body{background:" + t.bg + ";color:" + t.tx + "}" +
@@ -179,11 +192,81 @@
       ".ok{color:" + t.ok + "}.bg-sf2{background:" + t.sf2 + "}.bg-acs{background:" + t.acs + "}" +
       "body.alarm{background:" + t.ac + "}" +
       "#fsExit{background:" + t.sf2 + ";color:" + t.tx + ";box-shadow:0 0 0 1px " + t.bd + "}" + FS_CSS;
+    css += switchCss(t) + (DESIGN === "metro" ? metroCss(t) : DESIGN === "holo" ? holoCss(t) : "");
     for (var xi = 0; xi < extraCss.length; xi++) { css += extraCss[xi](t); }
     var el = d.getElementById("themecss");
     if (!el) { el = d.createElement("style"); el.id = "themecss"; d.getElementsByTagName("head")[0].appendChild(el); }
     if (el.styleSheet) { el.styleSheet.cssText = css; } else { el.textContent = css; }
-    var m = $('meta[name="theme-color"]'); if (m) { m.setAttribute("content", settings.accent); }
+    var m = $('meta[name="theme-color"]'); if (m) { m.setAttribute("content", DESIGN === "neutral" ? settings.accent : t.bg); }
+  }
+  /* Design-Umschalter (design.js) und Ranglisten-Fenster (rangliste.js) */
+  function switchCss(t) {
+    return ".ui-switch{display:inline-block;white-space:nowrap;border:1px solid " + t.bd + ";border-radius:999px;overflow:hidden;background:" + t.sf + "}" +
+      ".ui-switch button{border:0;background:none;padding:8px 14px;min-height:40px;color:" + t.tx + ";cursor:pointer}" +
+      ".ui-switch button[aria-pressed=\"true\"]{background:" + t.acs + ";font-weight:600}" +
+      ".ui-std{color:" + t.mu + ";font-size:13px;font-weight:400}.ui-switch button[aria-pressed=\"true\"] .ui-std{color:" + t.tx + "}" +
+      ".ui-note{font-size:14px;color:" + t.mu + ";margin:10px 0 0}#lbPanel .lb-x{color:" + t.tx + "}" +
+      ".switch input[type=checkbox]{width:22px;height:22px;-ms-flex:0 0 22px;flex:0 0 22px}";
+  }
+  /* Metro (Windows Phone 8.1): eckig, flach, Segoe in dünnen Schnitten. Muss im IE11 laufen. */
+  function metroCss(t) {
+    var sq = "button,input,select,textarea,.card,.tool,.hint,.badge,.search,.seg,.ic,.stats>div,.result,.calc-display,.toast span,.keys button,.chips button,.ctl button,.tone,.cb,canvas.chart";
+    var inBg = t.dark ? "#d9d9d9" : "#ffffff";
+    return sq.replace(/,/g, "{border-radius:0}") + "{border-radius:0}" + ".iconbtn{border-radius:50%}" +
+      "body{font-family:\"Segoe UI\",\"Segoe WP\",Tahoma,sans-serif}" +
+      "header.top h1{font-family:\"Segoe UI Light\",\"Segoe WP Light\",\"Segoe UI\",sans-serif;font-weight:300;font-size:30px;text-transform:lowercase}" +
+      "header.top h1.brand{font-size:22px}" +
+      "h2{font-family:\"Segoe UI Light\",\"Segoe WP Light\",\"Segoe UI\",sans-serif;font-weight:300;font-size:24px;text-transform:lowercase;color:" + t.tx + ";letter-spacing:0}" +
+      ".card{border:0;background:" + t.sf2 + "}.card h3{font-weight:400;font-size:19px}" +
+      ".btn,.btn.tonal,.btn.text{background:transparent;color:" + t.tx + ";border:2px solid " + t.tx + ";padding:8px 18px}" +
+      ".btn.text{border-color:transparent}.btn:active,.btn.tonal:active{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + "}" +
+      ".btn.danger{background:transparent;border-color:" + t.err + ";color:" + t.err + "}" +
+      ".search,input[type=text],input[type=url],input[type=search],input[type=number],input[type=tel],input[type=password],select,textarea{background:" + inBg + ";color:#000;border:2px solid " + (t.dark ? inBg : "#999999") + "}" +
+      ".search:focus,input:focus,select:focus,textarea:focus{background:#fff;border-color:" + t.ac + "}" +
+      ".seg{border:0;background:none;overflow:visible}.seg button{border:2px solid " + t.tx + ";margin:0 8px 8px 0;text-transform:lowercase}" +
+      ".seg button[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + ";font-weight:400}" +
+      ".tg{border-radius:0;background:transparent;border:2px solid " + t.tx + ";width:50px;height:24px;-ms-flex:0 0 50px;flex:0 0 50px}" +
+      ".tg:after{border-radius:0;top:2px;left:2px;width:12px;height:16px;background:" + t.tx + "}" +
+      ".tg[aria-pressed=\"true\"]{background:" + t.ac + "}.tg[aria-pressed=\"true\"]:after{left:32px}" +
+      ".hint{background:none;border-left:3px solid " + t.ac + ";padding:6px 12px}" +
+      ".ui-switch{border:0;background:none;overflow:visible;white-space:normal}.ui-switch button{border:2px solid " + t.tx + ";margin:0 8px 8px 0;text-transform:lowercase}" +
+      ".ui-switch button[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + ";font-weight:400}.ui-std{display:none}" +
+      "#lbPanel{background:" + t.ac + ";color:" + t.onac + "}#lbPanel .btn{border-color:" + t.onac + ";color:" + t.onac + "}#lbPanel .lb-x{color:" + t.onac + "}" +
+      /* Startseite: Kacheln (float statt Grid für IE11) */
+      ".home-group:after{content:\"\";display:block;clear:both}.home-group h2{clear:both}" +
+      ".home-group .tool{display:block;position:relative;float:left;width:48%;width:calc(50% - 8px);height:0;padding:0 0 48%;padding:0 0 calc(50% - 8px);margin:0 8px 8px 0;border:0;background:" + t.ac + ";color:" + t.onac + "}" +
+      ".home-group .tool:active{-ms-transform:scale(.96);transform:scale(.96)}" +
+      ".home-group .tool .ic{position:absolute;left:10px;top:10px;width:auto;height:auto;margin:0;background:none;color:" + t.onac + ";display:block}" +
+      ".home-group .tool .ic svg{width:32px;height:32px}" +
+      ".home-group .tool .tx{position:absolute;left:10px;right:10px;bottom:8px}.home-group .tool b{font-weight:400;font-size:15px;line-height:1.2}.home-group .tool .d{display:none}" +
+      "@media (min-width:560px){.home-group .tool{width:23%;width:calc(25% - 8px);padding-bottom:23%;padding-bottom:calc(25% - 8px)}}";
+  }
+  /* Holo: Tintenblau, Glas, Regenbogen-Licht. Nur in neuen Browsern (design.js erlaubt es dem IE11 nicht). */
+  function holoCss(t) {
+    var holo = "linear-gradient(100deg,#7cf7ff,#c9b8ff 50%,#ff9ee4)";
+    var frame = "linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)) padding-box,linear-gradient(" + t.sf + "," + t.sf + ") padding-box," +
+      "linear-gradient(140deg,rgba(124,247,255,.34),rgba(255,255,255,.06) 38%,rgba(255,122,217,.28)) border-box";
+    return "html{color-scheme:dark}body{font-family:\"Segoe UI Variable Text\",\"Segoe UI\",system-ui,-apple-system,Roboto,sans-serif;" +
+      "background:radial-gradient(900px 420px at 50% -180px,#2a2468 0%,transparent 70%),radial-gradient(700px 420px at 110% 105%,#1d1a4a 0%,transparent 60%)," + t.bg + ";background-attachment:fixed}" +
+      "header.top h1{font-weight:800;color:transparent;background:linear-gradient(180deg,#fff 0%,#eef0ff 35%,#a9acdf 55%,#e3e6ff 80%,#fff 100%);-webkit-background-clip:text;background-clip:text}" +
+      ".tool,.card{border:1px solid transparent;background:" + frame + ";box-shadow:0 18px 40px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}" +
+      ".tool{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.tool:active{transform:scale(.985)}" +
+      ".tool .ic{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);color:#fff}" +
+      ".tool .ic svg{filter:drop-shadow(0 0 5px rgba(124,247,255,.55))}" +
+      "@media (hover:hover){.tool:hover{transform:translateY(-2px);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02)) padding-box,linear-gradient(" + t.sf + "," + t.sf + ") padding-box,linear-gradient(120deg,#7cf7ff,#ff7ad9 40%,#ffe27a 70%,#8a7dff) border-box;" +
+      "box-shadow:0 22px 44px -26px rgba(124,247,255,.55),0 0 30px -12px rgba(255,122,217,.5)}.btn:hover{filter:brightness(1.08)}.iconbtn:hover{background:rgba(255,255,255,.08)}}" +
+      ".btn{background:" + holo + ";color:#120f2b;box-shadow:0 0 18px -8px rgba(124,247,255,.7)}.btn:active{transform:scale(.97)}" +
+      ".btn.tonal{background:rgba(255,255,255,.07);color:" + t.tx + ";box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.btn.text{box-shadow:none}" +
+      ".btn.danger{background:linear-gradient(100deg,#ff6b8b,#ff9ee4);color:#2a0716}" +
+      ".search,input[type=text],input[type=url],input[type=search],input[type=number],input[type=tel],input[type=password],select,textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}" +
+      ".search:focus,input:focus,select:focus,textarea:focus{border-color:#7cf7ff;box-shadow:0 0 0 3px rgba(124,247,255,.18)}select option{background:" + t.sf + "}" +
+      ".seg,.ui-switch{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}.ui-switch{padding:4px}.ui-switch button{border-radius:999px}" +
+      ".seg button[aria-pressed=\"true\"],.ui-switch button[aria-pressed=\"true\"],.chips button[aria-pressed=\"true\"]{background:" + holo + ";color:#120f2b;border-color:transparent}" +
+      ".ui-switch button[aria-pressed=\"true\"] .ui-std{color:#120f2b}" +
+      ".tg{background:rgba(255,255,255,.14)}.tg[aria-pressed=\"true\"]{background:" + holo + ";box-shadow:0 0 14px -4px rgba(124,247,255,.8)}" +
+      ".hint{background:rgba(124,247,255,.07);border:1px solid rgba(124,247,255,.14)}" +
+      "#lbPanel{box-shadow:0 20px 60px -10px rgba(0,0,0,.8),0 0 40px -14px rgba(124,247,255,.6)}" +
+      "#lbPanel .lb-rank{color:transparent;background:linear-gradient(180deg,#fff,#ffe27a 60%,#c9961f);-webkit-background-clip:text;background-clip:text}";
   }
   function saveSettings() { store.set("settings", settings); applyTheme(); }
   /* Seiten können eigene Farbregeln ergänzen: themeCss(function (t) { return "..."; }) */

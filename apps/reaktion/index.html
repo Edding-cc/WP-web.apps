@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Reaktionstest · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #rPad { height: 280px; border-radius: 16px; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; text-align: center; cursor: pointer; padding: 16px; -ms-user-select: none; user-select: none; margin-bottom: 12px; }
@@ -17,6 +18,7 @@
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Reaktionstest</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -75,6 +77,7 @@
         var a = avg();
         if (!rec.avg || a < rec.avg) { rec.avg = a; toast("Neuer Bestwert!"); }
         show("", a + " ms", "Schnitt aus " + ROUNDS + " Versuchen – tippe für eine neue Serie");
+        if (window.LBC) { LBC.submit("reaktion", a, null, "Reaktionstest", "Schnitt aus 5"); }
       } else {
         show("", ms + " ms", "Versuch " + tries.length + " von " + ROUNDS + " – tippe für den nächsten");
       }

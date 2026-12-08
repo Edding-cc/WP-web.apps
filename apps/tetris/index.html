@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Tetris · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #tWrap { display: -ms-flexbox; display: flex; -ms-flex-pack: center; justify-content: center; -ms-flex-align: start; align-items: flex-start; margin-bottom: 10px; }
@@ -16,6 +17,7 @@
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Tetris</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -129,6 +131,7 @@
   function gameOver() {
     running = false; over = true; clearTimeout(timer); stats(); draw();
     $("#tStart").textContent = "Neues Spiel";
+    if (window.LBC) { LBC.submit("tetris", score, null, "Tetris", ""); }
   }
   function block(c, x, y, s, col, alpha) {
     c.globalAlpha = alpha || 1; c.fillStyle = col; c.fillRect(x * s + 1, y * s + 1, s - 2, s - 2); c.globalAlpha = 1;

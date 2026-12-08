@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Fünf Würfel · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #fd { text-align: center; font-size: 0; margin: 4px 0 6px; -ms-user-select: none; user-select: none; }
@@ -28,6 +29,7 @@ html.fs .card { padding: 4px 10px !important; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Fünf Würfel</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -131,7 +133,7 @@ html.fs .card { padding: 4px 10px !important; }
     var t = [], p, m = 0, msg;
     G.over = true;
     for (p = 0; p < G.n; p++) { t.push(total(G.sheets[p])); if (t[p] > best) { best = t[p]; store.set("five.best", best); } m = Math.max(m, t[p]); }
-    if (G.n === 1) { msg = "Spielende: " + t[0] + " Punkte"; }
+    if (G.n === 1) { msg = "Spielende: " + t[0] + " Punkte"; if (window.LBC) { LBC.submit("fuenfwuerfel", t[0], null, "Fünf Würfel", ""); } }
     else if (t[0] === t[1]) { msg = "Unentschieden mit " + t[0] + " Punkten"; }
     else { msg = "Spieler " + (t[0] > t[1] ? 1 : 2) + " gewinnt mit " + m + " Punkten"; }
     $("#fMsg").textContent = msg;
