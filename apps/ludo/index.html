@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Mensch ärgere dich nicht · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+#luBoard { position: relative; margin: 0 auto 10px; border-radius: 14px; -ms-touch-action: manipulation; touch-action: manipulation; }
+.lu-f { position: absolute; box-sizing: border-box; border: 2px solid; border-radius: 50%; }
+.lu-f.home { background: transparent; border-style: dashed; }
+.lu-pc { position: absolute; border-radius: 50%; text-align: center; color: #fff; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,.4); z-index: 2; }
+.lu-pc.can { cursor: pointer; } .lu-pc.lm { outline: 2px solid rgba(255,255,255,.8); }
+.lu-die { position: absolute; text-align: center; border-radius: 8px; font-family: "Segoe UI Symbol", sans-serif; z-index: 1; }
+.lu-row { text-align: center; margin-bottom: 8px; } .lu-row select { width: auto; display: inline-block; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Mensch ärgere dich nicht</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="mp"></div>
+  <p class="msg center" id="luMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600;text-align:center"></p>
+  <div id="luBoard" aria-label="Spielbrett"></div>
+  <div class="lu-row" id="luCountRow"><label for="luCount" id="luCountLbl">Gegner</label><select id="luCount"></select></div>
+  <div class="ctl c2"><button id="luRoll" class="ac">Würfeln</button><button id="luNew">Neues Spiel</button></div>
+  <p class="muted center" style="font-size:14px;text-align:center" id="luWins"></p>
+  <p class="muted help" style="font-size:14px">Würfeln (Taste, Würfel in der Mitte oder Leertaste), dann eine leuchtende Figur antippen. Mit einer 6 kommt eine Figur aufs Startfeld und du würfelst noch einmal. Ohne Figur auf dem Feld hast du drei Versuche. Wer auf einer gegnerischen Figur landet, schickt sie zurück. Im Haus wird nicht übersprungen. Wer zuerst alle vier Figuren im Haus hat, gewinnt.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="ludo.js"></script>
+</body>
+</html>

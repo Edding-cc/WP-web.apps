@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Backgammon · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+#bgBoard { margin: 0 auto 10px; -ms-touch-action: manipulation; touch-action: manipulation; }
+#bgCv { display: block; border-radius: 10px; cursor: pointer; }
+.ctl.c3 button { width: 31.33%; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Backgammon</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="mp"></div>
+  <div class="stats"><div><b id="bgA">0</b><span id="bgAl">Du</span></div><div><b id="bgB">0</b><span id="bgBl">Gerät</span></div></div>
+  <p class="msg center" id="bgMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600;text-align:center"></p>
+  <div id="bgBoard"><canvas id="bgCv" aria-label="Backgammon-Brett"></canvas></div>
+  <div class="ctl c3"><button id="bgRoll" class="ac">Würfeln</button><button id="bgUndo">Rückgängig</button><button id="bgDone">Zug beenden</button></div>
+  <div class="ctl c2"><button id="bgNew">Neues Spiel</button><button id="bgReset" class="tonal">Punkte löschen</button></div>
+  <p class="muted help" style="font-size:14px">Würfeln, dann einen Punkt mit eigenen Steinen antippen (mögliche Startpunkte sind umrandet) und das Ziel wählen. Gibt es nur ein Ziel, wird gleich gezogen. Steine auf der Bar (Mitte) müssen zuerst wieder einsteigen. Sind alle Steine in deinem Heimfeld (unten rechts), tippst du zum Auswürfeln rechts auf die Ablage. Gammon zählt 2, Backgammon 3 Punkte.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="backgammon.js"></script>
+</body>
+</html>
