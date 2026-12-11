@@ -14,14 +14,16 @@
 #tt .f.win { -ms-animation: pop .3s; animation: pop .3s; }
 @-ms-keyframes pop { from { -ms-transform: scale(.7); } to { -ms-transform: scale(1); } }
 @keyframes pop { from { transform: scale(.7); } to { transform: scale(1); } }
+.ctl button[disabled] { opacity: .45; cursor: default; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Tic-Tac-Toe</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
-<div class="chips" id="tMode"><button data-m="easy">Computer leicht</button><button data-m="hard">Computer unschlagbar</button><button data-m="two">2 Spieler</button></div>
+<div id="mp"></div>
 <div class="stats"><div><b id="tX">0</b><span id="tXl">Du (X)</span></div><div><b id="tD">0</b><span>Unentschieden</span></div><div><b id="tO">0</b><span id="tOl">Computer (O)</span></div></div>
 <div class="board" id="tt"></div>
 <p class="center" id="tMsg" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
@@ -33,8 +35,13 @@
 (function () {
   "use strict";
   var LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-  var mode = store.get("ttt.mode", "hard"), score = store.get("ttt.score", { X: 0, O: 0, D: 0 }), b, turn, over, starter = "X";
+  var mode = "cpu", level = "hard", score = store.get("ttt.score", { X: 0, O: 0, D: 0 }), b, turn, over, starter = "X", cpuT = 0;
   themeCss(function (t) { return "#tt .f{background:" + t.sf2 + "}#tt .X{color:" + t.link + "}#tt .O{color:" + t.err + "}#tt .win{background:" + t.acs + "}"; });
+  /* online: X gehört dem Sitz, der beginnt */
+  function mySym() { return MP.seat() === MP.first() ? "X" : "O"; }
+  function seatOf(sym) { return sym === "X" ? MP.first() : 1 - MP.first(); }
+  function isCpu() { return mode === "cpu" && turn === "O"; }
+  function blocked() { return isCpu() || (mode === "online" && turn !== mySym()); }
 
   function winner(bd) {
     for (var i = 0; i < 8; i++) { var l = LINES[i]; if (bd[l[0]] && bd[l[0]] === bd[l[1]] && bd[l[1]] === bd[l[2]]) { return { p: bd[l[0]], l: l }; } }
@@ -56,23 +63,29 @@
   function cpuMove() {
     var free = [], i;
     for (i = 0; i < 9; i++) { if (!b[i]) { free.push(i); } }
-    if (mode === "easy" && rnd(100) < 60) { return free[rnd(free.length)]; }
+    if (level === "easy" && rnd(100) < 60) { return free[rnd(free.length)]; }
     if (free.length === 9) { return [0, 2, 4, 6, 8][rnd(5)]; }
     return minimax(b, "O", 0).i;
   }
+  function cpuTurn() { clearTimeout(cpuT); cpuT = setTimeout(function () { if (isCpu()) { play(cpuMove()); } }, 350); }
   function newRound() {
-    b = ["", "", "", "", "", "", "", "", ""]; over = false; turn = starter;
-    starter = starter === "X" ? "O" : "X";
+    clearTimeout(cpuT);
+    b = ["", "", "", "", "", "", "", "", ""]; over = false;
+    if (mode === "online") { turn = "X"; } else { turn = starter; starter = starter === "X" ? "O" : "X"; }
     labels(); render([]);
-    if (mode !== "two" && turn === "O") { setTimeout(function () { play(cpuMove()); }, 350); }
+    if (isCpu()) { cpuTurn(); }
+  }
+  function lab(sym) {
+    if (mode === "local") { return "Spieler " + sym; }
+    if (mode === "online") { return sym === mySym() ? "Du (" + sym + ")" : MP.names()[seatOf(sym)] + " (" + sym + ")"; }
+    return sym === "X" ? "Du (X)" : "Computer (O)";
   }
   function labels() {
-    $("#tXl").textContent = mode === "two" ? "Spieler X" : "Du (X)";
-    $("#tOl").textContent = mode === "two" ? "Spieler O" : "Computer (O)";
+    var me = mode === "online" ? mySym() : "X";
+    $("#tXl").textContent = lab("X"); $("#tOl").textContent = lab("O");
     $("#tX").textContent = score.X; $("#tO").textContent = score.O; $("#tD").textContent = score.D;
-    var bs = $$("#tMode button");
-    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-m") === mode ? "true" : "false"); }
-    $("#tMsg").textContent = over ? $("#tMsg").textContent : (mode === "two" ? turn + " ist dran" : turn === "X" ? "Du bist dran" : "Computer denkt …");
+    $("#tNew").disabled = mode === "online";
+    if (!over) { $("#tMsg").textContent = mode === "local" ? turn + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === "X" ? "Du bist dran" : "Computer denkt …"; }
   }
   function render(win) {
     var W = fitWidth(360, 1, $("#tt")), gap = 8, s = Math.floor((W - gap * 3) / 3), h = "", i;
@@ -82,31 +95,46 @@
     }
     $("#tt").style.width = (s + gap) * 3 + "px"; $("#tt").innerHTML = h;
   }
-  function play(i) {
-    if (over || b[i]) { return; }
+  function play(i, quiet) {
+    if (over || b[i] || !(i >= 0 && i < 9)) { return false; }
     b[i] = turn;
-    var w = winner(b);
+    var w = winner(b), me;
     if (w) {
-      over = true; score[w.p]++; store.set("ttt.score", score);
-      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : mode === "two" ? w.p + " gewinnt!" : w.p === "X" ? "Du gewinnst!" : "Der Computer gewinnt.";
-      labels(); render(w.l); return;
+      over = true; score[w.p]++;
+      if (mode !== "online") { store.set("ttt.score", score); }
+      me = mode === "online" ? mySym() : "X";
+      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : mode === "local" ? w.p + " gewinnt!" : w.p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
+      if (mode === "online") { MP.end(w.p === "D" ? -1 : seatOf(w.p)); }
+      labels(); render(w.l); return true;
     }
-    turn = turn === "X" ? "O" : "X"; labels(); render([]);
-    if (mode !== "two" && turn === "O") { setTimeout(function () { play(cpuMove()); }, 350); }
+    turn = turn === "X" ? "O" : "X";
+    if (!quiet) { labels(); render([]); }
+    if (isCpu()) { cpuTurn(); }
+    return true;
   }
   $("#tt").onclick = function (e) {
-    var f = closest(e.target, ".f"); if (!f) { return; }
-    if (mode !== "two" && turn === "O") { return; }
-    play(parseInt(f.getAttribute("data-i"), 10));
+    var f = closest(e.target || e.srcElement, ".f"), i; if (!f || blocked()) { return; }
+    i = parseInt(f.getAttribute("data-i"), 10);
+    if (play(i) && mode === "online") { MP.send({ i: i }); }
   };
   $("#tNew").onclick = newRound;
-  $("#tReset").onclick = function () { score = { X: 0, O: 0, D: 0 }; store.set("ttt.score", score); labels(); };
-  $("#tMode").onclick = function (e) {
-    var bt = closest(e.target, "button"); if (!bt) { return; }
-    mode = bt.getAttribute("data-m"); store.set("ttt.mode", mode); score = { X: 0, O: 0, D: 0 }; store.set("ttt.score", score); starter = "X"; newRound();
-  };
+  $("#tReset").onclick = function () { score = { X: 0, O: 0, D: 0 }; if (mode !== "online") { store.set("ttt.score", score); } labels(); };
   window.onresize = function () { render([]); };
-  newRound();
+  MP.init({
+    game: "tictactoe", title: "Tic-Tac-Toe", el: $("#mp"),
+    levels: [["easy", "Leicht"], ["hard", "Unschlagbar"]], level: "hard",
+    start: function (c) {
+      var i;
+      if (c.mode !== mode) { score = c.mode === "online" ? { X: 0, O: 0, D: 0 } : store.get("ttt.score", { X: 0, O: 0, D: 0 }); }
+      mode = c.mode; level = c.level || level; starter = "X";
+      newRound();
+      if (mode === "online" && c.moves && c.moves.length) {
+        for (i = 0; i < c.moves.length; i++) { play(c.moves[i].d && c.moves[i].d.i, true); }
+        labels(); if (!over) { render([]); }
+      }
+    },
+    remote: function (d) { if (mode === "online" && turn !== mySym() && d) { play(d.i); } }
+  });
 })();
 </script>
 </body>
