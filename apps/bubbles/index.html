@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Bubble Shooter · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+#bbBoard { margin: 0 auto 12px; -ms-touch-action: none; touch-action: none; }
+#bbCv { display: block; border-radius: 12px; }
+.ctl.c1 button { width: 98%; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Bubble Shooter</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="stats"><div><b id="bbScore">0</b><span>Punkte</span></div><div><b id="bbLeft">7</b><span>Schüsse bis neue Reihe</span></div><div><b id="bbBest">0</b><span>Bestwert</span></div></div>
+<p class="center" id="bbMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
+<div class="board" id="bbBoard"><canvas id="bbCv"></canvas></div>
+<div class="ctl c1"><button id="bbNew" class="ac">Neues Spiel</button></div>
+<p class="muted help" style="font-size:14px">Ziehen zum Zielen, loslassen zum Schießen (Tastatur: Pfeiltasten und Leertaste). Drei oder mehr gleiche Farben platzen; was dann nicht mehr an der Decke hängt, fällt herunter und zählt doppelt. Treffer in Folge geben eine Serie. Alle 7 Schüsse ohne Treffer rückt eine neue Reihe nach. Tippe auf die nächste Kugel unten links, um sie zu tauschen.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="bubbles.js"></script>
+</body>
+</html>
