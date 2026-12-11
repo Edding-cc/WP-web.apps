@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Schach · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+#chPromo { text-align: center; margin: 0 0 10px; }
+#chBoard{margin:0 auto 10px;font-size:0;line-height:0;border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#chBoard .sq{display:inline-block;vertical-align:top;position:relative;text-align:center;cursor:pointer;font-family:"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols","DejaVu Sans","Apple Symbols",serif}
+#chBoard .lt{background:#e4e8ee}#chBoard .dk{background:#8797ad}
+#chBoard .lm{background-image:linear-gradient(rgba(255,214,0,.42),rgba(255,214,0,.42))}
+#chBoard .se{box-shadow:inset 0 0 0 3px #ffb300}
+#chBoard .ck{background-image:radial-gradient(circle,rgba(230,40,40,.85) 0,rgba(230,40,40,.45) 45%,transparent 72%)}
+#chBoard .pc{position:relative;z-index:1}
+#chBoard .pc.W{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 0 2px #000,1px 1px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222}
+#chBoard .pc.B{color:#151515;text-shadow:0 0 1px #fff,0 0 2px rgba(255,255,255,.6)}
+#chBoard .dot{position:absolute;left:50%;top:50%;width:26%;height:26%;margin:-13% 0 0 -13%;border-radius:50%;background:rgba(20,30,45,.38);z-index:2}
+#chBoard .cap{position:absolute;left:4%;top:4%;right:4%;bottom:4%;border-radius:50%;border:4px solid rgba(20,30,45,.38);z-index:2}
+#chBoard .rk,#chBoard .fl{position:absolute;font:600 10px/1 sans-serif;color:#2b3442;opacity:.75;z-index:2}
+#chBoard .rk{left:3px;top:3px}#chBoard .fl{right:3px;bottom:3px}
+.ch-pc{font-family:"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols","DejaVu Sans","Apple Symbols",serif;font-size:34px;line-height:1;min-width:56px;margin:0 4px 6px}
+.ch-pc.W{color:#fff;text-shadow:0 0 1px #000,1px 1px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222}.ch-pc.B{color:#151515}
+#chMoves{font-size:14px;max-height:4.5em;overflow:auto;margin:0 0 10px;padding:6px 10px;border-radius:10px}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Schach</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div id="mp"></div>
+<p class="center" id="chMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
+<div id="chPromo" style="display:none"><p style="margin:0 0 6px">Umwandeln in:</p><div id="chPromoRow"></div></div>
+<div id="chBoard"></div>
+<p id="chMoves"></p>
+<div class="ctl"><button id="chNew" class="ac">Neues Spiel</button><button id="chUndo">Zug zurück</button><button id="chFlip">Brett drehen</button></div>
+<p class="muted center" style="font-size:14px" id="chStat"></p>
+<p class="muted help" style="font-size:14px">Figur antippen, dann das Zielfeld. Mögliche Züge sind markiert. Rochade: König zwei Felder Richtung Turm ziehen. Gegen das Gerät wechselt bei jedem neuen Spiel die Farbe. Züge werden deutsch notiert (K König, D Dame, T Turm, L Läufer, S Springer).</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script>themeCss(function (t) { return "#chMoves{background:" + t.sf2 + "}"; });</script>
+<script src="schach.js"></script>
+</body>
+</html>
