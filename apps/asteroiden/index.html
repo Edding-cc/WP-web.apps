@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Asteroiden · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+#asBoard { margin: 0 auto 10px; -ms-touch-action: none; touch-action: none; }
+#asCv { display: block; border-radius: 12px; }
+.ctl.c4 button { height: 64px; font-size: 22px; -ms-touch-action: none; touch-action: none; }
+.ctl.c2 button { height: 48px; font-size: 16px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Asteroiden</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="stats"><div><b id="asScore">0</b><span>Punkte</span></div><div><b id="asLives">3</b><span>Leben</span></div><div><b id="asBest">0</b><span>Bestwert</span></div></div>
+<p class="center" id="asMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
+<div class="board" id="asBoard"><canvas id="asCv"></canvas></div>
+<div class="ctl c4"><button id="asL" aria-label="Links drehen">⟲</button><button id="asR" aria-label="Rechts drehen">⟳</button><button id="asU" aria-label="Schub">▲</button><button id="asF" class="ac" aria-label="Schießen">●</button></div>
+<div class="ctl c2"><button id="asPause" class="tonal">Pause</button><button id="asNew">Neues Spiel</button></div>
+<p class="muted help" style="font-size:14px">Tasten gedrückt halten: drehen, Schub geben, schießen. Tastatur: Pfeiltasten und Leertaste, P für Pause. Große Brocken zerfallen in kleinere; kleine bringen die meisten Punkte. Alle 10 000 Punkte gibt es ein Extraleben.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="asteroiden.js"></script>
+</body>
+</html>

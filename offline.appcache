@@ -1,7 +1,7 @@
 CACHE MANIFEST
-# Windows Phone 8.1 Web Apps – Offline-Speicher (Application Cache, IE11)
+# edding sytes WP 8.1 Version – Offline-Speicher (Application Cache, IE11)
 # Bei JEDER Änderung an einer Datei die Version erhöhen, sonst lädt IE11 nichts Neues.
-# Version 2026-12-11.2
+# Version 2026-12-11.4
 
 CACHE:
 ./
@@ -46,6 +46,10 @@ apps/ports/
 apps/prozent/
 apps/reaktion/
 apps/reversi/
+apps/asteroiden/
+apps/asteroiden/asteroiden.js
+apps/bubbles/
+apps/bubbles/bubbles.js
 apps/schach/
 apps/schach/schach.js
 apps/schiffe/

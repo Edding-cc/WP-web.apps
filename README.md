@@ -1,4 +1,6 @@
-# Windows Phone 8.1 Web Apps
+# edding sytes WP 8.1 Version
+
+(früher „Windows Phone 8.1 Web Apps“)
 Apps und Tools über Internet Explorer 11 an Windows Phone 8.1 nutzbar
 
 Repository: `WP-web.apps`
