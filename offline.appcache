@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # edding sytes WP 8.1 Version – Offline-Speicher (Application Cache, IE11)
 # Bei JEDER Änderung an einer Datei die Version erhöhen, sonst lädt IE11 nichts Neues.
-# Version 2026-12-11.10
+# Version 2026-12-12.1
 
 CACHE:
 ./
@@ -86,6 +86,12 @@ apps/zielschiessen/
 apps/zielschiessen/zielschiessen.js
 apps/schleuder/
 apps/schleuder/schleuder.js
+apps/slotcars/
+apps/slotcars/slotcars.js
+apps/autoduell/
+apps/autoduell/autoduell.js
+apps/taxirennen/
+apps/taxirennen/taxirennen.js
 apps/schach/
 apps/schach/schach.js
 apps/schiffe/
