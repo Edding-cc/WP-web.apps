@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Schiffe versenken · Windows Phone 8.1 Web Apps</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.board { text-align: center; -ms-touch-action: manipulation; touch-action: manipulation; }
+.board canvas { display: inline-block; cursor: pointer; border-radius: 10px; }
+.sv-t { font-size: 14px; margin: 0 auto 4px; text-align: center; }
+#svSetup .row { text-align: center; margin-bottom: 4px; }
+#svSetup .btn { min-height: 40px; padding: 8px 14px; margin: 0 3px 6px; }
+.ctl.c1 button { width: 98%; }
+.ctl button[disabled] { opacity: .45; cursor: default; }
+#svCover { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 70; text-align: center; padding: 30% 24px 0; }
+#svCover p { font-size: 22px; font-weight: 700; margin: 0 0 16px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Schiffe versenken</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div id="mp"></div>
+<p class="center" id="svMsg" role="status" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
+<div id="svSetup">
+<div class="row" id="svShips"></div>
+<div class="row"><button type="button" class="btn tonal" id="svRot">Waagerecht</button><button type="button" class="btn tonal" id="svRand">Zufällig</button><button type="button" class="btn text" id="svClear">Leeren</button></div>
+</div>
+<div id="svFoeWrap" style="display:none"><p class="sv-t muted">Gegnerisches Feld – hier schießt du</p><div class="board" id="svFoe"><canvas id="cvFoe"></canvas></div></div>
+<p class="sv-t muted" id="svOwnTitle">Deine Flotte</p>
+<div class="board" id="svOwn"><canvas id="cvOwn"></canvas></div>
+<div class="ctl c2"><button id="svDone" class="ac">Fertig</button><button id="svNew">Neues Spiel</button></div>
+<p class="muted center" style="font-size:14px" id="svStat"></p>
+<p class="muted help" style="font-size:14px">Setze 5 Schiffe (5, 4, 3, 3 und 2 Felder): Schiff wählen, Richtung einstellen, auf das Feld tippen. Antippen nimmt ein Schiff wieder auf. Schiffe dürfen sich nicht berühren, auch nicht schräg. Wer trifft, schießt noch einmal; wer zuerst alle Schiffe versenkt, gewinnt.</p>
+</main>
+<div id="svCover" style="display:none"><p id="svCoverTx"></p><button type="button" class="btn" id="svCoverGo">Ich bin bereit</button></div>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script>themeCss(function (t) { return "#svCover{background:" + t.bg + ";color:" + t.tx + "}"; });</script>
+<script src="schiffe.js"></script>
+</body>
+</html>

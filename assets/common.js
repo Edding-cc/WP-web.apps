@@ -521,6 +521,8 @@
     { id: "tictactoe", dir: "apps", title: "Tic-Tac-Toe" },
     { id: "vierreihe", dir: "apps", title: "Vier in einer Reihe" },
     { id: "reversi", dir: "apps", title: "Reversi" },
+    { id: "schach", dir: "apps", title: "Schach" },
+    { id: "schiffe", dir: "apps", title: "Schiffe versenken" },
     { id: "codeknacken", dir: "apps", title: "Code knacken" },
     { id: "galgen", dir: "apps", title: "Galgenmännchen" },
     { id: "mauerbrecher", dir: "apps", title: "Mauerbrecher" },
