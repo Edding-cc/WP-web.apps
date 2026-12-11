@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Heiße Kartoffel · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+#duSetup { margin: 0 0 14px; }
+#duSetup .btn { display: inline-block; }
+.hk-box{position:absolute;left:12px;right:12px;top:12px;bottom:40px;border-radius:22px;background:#1a1e30;text-align:center;-webkit-transition:background .2s;transition:background .2s}
+.du-arena.cpu .s1 .hk-box{top:40px;bottom:34px}
+.hk-box.has{background:#5a2a12}.hk-box.boom{background:#b8323f}
+.hk-p{position:absolute;left:50%;top:45%;margin:-62px 0 0 -62px;width:124px;height:124px;line-height:124px;font-size:104px;display:block}
+.hk-tip{position:absolute;left:0;right:0;bottom:16px;font-size:18px;font-weight:700;opacity:.85}
+.hk-wait{position:absolute;left:0;right:0;top:45%;font-size:20px;opacity:.6}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/duell.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Heiße Kartoffel</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="duSetup"></div>
+  <p class="muted help" style="font-size:14px">Die Kartoffel liegt auf einer Hälfte – wer sie hat, tippt auf seine Hälfte und wirft sie hinüber. Irgendwann wird sie zu heiß (geheim, nach 4 bis 12 Sekunden). Wer sie dann hält, verliert die Runde. Je wilder sie zittert, desto knapper wird es.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="kartoffel.js"></script>
+</body>
+</html>
