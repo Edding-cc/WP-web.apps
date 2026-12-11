@@ -171,7 +171,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
   if (!AREAS[area]) { area = "tools"; }
   var tabs = $$("#areas a");
   /* Filter: online zu zweit, mit Rangliste (beides nur auf dem edding-Server), ohne Internet */
-  var ONLINE = " leiter ssp backgammon ludo kaesekaestchen mancala ultimate werwolf tictactoe vierreihe reversi schach schiffe ";
+  var ONLINE = " stb leiter ssp backgammon ludo kaesekaestchen mancala ultimate werwolf tictactoe vierreihe reversi schach schiffe ";
   var RANKED = " asteroiden bubbles 2048 codeknacken farbfolge flattervogel fuenfwuerfel kopfrechnen mauerbrecher memory minesweeper reaktion schiebepuzzle snake solitaer sudoku tetris ";
   var NEEDS_NET = " speedtest netzwerk transkription social datenvolumen ";
   var srv = !!(window.UI && UI.onServer);
@@ -243,6 +243,40 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
     setArea(t.getAttribute("data-a"), true);
   };
+  /* ---------- Favoriten: Stern an jedem Eintrag, Favoriten-Gruppe ganz oben ---------- */
+  function toolId(a) { var m = /(?:apps|tools)\/([^\/]+)\//.exec(a.getAttribute("href") || ""); return m ? m[1] : ""; }
+  function star(a) {
+    var id = toolId(a), on = isFav(id), s = a.querySelector(".fav");
+    if (!id) { return; }
+    if (!s) { s = document.createElement("i"); s.setAttribute("role", "button"); s.setAttribute("tabindex", "0"); s.setAttribute("data-fav", id); a.appendChild(s); }
+    s.className = "fav" + (on ? " on" : ""); s.innerHTML = starSvg(on);
+    s.setAttribute("aria-pressed", on ? "true" : "false"); s.setAttribute("aria-label", on ? "Aus Favoriten entfernen" : "Als Favorit markieren");
+  }
+  var favBox = document.createElement("div"); favBox.className = "home-group"; favBox.id = "favGroup"; favBox.setAttribute("data-area", "fav");
+  $("#toolList").insertBefore(favBox, $("#toolList").firstChild);
+  function drawFavs() {
+    var f = favList(), h = "", k, j, q = $("#q").value.replace(/^\s+|\s+$/g, "");
+    favBox.innerHTML = "<h2>Favoriten</h2>";
+    for (k = 0; k < f.length; k++) {
+      for (j = 0; j < list.length; j++) {
+        if (toolId(list[j]) === f[k] && passes(list[j])) { var c = list[j].cloneNode(true); c.style.display = ""; favBox.appendChild(c); break; }
+      }
+    }
+    favBox.style.display = !q && favBox.getElementsByTagName("a").length ? "" : "none";
+    for (j = 0; j < list.length; j++) { star(list[j]); }
+  }
+  $("#toolList").onclick = function (e) {
+    e = e || window.event;
+    var t = closest(e.target || e.srcElement, "[data-fav]");
+    if (!t) { return; }
+    if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
+    if (e.stopPropagation) { e.stopPropagation(); }
+    toast(toggleFav(t.getAttribute("data-fav")) ? "Zu den Favoriten hinzugefügt" : "Aus den Favoriten entfernt");
+    drawFavs();
+  };
+  for (i = 0; i < list.length; i++) { star(list[i]); }
+  var filter0 = filter;
+  filter = function () { filter0(); drawFavs(); };
   $("#q").oninput = filter;
   setArea(area, false);
   var ov = $("#iconOv");
