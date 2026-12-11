@@ -523,6 +523,7 @@
     { id: "reversi", dir: "apps", title: "Reversi" },
     { id: "asteroiden", dir: "apps", title: "Asteroiden" },
     { id: "bubbles", dir: "apps", title: "Bubble Shooter" },
+    { id: "werwolf", dir: "apps", title: "Werwolf" },
     { id: "schach", dir: "apps", title: "Schach" },
     { id: "schiffe", dir: "apps", title: "Schiffe versenken" },
     { id: "codeknacken", dir: "apps", title: "Code knacken" },
