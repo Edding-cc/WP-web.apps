@@ -10,14 +10,16 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #cv { display: block; cursor: pointer; }
+.ctl button[disabled] { opacity: .45; cursor: default; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Vier in einer Reihe</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
-<div class="chips" id="cMode"><button data-m="easy">Leicht</button><button data-m="mid">Mittel</button><button data-m="hard">Schwer</button><button data-m="two">2 Spieler</button></div>
+<div id="mp"></div>
 <div class="stats"><div><b id="cA">0</b><span id="cAl">Du (Rot)</span></div><div><b id="cD">0</b><span>Unentschieden</span></div><div><b id="cB">0</b><span id="cBl">Computer (Gelb)</span></div></div>
 <div class="board" id="cBoard"><canvas id="cv"></canvas></div>
 <p class="center" id="cMsg" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
@@ -31,7 +33,7 @@
   "use strict";
   var C = 7, R = 6, ORDER = [3, 2, 4, 1, 5, 0, 6], COL = ["", "#e0483e", "#e8b81a"], SC = [0, 1, 8, 40, 0];
   var DEPTH = { easy: 2, mid: 4, hard: 6 };
-  var mode = store.get("c4.mode", "mid"), score = store.get("c4.score", { a: 0, b: 0, d: 0 });
+  var mode = "cpu", level = "mid", score = store.get("c4.score", { a: 0, b: 0, d: 0 }), pending = [], cpuT = 0;
   var cv = $("#cv"), ctx = cv.getContext("2d"), cs = 0;
   var b, h, turn, over, moves, win, starter = 1, busy = false, fall = null;
   var raf = window.requestAnimationFrame || window.msRequestAnimationFrame || function (f) { return setTimeout(function () { f(+new Date()); }, 16); };
@@ -81,9 +83,9 @@
     return any ? best : 0;
   }
   function cpuMove() {
-    var free = [], j, c, cell, v, bestV = -Infinity, bestC = -1, depth = DEPTH[mode] || 4;
+    var free = [], j, c, cell, v, bestV = -Infinity, bestC = -1, depth = DEPTH[level] || 4;
     for (j = 0; j < C; j++) { if (h[ORDER[j]] < R) { free.push(ORDER[j]); } }
-    if (mode === "easy" && rnd(100) < 35) { return free[rnd(free.length)]; }
+    if (level === "easy" && rnd(100) < 35) { return free[rnd(free.length)]; }
     for (j = 0; j < free.length; j++) {
       c = free[j]; cell = c * R + h[c]; b[cell] = 2; h[c]++;
       v = wins(cell, 2) ? 1e9 : -negamax(depth - 1, -Infinity, -bestV, 1);
@@ -126,59 +128,96 @@
     }
     raf(step);
   }
-  function cpuTurn() { return mode !== "two" && turn === 2; }
+  /* online: Rot (1) gehört dem Sitz, der beginnt */
+  function myP() { return MP.seat() === MP.first() ? 1 : 2; }
+  function seatOf(p) { return p === 1 ? MP.first() : 1 - MP.first(); }
+  function cpuTurn() { return mode === "cpu" && turn === 2; }
+  function locked() { return cpuTurn() || (mode === "online" && turn !== myP()); }
+  function cname(p) { return p === 1 ? "Rot" : "Gelb"; }
+  function lab(p) {
+    if (mode === "local") { return cname(p); }
+    if (mode === "online") { return p === myP() ? "Du (" + cname(p) + ")" : MP.names()[seatOf(p)] + " (" + cname(p) + ")"; }
+    return p === 1 ? "Du (Rot)" : "Computer (Gelb)";
+  }
   function labels() {
-    var two = mode === "two", bs = $$("#cMode button"), j;
-    $("#cAl").textContent = two ? "Rot" : "Du (Rot)";
-    $("#cBl").textContent = two ? "Gelb" : "Computer (Gelb)";
+    var me = mode === "online" ? myP() : 1;
+    $("#cAl").textContent = lab(1); $("#cBl").textContent = lab(2);
     $("#cA").textContent = score.a; $("#cB").textContent = score.b; $("#cD").textContent = score.d;
-    for (j = 0; j < bs.length; j++) { bs[j].setAttribute("aria-pressed", bs[j].getAttribute("data-m") === mode ? "true" : "false"); }
-    if (!over) { $("#cMsg").textContent = two ? (turn === 1 ? "Rot" : "Gelb") + " ist dran" : turn === 1 ? "Du bist dran" : "Computer denkt …"; }
+    $("#cNew").disabled = mode === "online";
+    if (!over) { $("#cMsg").textContent = mode === "local" ? cname(turn) + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === 1 ? "Du bist dran" : "Computer denkt …"; }
   }
   function newRound() {
     var j;
+    clearTimeout(cpuT);
     b = []; for (j = 0; j < C * R; j++) { b.push(0); }
-    h = [0, 0, 0, 0, 0, 0, 0]; moves = 0; over = false; win = null; busy = false; fall = null;
-    turn = starter; starter = 3 - starter;
+    h = [0, 0, 0, 0, 0, 0, 0]; moves = 0; over = false; win = null; busy = false; fall = null; pending = [];
+    if (mode === "online") { turn = 1; } else { turn = starter; starter = 3 - starter; }
     labels(); draw();
-    if (cpuTurn()) { setTimeout(cpu, 400); }
+    if (cpuTurn()) { cpuT = setTimeout(cpu, 400); }
   }
   function cpu() { if (!over && cpuTurn()) { play(cpuMove()); } }
-  function play(c) {
-    if (over || busy || c < 0 || c >= C || h[c] >= R) { return; }
-    var r = h[c], p = turn;
-    busy = true;
-    animate(c, r, p, function () {
-      var cell = c * R + r;
-      b[cell] = p; h[c]++; moves++; busy = false;
-      win = wins(cell, p);
-      if (win) {
-        over = true; score[p === 1 ? "a" : "b"]++; store.set("c4.score", score);
-        $("#cMsg").textContent = mode === "two" ? (p === 1 ? "Rot" : "Gelb") + " gewinnt!" : p === 1 ? "Du gewinnst!" : "Der Computer gewinnt.";
-      } else if (moves === C * R) {
-        over = true; score.d++; store.set("c4.score", score); $("#cMsg").textContent = "Unentschieden – das Feld ist voll";
-      } else { turn = 3 - p; }
-      labels(); draw();
-      if (!over && cpuTurn()) { setTimeout(cpu, 60); }
-    });
+  /* Stein liegt: Sieg/Remis prüfen, Zug wechseln */
+  function settle(c, r, p, quiet) {
+    var cell = c * R + r, me;
+    b[cell] = p; h[c]++; moves++; busy = false;
+    win = wins(cell, p);
+    if (win || moves === C * R) {
+      over = true;
+      if (win) { score[p === 1 ? "a" : "b"]++; } else { score.d++; }
+      if (mode !== "online") { store.set("c4.score", score); }
+      me = mode === "online" ? myP() : 1;
+      $("#cMsg").textContent = !win ? "Unentschieden – das Feld ist voll" : mode === "local" ? cname(p) + " gewinnt!" : p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
+      if (mode === "online") { MP.end(win ? seatOf(p) : -1); }
+    } else { turn = 3 - p; }
+    if (quiet) { return; }
+    labels(); draw();
+    if (!over && cpuTurn()) { cpuT = setTimeout(cpu, 60); }
+    flush();
   }
-  function userPlay(c) { if (!cpuTurn()) { play(c); } }
+  function play(c, quiet) {
+    if (over || busy || !(c >= 0 && c < C) || h[c] >= R) { return false; }
+    var r = h[c], p = turn;
+    if (quiet) { settle(c, r, p, true); return true; }
+    busy = true;
+    animate(c, r, p, function () { settle(c, r, p); });
+    return true;
+  }
+  function flush() { if (!busy && pending.length) { play(pending.shift()); } }
+  function userPlay(c) {
+    if (locked() || busy) { return; }
+    if (play(c) && mode === "online") { MP.send({ c: c }); }
+  }
 
   cv.onclick = function (e) {
     var rc = cv.getBoundingClientRect();
     userPlay(Math.floor((e.clientX - rc.left) / cs));
   };
-  document.addEventListener("keydown", function (e) { if (e.keyCode >= 49 && e.keyCode <= 55) { userPlay(e.keyCode - 49); } }, false);
+  document.addEventListener("keydown", function (e) {
+    var tg = e.target || e.srcElement;
+    if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) { return; }
+    if (e.keyCode >= 49 && e.keyCode <= 55) { userPlay(e.keyCode - 49); }
+  }, false);
   $("#cNew").onclick = function () { if (!busy) { newRound(); } };
-  $("#cReset").onclick = function () { score = { a: 0, b: 0, d: 0 }; store.set("c4.score", score); labels(); };
-  $("#cMode").onclick = function (e) {
-    var bt = closest(e.target, "button"); if (!bt || busy) { return; }
-    mode = bt.getAttribute("data-m"); store.set("c4.mode", mode);
-    score = { a: 0, b: 0, d: 0 }; store.set("c4.score", score); starter = 1; newRound();
-  };
+  $("#cReset").onclick = function () { score = { a: 0, b: 0, d: 0 }; if (mode !== "online") { store.set("c4.score", score); } labels(); };
   window.onresize = size;
   b = []; for (i = 0; i < C * R; i++) { b.push(0); }
-  size(); newRound();
+  h = [0, 0, 0, 0, 0, 0, 0];
+  size();
+  MP.init({
+    game: "vierreihe", title: "Vier gewinnt", el: $("#mp"),
+    levels: [["easy", "Leicht"], ["mid", "Mittel"], ["hard", "Schwer"]], level: "mid",
+    start: function (c) {
+      var j;
+      if (c.mode !== mode) { score = c.mode === "online" ? { a: 0, b: 0, d: 0 } : store.get("c4.score", { a: 0, b: 0, d: 0 }); }
+      mode = c.mode; level = c.level || level; starter = 1;
+      newRound();
+      if (mode === "online" && c.moves && c.moves.length) {
+        for (j = 0; j < c.moves.length; j++) { play(c.moves[j].d && c.moves[j].d.c, true); }
+        labels(); draw();
+      }
+    },
+    remote: function (d) { if (mode === "online" && d) { pending.push(d.c); flush(); } }
+  });
 })();
 </script>
 </body>

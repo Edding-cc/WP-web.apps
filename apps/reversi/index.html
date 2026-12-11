@@ -10,14 +10,16 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 #cv { display: block; cursor: pointer; border-radius: 12px; }
+.ctl button[disabled] { opacity: .45; cursor: default; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Reversi</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
-<div class="chips" id="rMode"><button data-m="easy">Leicht</button><button data-m="mid">Mittel</button><button data-m="hard">Schwer</button><button data-m="two">2 Spieler</button></div>
+<div id="mp"></div>
 <div class="stats"><div><b id="rA">2</b><span id="rAl">Du (Schwarz)</span></div><div><b id="rB">2</b><span id="rBl">Computer (Weiß)</span></div></div>
 <div class="board" id="rBoard"><canvas id="cv"></canvas></div>
 <p class="center" id="rMsg" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
@@ -41,7 +43,7 @@
     -20, -40, -5, -5, -5, -5, -40, -20,
     120, -20, 20, 5, 5, 20, -20, 120
   ];
-  var mode = store.get("rev.mode", "mid"), rec = store.get("rev.rec", { w: 0, l: 0, d: 0 }), hints = store.get("rev.hints", true);
+  var mode = "cpu", level = "mid", rec = store.get("rev.rec", { w: 0, l: 0, d: 0 }), hints = store.get("rev.hints", true), passT = 0, cpuT = 0;
   var cv = $("#cv"), ctx = cv.getContext("2d"), cs = 0;
   var b, turn, over, last, busy = false;
 
@@ -87,8 +89,8 @@
     return best;
   }
   function cpuMove() {
-    var ms = movesFor(b, 2), k, v, best = -Infinity, pick = ms[0], depth = mode === "hard" ? 4 : 2;
-    if (mode === "easy") {
+    var ms = movesFor(b, 2), k, v, best = -Infinity, pick = ms[0], depth = level === "hard" ? 4 : 2;
+    if (level === "easy") {
       if (rnd(100) < 50) { return ms[rnd(ms.length)]; }
       for (k = 0; k < ms.length; k++) { v = WT[ms[k].i] + rnd(30); if (v > best) { best = v; pick = ms[k]; } }
       return pick;
@@ -110,7 +112,7 @@
     draw();
   }
   function draw() {
-    var t = getTheme(), W = cs * N, i, x, y, v, ms = (hints && !over && !cpuTurn()) ? movesFor(b, turn) : [];
+    var t = getTheme(), W = cs * N, i, x, y, v, ms = (hints && !over && !locked()) ? movesFor(b, turn) : [];
     ctx.fillStyle = "#1e7a46"; ctx.fillRect(0, 0, W, W);
     ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 1;
     for (i = 1; i < N; i++) {
@@ -131,65 +133,112 @@
       ctx.beginPath(); ctx.arc(x, y, cs * 0.12, 0, Math.PI * 2); ctx.fill();
     }
   }
-  function cpuTurn() { return mode !== "two" && turn === 2; }
-  function name(p) { return mode === "two" ? (p === 1 ? "Schwarz" : "Weiß") : (p === 1 ? "Du" : "Der Computer"); }
+  /* online: Schwarz (1) gehört dem Sitz, der beginnt */
+  function myP() { return MP.seat() === MP.first() ? 1 : 2; }
+  function seatOf(p) { return p === 1 ? MP.first() : 1 - MP.first(); }
+  function cpuTurn() { return mode === "cpu" && turn === 2; }
+  function locked() { return cpuTurn() || (mode === "online" && turn !== myP()); }
+  function coln(p) { return p === 1 ? "Schwarz" : "Weiß"; }
+  function name(p) { return mode === "local" ? coln(p) : mode === "online" ? (p === myP() ? "Du" : MP.names()[seatOf(p)]) : (p === 1 ? "Du" : "Der Computer"); }
+  function lab(p) {
+    if (mode === "local") { return coln(p); }
+    if (mode === "online") { return p === myP() ? "Du (" + coln(p) + ")" : MP.names()[seatOf(p)] + " (" + coln(p) + ")"; }
+    return p === 1 ? "Du (Schwarz)" : "Computer (Weiß)";
+  }
   function labels() {
-    var n = count(b), two = mode === "two", bs = $$("#rMode button"), k;
+    var n = count(b);
     $("#rA").textContent = n[0]; $("#rB").textContent = n[1];
-    $("#rAl").textContent = two ? "Schwarz" : "Du (Schwarz)";
-    $("#rBl").textContent = two ? "Weiß" : "Computer (Weiß)";
-    for (k = 0; k < bs.length; k++) { bs[k].setAttribute("aria-pressed", bs[k].getAttribute("data-m") === mode ? "true" : "false"); }
+    $("#rAl").textContent = lab(1); $("#rBl").textContent = lab(2);
     $("#rHint").textContent = hints ? "Züge verbergen" : "Züge zeigen";
-    $("#rRec").textContent = two ? "" : "Bilanz gegen den Computer: " + rec.w + " Siege, " + rec.l + " Niederlagen, " + rec.d + " Unentschieden";
+    $("#rNew").disabled = mode === "online";
+    $("#rRec").textContent = mode === "cpu" ? "Bilanz gegen den Computer: " + rec.w + " Siege, " + rec.l + " Niederlagen, " + rec.d + " Unentschieden" : "";
   }
   function msg(s) { $("#rMsg").textContent = s; }
   function newGame() {
     var k;
+    clearTimeout(cpuT); clearTimeout(passT);
     b = []; for (k = 0; k < N * N; k++) { b.push(0); }
     b[27] = 2; b[36] = 2; b[28] = 1; b[35] = 1;
     turn = 1; over = false; last = -1; busy = false;
-    msg(mode === "two" ? "Schwarz beginnt" : "Du beginnst (Schwarz)");
+    msg(mode === "local" ? "Schwarz beginnt" : mode === "online" ? (myP() === 1 ? "Du beginnst (Schwarz)" : "Gegner beginnt (Schwarz)") : "Du beginnst (Schwarz)");
     labels(); draw();
   }
   function finish() {
-    var n = count(b);
+    var n = count(b), me = mode === "online" ? myP() : 1, mine = n[me - 1], theirs = n[2 - me];
     over = true;
-    if (n[0] === n[1]) { msg("Unentschieden, " + n[0] + " zu " + n[1]); if (mode !== "two") { rec.d++; } }
-    else if (mode === "two") { msg((n[0] > n[1] ? "Schwarz" : "Weiß") + " gewinnt " + Math.max(n[0], n[1]) + " zu " + Math.min(n[0], n[1])); }
-    else if (n[0] > n[1]) { msg("Du gewinnst " + n[0] + " zu " + n[1] + "!"); rec.w++; }
-    else { msg("Der Computer gewinnt " + n[1] + " zu " + n[0] + "."); rec.l++; }
-    store.set("rev.rec", rec);
+    if (n[0] === n[1]) { msg("Unentschieden, " + n[0] + " zu " + n[1]); if (mode === "cpu") { rec.d++; } }
+    else if (mode === "local") { msg((n[0] > n[1] ? "Schwarz" : "Weiß") + " gewinnt " + Math.max(n[0], n[1]) + " zu " + Math.min(n[0], n[1])); }
+    else if (mine > theirs) { msg("Du gewinnst " + mine + " zu " + theirs + "!"); if (mode === "cpu") { rec.w++; } }
+    else { msg((mode === "online" ? "Gegner gewinnt " : "Der Computer gewinnt ") + theirs + " zu " + mine + "."); if (mode === "cpu") { rec.l++; } }
+    if (mode === "cpu") { store.set("rev.rec", rec); }
+    if (mode === "online") { MP.end(n[0] === n[1] ? -1 : seatOf(n[0] > n[1] ? 1 : 2)); }
+  }
+  /* online: wer nicht ziehen kann, passt automatisch (der Server wechselt nach jedem Zug den Spieler) */
+  function autoPass() {
+    clearTimeout(passT);
+    if (mode !== "online" || over || turn !== myP() || movesFor(b, turn).length) { return; }
+    msg("Du kannst nicht ziehen und musst passen …");
+    passT = setTimeout(function () {
+      if (mode !== "online" || over || turn !== myP()) { return; }
+      MP.send({ pass: 1 }); turn = 3 - turn; msg("Gegner ist noch einmal dran"); labels(); draw();
+    }, 1500);
   }
   /* nach einem Zug: Gegner am Zug, sonst passen, sonst Spielende */
-  function next() {
-    var q = 3 - turn;
-    if (movesFor(b, q).length) { turn = q; msg(mode === "two" ? name(turn) + " ist dran" : turn === 1 ? "Du bist dran" : "Computer denkt …"); }
-    else if (movesFor(b, turn).length) { msg(name(q) + (mode !== "two" && q === 1 ? " musst passen" : " muss passen") + " – " + (mode === "two" ? name(turn) + " ist noch einmal dran" : turn === 1 ? "du bist noch einmal dran" : "der Computer zieht noch einmal")); }
-    else { finish(); }
+  function next(quiet) {
+    var q = 3 - turn, qm = movesFor(b, q).length, tm = movesFor(b, turn).length;
+    if (!qm && !tm) { finish(); }
+    else if (mode === "online") {
+      turn = q;
+      msg(!qm ? (turn === myP() ? "Du musst passen" : "Gegner muss passen") : turn === myP() ? "Du bist dran" : "Gegner ist dran …");
+    }
+    else if (qm) { turn = q; msg(mode === "local" ? name(turn) + " ist dran" : turn === 1 ? "Du bist dran" : "Computer denkt …"); }
+    else { msg(name(q) + (mode !== "local" && q === 1 ? " musst passen" : " muss passen") + " – " + (mode === "local" ? name(turn) + " ist noch einmal dran" : turn === 1 ? "du bist noch einmal dran" : "der Computer zieht noch einmal")); }
+    if (quiet) { return; }
     labels(); draw();
-    if (!over && cpuTurn()) { busy = true; setTimeout(function () { busy = false; doMove(cpuMove()); }, 450); }
+    autoPass();
+    if (!over && cpuTurn()) { busy = true; cpuT = setTimeout(function () { busy = false; doMove(cpuMove()); }, 450); }
   }
-  function doMove(m) {
+  function doMove(m, quiet) {
     if (!m || over) { return; }
     b = apply(b, m, turn); last = m.i;
-    next();
+    next(quiet);
+  }
+  /* Zug aus der Online-Partie (Feld oder Passen) */
+  function onlineMove(d, quiet) {
+    var f;
+    if (!d || over) { return; }
+    if (d.pass) { turn = 3 - turn; if (!quiet) { msg("Gegner musste passen – du bist noch einmal dran"); labels(); draw(); } return; }
+    f = flips(b, d.i, turn);
+    if (f.length) { doMove({ i: d.i, f: f }, quiet); }
   }
   cv.onclick = function (e) {
-    if (over || busy || cpuTurn()) { return; }
+    if (over || busy || locked()) { return; }
     var rc = cv.getBoundingClientRect(), x = Math.floor((e.clientX - rc.left) / cs), y = Math.floor((e.clientY - rc.top) / cs), i, f;
     if (x < 0 || y < 0 || x >= N || y >= N) { return; }
     i = y * N + x; f = flips(b, i, turn);
     if (!f.length) { toast("Hier ist kein Zug möglich"); return; }
+    if (mode === "online") { MP.send({ i: i }); }
     doMove({ i: i, f: f });
   };
   $("#rNew").onclick = function () { if (!busy) { newGame(); } };
   $("#rHint").onclick = function () { hints = !hints; store.set("rev.hints", hints); labels(); draw(); };
-  $("#rMode").onclick = function (e) {
-    var bt = closest(e.target, "button"); if (!bt || busy) { return; }
-    mode = bt.getAttribute("data-m"); store.set("rev.mode", mode); newGame();
-  };
   window.onresize = size;
-  newGame(); size();
+  MP.init({
+    game: "reversi", title: "Reversi", el: $("#mp"),
+    levels: [["easy", "Leicht"], ["mid", "Mittel"], ["hard", "Schwer"]], level: "mid",
+    start: function (c) {
+      var j;
+      mode = c.mode; level = c.level || level;
+      newGame();
+      if (mode === "online" && c.moves && c.moves.length) {
+        for (j = 0; j < c.moves.length; j++) { onlineMove(c.moves[j].d, true); }
+        if (!over) { msg(turn === myP() ? "Du bist dran" : "Gegner ist dran …"); }
+        labels(); draw(); autoPass();
+      }
+    },
+    remote: function (d) { if (mode === "online" && turn !== myP()) { onlineMove(d); } }
+  });
+  size();
 })();
 </script>
 </body>
