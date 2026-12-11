@@ -405,6 +405,29 @@
   }
   if (isApp) { setFsClass(); }
 
+  /* ---------- Favoriten ----------
+     Apps und Tools mit dem Stern als Favorit markieren (Schlüssel fav, nur in diesem Browser).
+     Auf der Startseite stehen Favoriten oben; auf jeder App-/Tool-Seite gibt es den Stern in der Kopfzeile. */
+  function favList() { var f = store.get("fav", []); return Object.prototype.toString.call(f) === "[object Array]" ? f : []; }
+  function isFav(id) { return favList().indexOf(id) >= 0; }
+  function toggleFav(id) {
+    var f = favList(), i = f.indexOf(id);
+    if (i >= 0) { f.splice(i, 1); } else { f.push(id); }
+    store.set("fav", f);
+    return i < 0;
+  }
+  function starSvg(on) { return '<svg viewBox="0 0 24 24" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'; }
+  function initFavBtn() {
+    var m = /\/(apps|tools)\/([^\/]+)\/(index\.html)?$/.exec(w.location.pathname), hd = $("header.top .wrap"), b, id;
+    if (!m || !hd || $("#favBtn")) { return; }
+    id = decodeURIComponent(m[2]);
+    b = d.createElement("button"); b.className = "iconbtn fav-btn"; b.id = "favBtn";
+    function upd() { var on = isFav(id); b.innerHTML = starSvg(on); b.className = "iconbtn fav-btn" + (on ? " on" : ""); b.setAttribute("aria-pressed", on ? "true" : "false"); b.setAttribute("aria-label", on ? "Aus Favoriten entfernen" : "Als Favorit markieren"); }
+    b.onclick = function () { toast(toggleFav(id) ? "Zu den Favoriten hinzugefügt" : "Aus den Favoriten entfernt"); upd(); };
+    upd();
+    hd.insertBefore(b, $("#fsBtn") || hd.querySelector('a[href$="einstellungen/"]') || null);
+  }
+
   /* ---------- Hilfen für Zahlen und Zeiten ---------- */
   function pad(n, len) { n = String(n); while (n.length < (len || 2)) { n = "0" + n; } return n; }
   /* ms → "1:02:03" bzw. "02:03", mit tenths ",4" */
@@ -607,6 +630,8 @@
     ac.addEventListener("error", function () { offlineSet(w.navigator.onLine === false && ac.status === 1 ? "ready" : "error"); }, false);
   })();
 
+  w.favList = favList; w.isFav = isFav; w.toggleFav = toggleFav; w.starSvg = starSvg;
+  if (d.body) { initFavBtn(); } else { d.addEventListener("DOMContentLoaded", initFavBtn, false); }
   w.$ = $; w.$$ = $$; w.closest = closest; w.esc = esc; w.assign = assign; w.store = store;
   w.toast = toast; w.copy = copy; w.nf = nf; w.kv = kv;
   w.hexToRgb = hexToRgb; w.rgbToHex = rgbToHex; w.mix = mix; w.rgbToHsl = rgbToHsl; w.hslToHex = hslToHex;
