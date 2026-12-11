@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Zielschießen · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+#duSetup { margin: 0 0 14px; }
+#duSetup .btn { display: inline-block; }
+.zs-t{position:absolute;width:92px;height:92px;margin:0;border-radius:50%;cursor:pointer;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.zs-t i{position:absolute;border-radius:50%;display:block}
+.zs-t i:nth-child(1){left:9px;top:9px;right:9px;bottom:9px;background:#e8455a}
+.zs-t i:nth-child(2){left:22px;top:22px;right:22px;bottom:22px;background:#fff}
+.zs-t i:nth-child(3){left:34px;top:34px;right:34px;bottom:34px;background:#e8455a}
+.zs-t.bomb{background:#2a0d12;border:4px solid #ff4d5e;box-sizing:border-box}
+.zs-t.bomb span{display:block;text-align:center;line-height:84px;font-size:46px;font-weight:800;color:#ff4d5e}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/duell.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Zielschießen</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="duSetup"></div>
+  <p class="muted help" style="font-size:14px">Auf beiden Hälften erscheint dieselbe Zielscheibe an derselben Stelle. Wer sie zuerst trifft, bekommt den Punkt. Rote Bomben nicht antippen – sonst geht der Punkt an die andere Seite.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="zielschiessen.js"></script>
+</body>
+</html>
