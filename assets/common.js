@@ -585,7 +585,7 @@
     { id: "spikes", dir: "apps", title: "Spikes" },
     { id: "brokentiles", dir: "apps", title: "Broken Tiles" },
     { id: "dame", dir: "apps", title: "Dame" },
-    { id: "symbole", dir: "apps", title: "Symbol-Duell" },
+    { id: "symbole", dir: "apps", title: "Double" },
     { id: "animaltower", dir: "apps", title: "Animal Tower" },
     { id: "schach", dir: "apps", title: "Schach" },
     { id: "schiffe", dir: "apps", title: "Schiffe versenken" },
