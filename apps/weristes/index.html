@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Wer ist es? · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.ctl.c1 button { width: 98%; }
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.wi-top { margin: 0 0 8px; }
+.wi-mine { display: inline-block; vertical-align: middle; border-radius: 12px; padding: 4px 10px 4px 4px; margin-right: 8px; }
+.wi-mine canvas, .wi-mine div { display: inline-block; vertical-align: middle; }
+.wi-mine div { margin-left: 8px; }
+.wi-mine span { display: block; font-size: 12px; opacity: .7; } .wi-mine b { font-size: 17px; }
+.wi-left { display: inline-block; vertical-align: middle; font-size: 13px; margin: 0; }
+.wi-board { text-align: center; font-size: 0; margin: 0 -3px 10px; }
+.wi-c { display: inline-block; vertical-align: top; margin: 3px; padding: 0; border: 0; background: none; cursor: pointer; }
+.wi-c canvas { display: block; }
+.wi-c span { display: block; font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; }
+.wi-c.off { opacity: .18; }
+.wi-c.pick canvas { outline: 3px solid #7cf0ff; }
+.wi-qs { margin: 0 0 8px; }
+.wi-g { margin: 0 0 6px; } .wi-g span { display: inline-block; width: 74px; font-size: 13px; opacity: .7; }
+.wi-g .btn { display: inline-block; margin: 0 4px 4px 0; padding: 6px 10px; min-height: 36px; font-size: 14px; }
+.wi-log { list-style: none; padding: 0; margin: 0 0 10px; font-size: 14px; } .wi-log li { padding: 3px 0; }
+.wi-cover { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 300; background: #0d0f1a; color: #fff; text-align: center; padding-top: 35vh; cursor: pointer; }
+.wi-cover b { font-size: 28px; } .wi-cover p { font-size: 17px; } .wi-cover span { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 22px; background: #2a3048; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Wer ist es?</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="mp"></div>
+  <p class="msg" id="wiMsg" role="status"></p>
+  <div class="wi-top"><div id="wiMine" class="wi-mine" style="display:none"><canvas id="wiMineCv"></canvas><div><span>Deine Figur</span><b id="wiMineName"></b></div></div><p class="muted wi-left" id="wiLeft"></p></div>
+  <div class="wi-board" id="wiBoard"></div>
+  <div class="wi-qs" id="wiQs"></div>
+  <div class="ctl c2"><button id="wiAsk" class="ac">Frage wählen</button><button id="wiGuess" class="tonal">Figur raten</button></div>
+  <ul class="wi-log" id="wiLog"></ul>
+  <div class="ctl c1"><button id="wiNew" class="tonal">Neues Spiel</button></div>
+  <p class="muted" style="font-size:14px" id="wiWins"></p>
+  <div id="wiCover" class="wi-cover" style="display:none"><div><b id="wiCoverT"></b><p>Gib das Handy weiter. Der andere schaut weg.</p><span>Tippen zum Aufdecken</span></div></div>
+  <p class="muted help" style="font-size:14px">Jeder hat eine geheime Figur. Wer dran ist, wählt eine Frage aus der Liste – die App antwortet – oder tippt auf „Figur raten“ und dann auf eine Figur. Nach jeder Antwort drehen sich die Figuren um, die nicht mehr passen; du kannst Figuren auch selbst antippen, um sie umzudrehen. Richtig geraten gewinnt, falsch geraten verliert. Zu zweit an einem Gerät erscheint beim Weitergeben ein Sichtschutz. Online kennt nur der Server die geheimen Figuren.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="weristes.js"></script>
+</body>
+</html>
