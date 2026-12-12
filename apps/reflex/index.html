@@ -16,16 +16,22 @@
 .rx-box { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 40px; border-radius: 22px; font-size: 46px; font-weight: 800; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; text-align: center; }
 .du-arena.cpu .s1 .rx-box { top: 40px; bottom: 34px; }
 .rx-w { font-size: 56px; letter-spacing: 2px; } .rx-s { font-size: 90px; line-height: 1; }
+.od-box .rx-box{left:0;right:0;top:0;bottom:0;border-radius:0}
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
 <script src="../../assets/duell.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+<script src="../../assets/onlineduell.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Reflex-Rennen</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
   <div id="duSetup"></div>
   <p class="muted help" style="font-size:14px">Zwei Spieler sitzen sich gegenüber, das Handy liegt dazwischen – jeder tippt auf seine Hälfte. <b>Grün:</b> tippe, sobald das Feld grün wird. <b>Farbwort:</b> tippe, wenn das Wort in seiner eigenen Farbe erscheint. <b>Paare:</b> tippe, wenn dasselbe Zeichen zweimal hintereinander kommt. Wer zu früh oder falsch tippt, schenkt der anderen Seite den Punkt.</p>
+  <h3 style="margin:18px 0 8px;font-size:17px">Online gegen andere</h3>
+  <p class="muted" style="font-size:14px;margin:0 0 8px">Jeder spielt auf seinem eigenen Gerät; die Zeit wird dort gemessen und an den Server geschickt. Schneller als 150 ms schafft kein Mensch – solche Zeiten zählen nicht. Wer zuerst 5 Punkte hat, gewinnt (mit Elo-Wertung).</p>
+  <div id="mpBox"></div>
 </main>
 <div id="fpsOverlay"></div>
 <div class="toast" id="toast" role="status"><span></span></div>

@@ -113,12 +113,21 @@ html.fs .card { padding: 4px 10px !important; }
     bs = $$("#fPl button");
     for (k = 0; k < bs.length; k++) { bs[k].setAttribute("aria-pressed", +bs[k].getAttribute("data-p") === players ? "true" : "false"); }
   }
+  var spinning = false;
   function roll() {
-    if (G.over || G.rolls >= 3) { return; }
-    for (var k = 0; k < 5; k++) { if (!G.held[k]) { G.dice[k] = 1 + rnd(6); } }
-    G.rolls++; save(); render(true);
+    if (G.over || G.rolls >= 3 || spinning) { return; }
+    // die Würfel rollen kurz, bevor die Augen stehen bleiben
+    var fin = [], k, n = 0;
+    for (k = 0; k < 5; k++) { fin.push(G.held[k] ? G.dice[k] : 1 + rnd(6)); }
+    spinning = true;
+    (function t() {
+      var j;
+      if (n < 7) { for (j = 0; j < 5; j++) { if (!G.held[j]) { G.dice[j] = 1 + rnd(6); } } render(true); n++; setTimeout(t, 70); return; }
+      G.dice = fin; G.rolls++; spinning = false; save(); render(true);
+    })();
   }
   function pick(k) {
+    if (spinning) { return; }
     if (G.over || !G.rolls || G.sheets[G.p][k] !== null) { return; }
     var c = counts(G.dice), v = CATS[k].f(c.c, c.s), done = true, p, j;
     if (!v && !confirm(CATS[k].n + " mit 0 Punkten streichen?")) { return; }
@@ -139,7 +148,7 @@ html.fs .card { padding: 4px 10px !important; }
     $("#fMsg").textContent = msg;
   }
   $("#fd").onclick = function (e) {
-    var b = closest(e.target, "button"); if (!b || !G.rolls || G.over) { return; }
+    var b = closest(e.target, "button"); if (!b || !G.rolls || G.over || spinning) { return; }
     var k = +b.getAttribute("data-k"); G.held[k] = !G.held[k]; save(); render();
   };
   $("#fs").onclick = function (e) { var r = closest(e.target, "tr"); if (r && r.getAttribute("data-k") != null) { pick(+r.getAttribute("data-k")); } };
