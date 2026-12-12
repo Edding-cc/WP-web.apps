@@ -571,6 +571,7 @@
     { id: "saebel", dir: "apps", title: "Säbel" },
     { id: "kicker", dir: "apps", title: "Tischfußball" },
     { id: "carrom", dir: "apps", title: "Carrom" },
+    { id: "weristes", dir: "apps", title: "Wer ist es?" },
     { id: "schach", dir: "apps", title: "Schach" },
     { id: "schiffe", dir: "apps", title: "Schiffe versenken" },
     { id: "codeknacken", dir: "apps", title: "Code knacken" },
