@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Pop-It zu zweit · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+<script src="../../assets/einzel.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Pop-It zu zweit</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div id="mp"></div>
+<div class="stats"><div><b id="pdA">0</b><span id="pdAl">Du</span></div><div><b id="pdLeft">49</b><span>Blasen übrig</span></div><div><b id="pdB">0</b><span id="pdBl">Gerät</span></div></div>
+<p class="msg center" id="pdMsg" role="status"></p>
+<div class="board" id="pdBoard"><canvas aria-label="Pop-It"></canvas></div>
+<div class="ctl c2"><button id="pdDone" class="ac">Fertig</button><button id="pdNew">Neues Spiel</button></div>
+<div class="ctl c2"><button id="pdReset" class="tonal">Stand löschen</button><button id="pdSolo" class="tonal">Pop-It allein</button></div>
+<p class="muted help" style="font-size:14px">Abwechselnd: Wähle eine waagerechte Reihe und drück dort beliebig viele Blasen, die direkt nebeneinander liegen – mindestens eine –, dann „Fertig“ (oder Eingabetaste). Eine eben gedrückte Blase am Rand deiner Auswahl kannst du vor „Fertig“ wieder hochdrücken. Wer die letzte Blase drücken muss, hat verloren. Spielbar gegen das Gerät (auf „Schwer“ spielt es fehlerfrei), zu zweit an einem Gerät oder online mit Elo-Wertung.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="popitduell.js"></script>
+</body>
+</html>
