@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Zahlenpaare · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+.zpGrid { max-width: 440px; margin: 0 auto 12px; -ms-user-select: none; user-select: none; }
+.zpRow { font-size: 0; }
+.zpC { display: inline-block; width: 11.111%; padding: 2px; box-sizing: border-box; vertical-align: top; cursor: pointer; }
+.zpC span { display: block; border-radius: 8px; text-align: center; font-weight: 700; font-size: 20px; line-height: 2; }
+.zpC.empty span { background: none; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+<script src="../../assets/einzel.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Zahlenpaare</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="stats"><div><b id="zpScore">0</b><span id="zpScoreL">Punkte</span></div><div><b id="zpStage">1</b><span id="zpStageL">Stufe</span></div><div><b id="zpBest">0</b><span id="zpBestL">Rekord</span></div></div>
+<p class="msg center" id="zpMsg" role="status"></p>
+<div class="zpGrid" id="zpGrid"></div>
+<div class="ctl"><button id="zpAdd" class="ac">+ Zahlen (4)</button><button id="zpHint">Tipp (3)</button><button id="zpNew">Neues Spiel</button></div>
+<p class="muted help" style="font-size:14px">Tippe zwei Zahlen an, die gleich sind oder zusammen 10 ergeben (z. B. 7 und 7 oder 3 und 7). Sie müssen nebeneinander, übereinander oder diagonal liegen – gestrichene Felder dazwischen zählen nicht – oder in Leserichtung aufeinander folgen, auch vom Ende einer Zeile zum Anfang der nächsten. „+ Zahlen“ hängt alle übrigen Zahlen noch einmal hinten an (4× pro Stufe, ab Stufe 3 nur 3×). Punkte: direkt benachbart 1, mit Lücke 4, volle Zeile weg 10, Feld leer 150 – dann geht es mit der nächsten Stufe weiter. Geht kein Paar mehr und ist „+ Zahlen“ aufgebraucht, ist das Spiel vorbei.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="zahlenpaare.js"></script>
+</body>
+</html>

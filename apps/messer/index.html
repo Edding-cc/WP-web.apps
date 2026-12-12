@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Messerwurf · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+<script src="../../assets/einzel.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Messerwurf</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="stats"><div><b id="meScore">0</b><span id="meScoreL">Punkte</span></div><div><b id="meStage">1</b><span id="meStageL">Stufe</span></div><div><b id="meBest">0</b><span id="meBestL">Rekord</span></div></div>
+<p class="msg center" id="meMsg" role="status"></p>
+<div class="board" id="meBoard"><canvas aria-label="Spielfeld"></canvas></div>
+<div class="ctl c1"><button id="meNew" class="ac">Neues Spiel</button></div>
+<p class="muted help" style="font-size:14px">Tippe aufs Spielfeld (oder Leertaste), um ein Messer in den drehenden Stamm zu werfen. Trifft es ein Messer, das schon steckt, ist das Spiel vorbei. Sind alle Messer einer Stufe drin, zerbricht der Stamm. Jede 5. Stufe ist ein Boss mit sprunghafter Drehung. Punkte: Messer 1, Apfel getroffen 2, Boss geschafft 5.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="messer.js"></script>
+</body>
+</html>
