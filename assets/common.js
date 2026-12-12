@@ -579,6 +579,7 @@
     { id: "ringsort", dir: "apps", title: "Ringe sortieren" },
     { id: "popit", dir: "apps", title: "Pop-It" },
     { id: "zahlenpaare", dir: "apps", title: "Zahlenpaare" },
+    { id: "popitduell", dir: "apps", title: "Pop-It zu zweit" },
     { id: "schach", dir: "apps", title: "Schach" },
     { id: "schiffe", dir: "apps", title: "Schiffe versenken" },
     { id: "codeknacken", dir: "apps", title: "Code knacken" },
