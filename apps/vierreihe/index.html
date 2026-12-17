@@ -36,6 +36,9 @@
   var mode = "cpu", level = "mid", score = store.get("c4.score", { a: 0, b: 0, d: 0 }), pending = [], cpuT = 0;
   var cv = $("#cv"), ctx = cv.getContext("2d"), cs = 0;
   var b, h, turn, over, moves, win, starter = 1, busy = false, fall = null;
+  /* gegen das Gerät: Farbe wechselt bei jedem Laden der Seite (Rot, dann Gelb, …) und bleibt bis zum nächsten Laden */
+  var side = store.get("c4.side", 0); store.set("c4.side", 1 - side);
+  var human = side ? 2 : 1, cpuP = 3 - human;
   var raf = window.requestAnimationFrame || window.msRequestAnimationFrame || function (f) { return setTimeout(function () { f(+new Date()); }, 16); };
 
   /* alle 69 möglichen Viererreihen; Feld = Spalte * R + Zeile (Zeile 0 unten) */
@@ -87,8 +90,8 @@
     for (j = 0; j < C; j++) { if (h[ORDER[j]] < R) { free.push(ORDER[j]); } }
     if (level === "easy" && rnd(100) < 35) { return free[rnd(free.length)]; }
     for (j = 0; j < free.length; j++) {
-      c = free[j]; cell = c * R + h[c]; b[cell] = 2; h[c]++;
-      v = wins(cell, 2) ? 1e9 : -negamax(depth - 1, -Infinity, -bestV, 1);
+      c = free[j]; cell = c * R + h[c]; b[cell] = cpuP; h[c]++;
+      v = wins(cell, cpuP) ? 1e9 : -negamax(depth - 1, -Infinity, -bestV, human);
       h[c]--; b[cell] = 0;
       if (v > bestV) { bestV = v; bestC = c; }
     }
@@ -128,30 +131,30 @@
     }
     raf(step);
   }
-  /* online: Rot (1) gehört dem Sitz, der beginnt */
-  function myP() { return MP.seat() === MP.first() ? 1 : 2; }
-  function seatOf(p) { return p === 1 ? MP.first() : 1 - MP.first(); }
-  function cpuTurn() { return mode === "cpu" && turn === 2; }
+  /* online: Rot (1) gehört dem Sitz, der die erste Partie der Revanche-Folge begonnen hat – die Farbe bleibt bei der Revanche */
+  function myP() { return MP.seat() === MP.origin() ? 1 : 2; }
+  function seatOf(p) { return p === 1 ? MP.origin() : 1 - MP.origin(); }
+  function cpuTurn() { return mode === "cpu" && turn === cpuP; }
   function locked() { return cpuTurn() || (mode === "online" && turn !== myP()); }
   function cname(p) { return p === 1 ? "Rot" : "Gelb"; }
   function lab(p) {
     if (mode === "local") { return cname(p); }
     if (mode === "online") { return p === myP() ? "Du (" + cname(p) + ")" : MP.names()[seatOf(p)] + " (" + cname(p) + ")"; }
-    return p === 1 ? "Du (Rot)" : "Computer (Gelb)";
+    return p === 1 ? "Du (" + cname(human) + ")" : "Computer (" + cname(cpuP) + ")";   // gegen das Gerät: links du, rechts das Gerät
   }
   function labels() {
-    var me = mode === "online" ? myP() : 1;
+    var me = mode === "online" ? myP() : human;
     $("#cAl").textContent = lab(1); $("#cBl").textContent = lab(2);
     $("#cA").textContent = score.a; $("#cB").textContent = score.b; $("#cD").textContent = score.d;
     $("#cNew").disabled = mode === "online";
-    if (!over) { $("#cMsg").textContent = mode === "local" ? cname(turn) + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === 1 ? "Du bist dran" : "Computer denkt …"; }
+    if (!over) { $("#cMsg").textContent = mode === "local" ? cname(turn) + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
   }
   function newRound() {
     var j;
     clearTimeout(cpuT);
     b = []; for (j = 0; j < C * R; j++) { b.push(0); }
     h = [0, 0, 0, 0, 0, 0, 0]; moves = 0; over = false; win = null; busy = false; fall = null; pending = [];
-    if (mode === "online") { turn = 1; } else { turn = starter; starter = 3 - starter; }
+    if (mode === "online") { turn = MP.first() === MP.origin() ? 1 : 2; } else { turn = starter; starter = 3 - starter; }
     labels(); draw();
     if (cpuTurn()) { cpuT = setTimeout(cpu, 400); }
   }
@@ -163,9 +166,9 @@
     win = wins(cell, p);
     if (win || moves === C * R) {
       over = true;
-      if (win) { score[p === 1 ? "a" : "b"]++; } else { score.d++; }
+      if (win) { score[(mode === "cpu" ? p === human : p === 1) ? "a" : "b"]++; } else { score.d++; }
       if (mode !== "online") { store.set("c4.score", score); }
-      me = mode === "online" ? myP() : 1;
+      me = mode === "online" ? myP() : human;
       $("#cMsg").textContent = !win ? "Unentschieden – das Feld ist voll" : mode === "local" ? cname(p) + " gewinnt!" : p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
       if (mode === "online") { MP.end(win ? seatOf(p) : -1); }
     } else { turn = 3 - p; }
