@@ -19,6 +19,9 @@
 #toolList.v-grid .home-group .tool .ic { position: absolute; left: 50%; top: 18%; margin: 0 0 0 -22px; }
 #toolList.v-grid .home-group .tool .tx { position: absolute; left: 6px; right: 6px; bottom: 12%; text-align: center; }
 #toolList.v-grid .home-group .tool b { font-size: 13px; line-height: 1.2; }
+/* Silbentrennung nur für Wörter, die sonst überstehen (setzt hyph() im Skript) */
+.tool b .hy { -webkit-hyphens: auto; -ms-hyphens: auto; hyphens: auto; }
+.tool b.brk { word-wrap: break-word; overflow-wrap: break-word; }
 #toolList.v-grid .home-group .tool .d { display: none; }
 @media (min-width: 560px) { #toolList.v-grid .home-group .tool { width: 23%; width: calc(25% - 8px); padding-bottom: 23%; padding-bottom: calc(25% - 8px); } }
 /* Listen-Ansicht in Metro */
@@ -150,14 +153,6 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
 <!--/apps-->
 </div>
 <p class="muted" id="noHit" hidden>Kein Werkzeug gefunden.</p>
-<div id="nopeBox">
-<h2>Nicht enthalten</h2>
-<div class="card"><ul class="nope">
-<li><b>Akku, Sensoren, Taschenlampe (Blitz), Wach halten, Vibration, Verbundene Geräte (Kamera, Mikrofon, USB, Bluetooth, Seriell)</b>: Der Browser des Windows Phones bietet diese Schnittstellen nicht.</li>
-<li><b>Transkription</b>: Braucht WebAssembly und WebGPU, die der Browser des Windows Phones nicht kennt.</li>
-<li><b>Netzwerkscan</b>: Browser können keine rohen Netzwerkverbindungen öffnen.</li>
-</ul></div>
-</div>
 <h2>Startbildschirm-Symbol</h2>
 <div class="card">
 <p class="muted" style="font-size:14px;margin:0 0 10px">Zeigt das Symbol groß, bündig oben, links und rechts. Antippen schließt es wieder. Lass es angezeigt und füge die Seite dann im Browsermenü zum Startbildschirm hinzu, damit die Kachel das Symbol zeigt. Die Farbe folgt deiner Akzentfarbe.</p>
@@ -179,6 +174,69 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
   /* Auf dem edding-Server führt der Pfeil oben links zurück zur Startseite */
   if (window.UI && UI.onServer) { $("#homeBtn").style.display = ""; }
   var list = $$("#toolList .tool"), groups = $$("#toolList .home-group"), i;
+  /* Innerhalb jeder Gruppe alphabetisch (Umlaute wie der Grundbuchstabe) */
+  function titleOf(a) { var b = a.getElementsByTagName("b")[0]; return b ? b.textContent || b.innerText || "" : ""; }
+  function byTitle(a, b) { return titleOf(a).localeCompare(titleOf(b), "de"); }
+  for (i = 0; i < groups.length; i++) {
+    var gl = $$(".tool", groups[i]).sort(byTitle), gk;
+    for (gk = 0; gk < gl.length; gk++) { groups[i].appendChild(gl[gk]); }
+  }
+  list = $$("#toolList .tool");
+  /* Lange Wörter in Titeln (z. B. „Galgenmännchen“ in der Kachelansicht) nur dann mit Bindestrich trennen,
+     wenn sie sonst über den Rand ragen würden: jedes Wort als eigene Spanne messen, zu breite bekommen .hy */
+  function hyph() {
+    var bs = $$("#toolList .tool b"), k, j, b, w, sp, t, parts;
+    for (k = 0; k < bs.length; k++) {
+      b = bs[k]; w = b.clientWidth;
+      if (!w) { continue; }
+      if (!b.getElementsByTagName("span").length) {
+        if (b.scrollWidth <= w + 1) { continue; }
+        t = b.textContent || b.innerText || ""; parts = t.split(" ");
+        for (j = 0; j < parts.length; j++) { parts[j] = "<span>" + esc(parts[j]) + "</span>"; }
+        b.innerHTML = parts.join(" ");
+      }
+      sp = b.getElementsByTagName("span");
+      for (j = 0; j < sp.length; j++) { sp[j].className = ""; sp[j].className = sp[j].offsetWidth > w + 1 ? "hy" : ""; }
+      /* trennt der Browser nicht (steht noch über): eigene Trennstellen, zur Not irgendwo umbrechen */
+      if (b.scrollWidth > w + 1) {
+        for (j = 0; j < sp.length; j++) { t = sp[j].textContent || ""; if (sp[j].className === "hy" && t.indexOf("\u00AD") < 0) { sp[j].textContent = silben(t); } }
+      }
+      b.className = b.scrollWidth > w + 1 ? "brk" : "";
+    }
+  }
+  /* Eigene Silbentrennung als Rückfall, wenn der Browser nicht trennt (z. B. IE11 ohne Wörterbuch):
+     einfache deutsche Regel – zwischen zwei Vokalgruppen kommt der letzte Mitlaut (ch, ck, sch, ph, qu als einer) in die neue Silbe.
+     Eingefügt werden weiche Trennstellen (\u00AD), die nur beim Umbruch einen Strich zeigen. */
+  function silben(w) {
+    var V = "aeiouäöüyAEIOUÄÖÜY", i = 0, n = w.length, units = [], u, out = "", k, lastV = -1, cons = [];
+    if (n < 6) { return w; }
+    while (i < n) {   // in Laute zerlegen
+      u = w.substr(i, 3).toLowerCase() === "sch" ? w.substr(i, 3) : /^(ch|ck|ph|qu|th)$/i.test(w.substr(i, 2)) ? w.substr(i, 2) : w.charAt(i);
+      units.push(u); i += u.length;
+    }
+    function isV(x) { return x.length === 1 && V.indexOf(x) >= 0; }
+    function isL(x) { return /^[A-Za-zÄÖÜäöüß]+$/.test(x); }
+    var cut = {};   // Index in units, vor dem getrennt werden darf
+    for (k = 0; k < units.length; k++) {
+      if (!isL(units[k])) { lastV = -1; cons = []; continue; }
+      if (isV(units[k])) {
+        if (lastV >= 0 && cons.length) {   // „bl, br, pl, pr, tr, dr, kr, kl, gr, gl, fr, fl, schr, schl, schw, kn“ bleiben zusammen (Mauer-bre-cher)
+          var c2 = cons.length >= 2 ? (units[cons[cons.length - 2]] + units[cons[cons.length - 1]]).toLowerCase() : "";
+          cut[/^(bl|br|pl|pr|tr|dr|kr|kl|gr|gl|fr|fl|schr|schl|schw|kn)$/.test(c2) ? cons[cons.length - 2] : cons[cons.length - 1]] = 1;
+        }
+        lastV = k; cons = [];
+      } else if (lastV >= 0) { cons.push(k); }
+    }
+    var pos = 0;
+    for (k = 0; k < units.length; k++) {
+      if (cut[k] && pos >= 2 && n - pos >= 2) { out += "\u00AD"; }
+      out += units[k]; pos += units[k].length;
+    }
+    return out;
+  }
+
+  var hyT = 0;
+  if (window.addEventListener) { window.addEventListener("resize", function () { clearTimeout(hyT); hyT = setTimeout(hyph, 150); }, false); }
   /* Zwei Bereiche: Tools & Nützliches, Unterhaltung & Spiele. Gewählt über ?bereich=… (z. B. von der
      edding-Startseite), sonst der zuletzt benutzte. Beim Suchen werden beide Bereiche durchsucht. */
   var AREAS = {
@@ -228,6 +286,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
   function applyView() {
     var v = view || (metro() ? "grid" : "list");
     $("#toolList").className = v === "grid" && !metro() ? "v-grid" : v === "list" && metro() ? "v-list" : "";
+    setTimeout(hyph, 0);
     $("#viewBtn").innerHTML = v === "grid" ? ICON_LIST : ICON_GRID;
     $("#viewBtn").setAttribute("aria-label", v === "grid" ? "Als Liste anzeigen" : "Als Kacheln anzeigen");
   }
@@ -244,6 +303,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     for (j = 0; j < groups.length; j++) { groups[j].style.display = $$(".tool", groups[j]).filter(function (a) { return a.style.display !== "none"; }).length ? "" : "none"; }
     $("#noHit").hidden = n > 0;
     $("#noHit").style.display = n > 0 ? "none" : "";
+    hyph();
   }
   function setArea(a, push) {
     area = a; store.set("area", a);
@@ -255,7 +315,6 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     var box = $("#areas"), cur = $('#areas a[data-a="' + a + '"]');
     box.scrollLeft = cur ? cur.offsetLeft - box.offsetLeft : 0;
     $("#areaSub").innerHTML = AREAS[a];
-    $("#nopeBox").style.display = a === "tools" ? "" : "none";
     if (push && history.replaceState) { try { history.replaceState(null, "", "?bereich=" + a); } catch (e) {} }
     filter();
   }
@@ -278,13 +337,16 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
   var favBox = document.createElement("div"); favBox.className = "home-group"; favBox.id = "favGroup"; favBox.setAttribute("data-area", "fav");
   $("#toolList").insertBefore(favBox, $("#toolList").firstChild);
   function drawFavs() {
-    var f = favList(), h = "", k, j, q = $("#q").value.replace(/^\s+|\s+$/g, "");
+    var f = favList(), h = "", k, j, q = $("#q").value.replace(/^\s+|\s+$/g, ""), fl = [];
     favBox.innerHTML = "<h2>Favoriten</h2>";
     for (k = 0; k < f.length; k++) {
       for (j = 0; j < list.length; j++) {
-        if (toolId(list[j]) === f[k] && passes(list[j])) { var c = list[j].cloneNode(true); c.style.display = ""; favBox.appendChild(c); break; }
+        if (toolId(list[j]) === f[k] && passes(list[j])) { fl.push(list[j]); break; }
       }
     }
+    fl.sort(byTitle);
+    for (k = 0; k < fl.length; k++) { var c = fl[k].cloneNode(true); c.style.display = ""; favBox.appendChild(c); }
+    hyph();
     favBox.style.display = !q && favBox.getElementsByTagName("a").length ? "" : "none";
     for (j = 0; j < list.length; j++) { star(list[j]); }
   }
