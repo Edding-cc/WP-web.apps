@@ -173,6 +173,8 @@
       if (mode === "online") { MP.end(win ? seatOf(p) : -1); }
     } else { turn = 3 - p; }
     if (quiet) { return; }
+    SND.play("stein");
+    if (over) { setTimeout(function () { SND.end(!win ? null : mode === "local" || p === (mode === "online" ? myP() : human)); }, 300); }
     labels(); draw();
     if (!over && cpuTurn()) { cpuT = setTimeout(cpu, 60); }
     flush();

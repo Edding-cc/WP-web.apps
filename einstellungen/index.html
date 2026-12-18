@@ -20,6 +20,12 @@
   <div id="designSw"></div>
 </div>
 <div class="card">
+  <h3>Töne</h3>
+  <p class="muted" style="font-size:14px;margin:0 0 10px">Töne in Spielen (Klick, Treffer, Würfel, Sieg, Niederlage). Gilt für alle Apps; in jedem Spiel gibt es dafür auch den Lautsprecher oben.</p>
+  <div class="seg" id="sndOn" style="margin:0 10px 10px 0"><button data-v="1">An</button><button data-v="0">Aus</button></div>
+  <div class="seg" id="sndVol"><button data-v="0">Leise</button><button data-v="1">Mittel</button><button data-v="2">Laut</button></div>
+</div>
+<div class="card">
   <h3>Rangliste</h3>
   <div id="lbSet"></div>
 </div>
@@ -45,6 +51,14 @@
   "use strict";
   UI.switcher($("#designSw"));
   LBC.settings($("#lbSet"));
+  function sndSeg(id, cur, fn) {
+    var el = $(id), bs = el.getElementsByTagName("button"), i;
+    function up(v) { for (var k = 0; k < bs.length; k++) { bs[k].setAttribute("aria-pressed", bs[k].getAttribute("data-v") === String(v) ? "true" : "false"); } }
+    up(cur);
+    for (i = 0; i < bs.length; i++) { bs[i].onclick = function () { var v = this.getAttribute("data-v"); up(v); fn(v); }; }
+  }
+  sndSeg("#sndOn", SND.on() ? 1 : 0, function (v) { SND.set({ on: v === "1" }); SND.play("klick"); });
+  sndSeg("#sndVol", SND.cfg().vol, function (v) { SND.set({ vol: +v }); SND.play("klick"); });
   /* Akzentfarbe und Hell/Dunkel gelten für alle Seiten und werden nur auf der edding-Startseite eingestellt */
   $("#palNote").innerHTML = UI.onServer
     ? 'Akzentfarbe, Hell/Dunkel und OLED-Schwarz stellst du für alle Seiten zentral auf der <a href="/">edding-Startseite</a> ein.'

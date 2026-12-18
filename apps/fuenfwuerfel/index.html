@@ -118,8 +118,9 @@ html.fs .card { padding: 4px 10px !important; }
     if (G.over || G.rolls >= 3 || spinning) { return; }
     // die Würfel rollen kurz, bevor die Augen stehen bleiben
     var fin = [], k, n = 0;
-    for (k = 0; k < 5; k++) { fin.push(G.held[k] ? G.dice[k] : 1 + rnd(6)); }
-    spinning = true;
+    var free = 0;
+    for (k = 0; k < 5; k++) { fin.push(G.held[k] ? G.dice[k] : 1 + rnd(6)); if (!G.held[k]) { free++; } }
+    spinning = true; SND.play("wuerfel", { n: Math.min(3, free) });
     (function t() {
       var j;
       if (n < 7) { for (j = 0; j < 5; j++) { if (!G.held[j]) { G.dice[j] = 1 + rnd(6); } } render(true); n++; setTimeout(t, 70); return; }
@@ -131,7 +132,7 @@ html.fs .card { padding: 4px 10px !important; }
     if (G.over || !G.rolls || G.sheets[G.p][k] !== null) { return; }
     var c = counts(G.dice), v = CATS[k].f(c.c, c.s), done = true, p, j;
     if (!v && !confirm(CATS[k].n + " mit 0 Punkten streichen?")) { return; }
-    G.sheets[G.p][k] = v;
+    G.sheets[G.p][k] = v; SND.play("klick");
     G.rolls = 0; G.held = [false, false, false, false, false];
     G.p = (G.p + 1) % G.n;
     for (p = 0; p < G.n; p++) { for (j = 0; j < 13; j++) { if (G.sheets[p][j] === null) { done = false; } } }
@@ -139,9 +140,10 @@ html.fs .card { padding: 4px 10px !important; }
     save(); render();
   }
   function finish() {
-    var t = [], p, m = 0, msg;
+    var t = [], p, m = 0, msg, rec = false;
     G.over = true;
-    for (p = 0; p < G.n; p++) { t.push(total(G.sheets[p])); if (t[p] > best) { best = t[p]; store.set("five.best", best); } m = Math.max(m, t[p]); }
+    for (p = 0; p < G.n; p++) { t.push(total(G.sheets[p])); if (t[p] > best) { best = t[p]; rec = true; store.set("five.best", best); } m = Math.max(m, t[p]); }
+    setTimeout(function () { SND.end(G.n === 1 ? (rec ? true : null) : t[0] === t[1] ? null : true); }, 300);   // allein: neuer Bestwert = Sieg
     if (G.n === 1) { msg = "Spielende: " + t[0] + " Punkte"; if (window.LBC) { LBC.submit("fuenfwuerfel", t[0], null, "Fünf Würfel", ""); } }
     else if (t[0] === t[1]) { msg = "Unentschieden mit " + t[0] + " Punkten"; }
     else { msg = "Spieler " + (t[0] > t[1] ? 1 : 2) + " gewinnt mit " + m + " Punkten"; }
@@ -149,7 +151,7 @@ html.fs .card { padding: 4px 10px !important; }
   }
   $("#fd").onclick = function (e) {
     var b = closest(e.target, "button"); if (!b || !G.rolls || G.over || spinning) { return; }
-    var k = +b.getAttribute("data-k"); G.held[k] = !G.held[k]; save(); render();
+    var k = +b.getAttribute("data-k"); G.held[k] = !G.held[k]; SND.play("klick"); save(); render();
   };
   $("#fs").onclick = function (e) { var r = closest(e.target, "tr"); if (r && r.getAttribute("data-k") != null) { pick(+r.getAttribute("data-k")); } };
   $("#fRoll").onclick = roll;
