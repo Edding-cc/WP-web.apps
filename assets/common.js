@@ -480,6 +480,61 @@
     }, 350);
   }
 
+  /* ---------- Töne (Paket 6) ----------
+     Der IE11 auf Windows Phone 8.1 kennt kein WebAudio. Darum spielen hier kleine MP3-Dateien (assets/toene/), die aus
+     denselben Klängen wie in systemtools-web erzeugt sind. Nur fünf Grundtöne; andere Namen werden darauf abgebildet
+     oder bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
+     Gleiche Schnittstelle: SND.play(name, {delay}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
+  var SND_MAP = { klick: "klick", zug: "klick", stein: "klick", linie: "klick", karte: "klick", ratsche: "klick", rochade: "klick", schach: "klick", tick: "klick", los: "klick", abprall: "klick", wand: "klick", pop: "klick",
+    schlag: "treffer", treffer: "treffer", explosion: "treffer", versenkt: "treffer",
+    sieg: "sieg", bonus: "sieg", niederlage: "niederlage", aus: "niederlage", wuerfel: "wuerfel" };
+  var SND_APPS = ["schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
+    "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
+    "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
+    "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen"];
+  var SND = (function () {
+    var VOL = [0.3, 0.6, 1], pool = {}, ok = !!w.Audio;
+    function cfg() { var c = store.get("snd", null) || {}; return { on: c.on !== false, vol: VOL[c.vol] != null ? c.vol : 1 }; }
+    function get(f) {   // zwei Spieler je Datei, damit schnelle Wiederholungen nicht abbrechen
+      var l = pool[f], k, a;
+      if (!l) { l = pool[f] = []; for (k = 0; k < 2; k++) { try { a = new w.Audio((w.ROOT || "") + "assets/toene/" + f + ".mp3"); a.preload = "auto"; l.push(a); } catch (e) {} } l.i = 0; }
+      if (!l.length) { return null; }
+      l.i = (l.i + 1) % l.length; return l[l.i];
+    }
+    function now(f) {
+      var a = get(f); if (!a) { return; }
+      try { a.volume = VOL[cfg().vol]; if (a.currentTime) { a.currentTime = 0; } a.play(); } catch (e) {}
+    }
+    function play(name, opt) {
+      var f = SND_MAP[name];
+      if (!f || !ok || !cfg().on || d.hidden) { return; }
+      if (opt && opt.delay) { setTimeout(function () { now(f); }, opt.delay * 1000); } else { now(f); }
+    }
+    function set(c) { store.set("snd", assign({}, store.get("snd", {}), c)); }
+    return {
+      play: play, cfg: cfg, set: set,
+      on: function () { return cfg().on; },
+      end: function (won) { play(won == null ? "klick" : won ? "sieg" : "niederlage"); },
+      pen: function () { return { move: function () {}, stop: function () {} }; },
+      fx: function () {}
+    };
+  })();
+  function spkSvg(on) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/>' +
+      (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' : '<path d="M16 9l5 6M21 9l-5 6"/>') + "</svg>";
+  }
+  function initSndBtn() {
+    var m = /\/apps\/([^\/]+)\/(index\.html)?$/.exec(w.location.pathname), hd = $("header.top .wrap"), b, i, hit = false;
+    if (!m || !hd || $("#sndBtn")) { return; }
+    for (i = 0; i < SND_APPS.length; i++) { if (SND_APPS[i] === decodeURIComponent(m[1])) { hit = true; } }
+    if (!hit) { return; }
+    b = d.createElement("button"); b.className = "iconbtn"; b.id = "sndBtn";
+    function upd() { var on = SND.on(); b.innerHTML = spkSvg(on); b.setAttribute("aria-pressed", on ? "true" : "false"); b.setAttribute("aria-label", on ? "Ton aus" : "Ton an"); }
+    b.onclick = function () { var on = !SND.on(); SND.set({ on: on }); upd(); if (on) { SND.play("klick"); } toast(on ? "Ton an" : "Ton aus"); };
+    upd();
+    hd.insertBefore(b, $("#favBtn") || $("#fsBtn") || hd.querySelector('a[href$="einstellungen/"]') || null);
+  }
+
   /* ---------- FPS-Messung und Overlay ---------- */
   var POS = ["Oben links", "Oben Mitte", "Oben rechts", "Mitte links", "Mitte", "Mitte rechts", "Unten links", "Unten Mitte", "Unten rechts"];
   var fpsCfg = assign({ on: false, pos: 2, color: "#ffffff", bg: "#000000", bgOn: true, bgAlpha: 60, size: 16, radius: 8 }, store.get("fps", {}));
@@ -655,6 +710,7 @@
 
   w.favList = favList; w.isFav = isFav; w.toggleFav = toggleFav; w.starSvg = starSvg;
   if (d.body) { initFavBtn(); } else { d.addEventListener("DOMContentLoaded", initFavBtn, false); }
+  if (d.body) { initSndBtn(); } else { d.addEventListener("DOMContentLoaded", initSndBtn, false); }
   w.$ = $; w.$$ = $$; w.closest = closest; w.esc = esc; w.assign = assign; w.store = store;
   w.toast = toast; w.copy = copy; w.nf = nf; w.kv = kv;
   w.hexToRgb = hexToRgb; w.rgbToHex = rgbToHex; w.mix = mix; w.rgbToHsl = rgbToHsl; w.hslToHex = hslToHex;
@@ -666,7 +722,7 @@
   w.themeCss = themeCss; w.rnd = rnd; w.shuffle = shuffle; w.secureRandom = secureRandom; w.randU32 = randU32;
   w.onPress = onPress; w.onSwipe = onSwipe; w.onArrows = onArrows; w.contentWidth = contentWidth;
   w.isFs = isFs; w.availHeight = availHeight; w.fitWidth = fitWidth;
-  w.pad = pad; w.fmtDur = fmtDur; w.parseNum = parseNum; w.fmtG = fmtG; w.beep = beep;
+  w.pad = pad; w.fmtDur = fmtDur; w.parseNum = parseNum; w.fmtG = fmtG; w.beep = beep; w.SND = SND;
 
   applyTheme();
   if (w.UI) { w.UI.on(function () { applyTheme(); }); }

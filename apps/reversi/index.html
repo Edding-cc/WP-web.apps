@@ -202,6 +202,7 @@
     if (!m || over) { return; }
     b = apply(b, m, turn); last = m.i;
     next(quiet);
+    if (!quiet) { SND.play("stein"); if (over) { var n = count(b), me = mode === "online" ? myP() : 1; setTimeout(function () { SND.end(n[0] === n[1] ? null : mode === "local" || n[me - 1] > n[2 - me]); }, 350); } }
   }
   /* Zug aus der Online-Partie (Feld oder Passen) */
   function onlineMove(d, quiet) {
