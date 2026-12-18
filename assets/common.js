@@ -485,7 +485,7 @@
      denselben Klängen wie in systemtools-web erzeugt sind (alle Töne; Würfeln mit 2+ Würfeln = wuerfel2). Nur der Zeichenblock-Stift
      und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
      Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
-  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer versenkt wand wuerfel wuerfel2 zisch zug";
+  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch plop pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer versenkt wand wuerfel wuerfel2 zisch zug";
   var SND_APPS = ["schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
