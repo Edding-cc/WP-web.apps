@@ -481,40 +481,39 @@
   }
 
   /* ---------- Töne (Paket 6) ----------
-     Der IE11 auf Windows Phone 8.1 kennt kein WebAudio. Darum spielen hier kleine MP3-Dateien (assets/toene/), die aus
-     denselben Klängen wie in systemtools-web erzeugt sind. Nur fünf Grundtöne; andere Namen werden darauf abgebildet
-     oder bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
-     Gleiche Schnittstelle: SND.play(name, {delay}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
-  var SND_MAP = { klick: "klick", zug: "klick", stein: "klick", linie: "klick", karte: "klick", ratsche: "klick", rochade: "klick", schach: "klick", tick: "klick", los: "klick", abprall: "klick", wand: "klick", pop: "klick",
-    schlag: "treffer", treffer: "treffer", explosion: "treffer", versenkt: "treffer",
-    sieg: "sieg", bonus: "sieg", niederlage: "niederlage", aus: "niederlage", wuerfel: "wuerfel" };
+     Der IE11 auf Windows Phone 8.1 kennt kein WebAudio. Darum spielen hier kleine MP3-Dateien (assets/toene/<name>.mp3), die aus
+     denselben Klängen wie in systemtools-web erzeugt sind (alle Töne; Würfeln mit 2+ Würfeln = wuerfel2). Nur der Zeichenblock-Stift
+     und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
+     Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
+  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer versenkt wand wuerfel wuerfel2 zisch zug";
   var SND_APPS = ["schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
-    "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen"];
+    "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen",
+    "asteroiden", "snake", "tetris", "mauerbrecher", "flattervogel", "pingpong", "bubbles", "messer", "holzfaeller", "wheelie", "animaltower", "blockpuzzle"];
   var SND = (function () {
     var VOL = [0.3, 0.6, 1], pool = {}, ok = !!w.Audio;
     function cfg() { var c = store.get("snd", null) || {}; return { on: c.on !== false, vol: VOL[c.vol] != null ? c.vol : 1 }; }
-    function get(f) {   // zwei Spieler je Datei, damit schnelle Wiederholungen nicht abbrechen
+    function get(f) {   // drei Spieler je Datei, damit schnelle Wiederholungen nicht abbrechen
       var l = pool[f], k, a;
-      if (!l) { l = pool[f] = []; for (k = 0; k < 2; k++) { try { a = new w.Audio((w.ROOT || "") + "assets/toene/" + f + ".mp3"); a.preload = "auto"; l.push(a); } catch (e) {} } l.i = 0; }
+      if (!l) { l = pool[f] = []; for (k = 0; k < 3; k++) { try { a = new w.Audio((w.ROOT || "") + "assets/toene/" + f + ".mp3"); a.preload = "auto"; l.push(a); } catch (e) {} } l.i = 0; }
       if (!l.length) { return null; }
       l.i = (l.i + 1) % l.length; return l[l.i];
     }
-    function now(f) {
+    function now(f, v) {
       var a = get(f); if (!a) { return; }
-      try { a.volume = VOL[cfg().vol]; if (a.currentTime) { a.currentTime = 0; } a.play(); } catch (e) {}
+      try { a.volume = Math.max(0, Math.min(1, VOL[cfg().vol] * v)); if (a.currentTime) { a.currentTime = 0; } a.play(); } catch (e) {}
     }
     function play(name, opt) {
-      var f = SND_MAP[name];
-      if (!f || !ok || !cfg().on || d.hidden) { return; }
-      if (opt && opt.delay) { setTimeout(function () { now(f); }, opt.delay * 1000); } else { now(f); }
+      var f = name === "wuerfel" && opt && opt.n > 1 ? "wuerfel2" : name, v = opt && opt.vol != null ? opt.vol : 1;
+      if (!ok || !cfg().on || d.hidden || (" " + SND_FILES + " ").indexOf(" " + f + " ") < 0) { return; }
+      if (opt && opt.delay) { setTimeout(function () { now(f, v); }, opt.delay * 1000); } else { now(f, v); }
     }
     function set(c) { store.set("snd", assign({}, store.get("snd", {}), c)); }
     return {
       play: play, cfg: cfg, set: set,
       on: function () { return cfg().on; },
-      end: function (won) { play(won == null ? "klick" : won ? "sieg" : "niederlage"); },
+      end: function (won) { play(won == null ? "remis" : won ? "sieg" : "niederlage"); },
       pen: function () { return { move: function () {}, stop: function () {} }; },
       fx: function () {}
     };

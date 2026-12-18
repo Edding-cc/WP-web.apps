@@ -41,7 +41,7 @@
   };
   var COL = { I: "#29b6d6", O: "#e8c22a", T: "#9c5bd1", S: "#43b047", Z: "#e0483e", J: "#3a6fe0", L: "#ee8a22" };
   var cv = $("#tc"), ctx = cv.getContext("2d"), nv = $("#tn"), nctx = nv.getContext("2d"), cs = 16;
-  var grid, cur, next, bag = [], score, lines, level, running = false, over = true, timer = 0, best = store.get("tetris.best", 0);
+  var grid, cur, next, bag = [], score, lines, level, running = false, over = true, timer = 0, best = store.get("tetris.best", 0), best0 = 0;
 
   function newBag() { bag = shuffle(["I", "O", "T", "S", "Z", "J", "L"]); }
   function take() { if (!bag.length) { newBag(); } return bag.pop(); }
@@ -86,6 +86,7 @@
       score += [0, 100, 300, 500, 800][full] * level; lines += full;
       level = Math.floor(lines / 10) + 1;
     }
+    SND.play(full ? "reihe" : "klick");
     spawn();
   }
   function spawn() {
@@ -116,7 +117,7 @@
   }
   function newGame() {
     var y; grid = []; for (y = 0; y < H; y++) { grid.push(emptyRow()); }
-    score = 0; lines = 0; level = 1; over = false; newBag(); next = take();
+    score = 0; lines = 0; level = 1; over = false; newBag(); next = take(); best0 = best;
     spawn(); resume();
   }
   function resume() {
@@ -130,6 +131,7 @@
   }
   function gameOver() {
     running = false; over = true; clearTimeout(timer); stats(); draw();
+    SND.play(score > best0 && score > 0 ? "sieg" : "aus");   // neuer Bestwert: Sieg-Ton
     $("#tStart").textContent = "Neues Spiel";
     if (window.LBC) { LBC.submit("tetris", score, null, "Tetris", ""); }
   }
