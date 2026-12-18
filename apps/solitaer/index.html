@@ -76,7 +76,7 @@
     run = src.splice(i, src.length - i);
     for (k = 0; k < run.length; k++) { dst.push(run[k]); }
     if (from.charAt(0) === "t" && src.length && !top(src).up) { top(src).up = true; }
-    G.moves++; started();
+    G.moves++; started(); SND.play(to.charAt(0) === "f" ? "punkt" : "karte");
     return true;
   }
   /* beste Stelle: einzelne Karte zuerst auf eine Ablage, sonst an eine Spalte (belegte vor leeren) */
@@ -95,13 +95,13 @@
     } else {
       for (var k = 0; k < draw && G.stock.length; k++) { var d = G.stock.pop(); d.up = true; G.waste.push(d); }
     }
-    G.moves++; started();
+    G.moves++; started(); SND.play("karte");
   }
   function allUp() { for (var k = 0; k < 7; k++) { for (var j = 0; j < G.t[k].length; j++) { if (!G.t[k][j].up) { return false; } } } return !G.stock.length && !G.waste.length; }
   function checkWin() {
     var n = G.f[0].length + G.f[1].length + G.f[2].length + G.f[3].length;
     if (n === 52 && !G.won) {
-      G.won = true; stopTimer(); stats.won++;
+      G.won = true; stopTimer(); stats.won++; SND.play("sieg", { delay: .3 });
       if (!stats.best[draw] || G.time < stats.best[draw]) { stats.best[draw] = G.time; }
       store.set("sol.stats", stats);
       $("#sMsg").textContent = "Gewonnen in " + G.moves + " Zügen und " + fmtDur(G.time * 1000) + "!";

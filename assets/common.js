@@ -490,7 +490,8 @@
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
     "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen",
-    "asteroiden", "snake", "tetris", "mauerbrecher", "flattervogel", "pingpong", "bubbles", "messer", "holzfaeller", "wheelie", "animaltower", "blockpuzzle"];
+    "asteroiden", "snake", "tetris", "mauerbrecher", "flattervogel", "pingpong", "bubbles", "messer", "holzfaeller", "wheelie", "animaltower", "blockpuzzle",
+    "minesweeper", "2048", "sudoku", "memory", "solitaer", "popit", "ringsort", "zahlenpaare", "codeknacken", "galgen", "schiebepuzzle", "lichteraus", "reaktion", "wuerfel", "gluecksrad", "zaehler"];
   var SND = (function () {
     var VOL = [0.3, 0.6, 1], pool = {}, ok = !!w.Audio;
     function cfg() { var c = store.get("snd", null) || {}; return { on: c.on !== false, vol: VOL[c.vol] != null ? c.vol : 1 }; }

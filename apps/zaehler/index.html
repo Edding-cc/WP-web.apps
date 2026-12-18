@@ -43,12 +43,12 @@
     }
     $("#cList").innerHTML = h || '<div class="card muted">Kein Zähler vorhanden.</div>';
     var ds = $$("#cList [data-a=dec]");
-    for (i = 0; i < ds.length; i++) { (function (b) { onPress(b, function () { var c = list[+b.getAttribute("data-i")]; c.v--; save(); b.parentNode.parentNode.querySelector(".v").textContent = c.v; }, 120); })(ds[i]); }
+    for (i = 0; i < ds.length; i++) { (function (b) { onPress(b, function () { var c = list[+b.getAttribute("data-i")]; c.v--; save(); SND.play("klick", { vol: .7 }); b.parentNode.parentNode.querySelector(".v").textContent = c.v; }, 120); })(ds[i]); }
   }
   $("#cList").onclick = function (e) {
     var b = closest(e.target, "[data-a]"); if (!b) { return; }
     var i = +b.getAttribute("data-i"), a = b.getAttribute("data-a"), c = list[i];
-    if (a === "inc") { c.v++; save(); b.querySelector(".v").textContent = c.v; return; }
+    if (a === "inc") { c.v++; save(); SND.play("klick"); b.querySelector(".v").textContent = c.v; return; }
     if (a === "dec") { return; }
     if (a === "rst") { if (c.v && confirm("„" + c.n + "“ auf 0 setzen?")) { c.v = 0; } }
     else if (a === "ren") { var n = prompt("Neuer Name", c.n); if (n != null && n.replace(/\s+/g, "")) { c.n = n.slice(0, 40); } }

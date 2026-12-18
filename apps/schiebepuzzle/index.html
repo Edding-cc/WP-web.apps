@@ -82,11 +82,11 @@
     else if (d === "up" && y < n - 1) { tapAt(b + n); } else if (d === "down" && y > 0) { tapAt(b - n); }
   }
   function moved() {
-    moves++;
+    moves++; SND.play("stein");
     if (!started) { started = true; t0 = Date.now(); tmr = setInterval(function () { $("#pTime").textContent = fmtDur(Date.now() - t0); }, 500); }
     render();
     if (solved()) {
-      done = true; clearInterval(tmr);
+      done = true; clearInterval(tmr); SND.play("sieg", { delay: .2 });
       var rec = !best[n] || moves < best[n];
       if (rec) { best[n] = moves; store.set("pz.best", best); $("#pBest").textContent = moves; }
       $("#pMsg").textContent = "Gelöst: " + moves + " Züge, " + fmtDur(Date.now() - t0) + (rec ? " – Rekord!" : "");

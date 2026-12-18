@@ -123,19 +123,19 @@ html.fs #kPal button { width: 40px; height: 40px; margin-bottom: 4px; }
     var k = cur.indexOf(null);
     if (k < 0) { toast("Reihe ist voll – tippe auf Prüfen"); return; }
     if (!rep && cur.indexOf(c) >= 0) { toast("Ohne Doppelte kommt jede Farbe nur einmal vor"); return; }
-    cur[k] = c; render();
+    cur[k] = c; SND.play("klick"); render();
   }
   function check() {
     if (over || cur.indexOf(null) >= 0) { return; }
     var f = feedback(cur);
-    rows.push({ g: cur.slice(), f: f }); cur = [null, null, null, null];
+    rows.push({ g: cur.slice(), f: f }); cur = [null, null, null, null]; SND.play("stein");
     if (f.bl === L) {
       over = true; st.wins++; if (!pos && (!st.best || rows.length < st.best)) { st.best = rows.length; }
       store.set("code.stats", st);
-      $("#kMsg").textContent = "Geknackt in " + rows.length + (rows.length === 1 ? " Zug!" : " Zügen!");
+      $("#kMsg").textContent = "Geknackt in " + rows.length + (rows.length === 1 ? " Zug!" : " Zügen!"); SND.play("sieg", { delay: .3 });
       if (!pos && window.LBC) { LBC.submit("codeknacken." + (rep ? 1 : 0), rows.length, null, "Code knacken", rep ? "Farben doppelt erlaubt" : "ohne doppelte Farben"); }
     } else if (rows.length >= TRIES) {
-      over = true; $("#kMsg").textContent = "Leider nicht geknackt – so lautete der Code:";
+      over = true; SND.play("niederlage", { delay: .3 }); $("#kMsg").textContent = "Leider nicht geknackt – so lautete der Code:";
     }
     render();
   }

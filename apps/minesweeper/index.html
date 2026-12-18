@@ -108,10 +108,10 @@
   }
   function toggleFlag(i) {
     var c = cells[i]; if (c.o) { return; }
-    c.f = !c.f; flags += c.f ? 1 : -1; draw(i); counter();
+    c.f = !c.f; flags += c.f ? 1 : -1; draw(i); counter(); SND.play("stein");
   }
   function lose(k) {
-    over = true; clearInterval(timer);
+    over = true; clearInterval(timer); SND.play("explosion");
     for (var i = 0; i < cells.length; i++) {
       var c = cells[i];
       if (c.m && !c.f) { c.o = true; draw(i); }
@@ -121,7 +121,7 @@
     $("#mMsg").textContent = "Mine getroffen. Neues Spiel?";
   }
   function win() {
-    over = true; clearInterval(timer);
+    over = true; clearInterval(timer); SND.play("sieg", { delay: .15 });
     var s = Math.max(1, Math.round((Date.now() - t0) / 1000)), rec = !best[lv] || s < best[lv];
     for (var i = 0; i < cells.length; i++) { if (cells[i].m && !cells[i].f) { cells[i].f = true; draw(i); } }
     flags = LV[lv].m; counter();
@@ -133,10 +133,11 @@
   function tap(i, forceFlag) {
     if (over) { return; }
     var c = cells[i];
-    if (c.o) { if (c.n) { chord(i); } return; }
+    if (c.o) { if (c.n) { SND.play("klick"); chord(i); } return; }
     if (flagMode || forceFlag) { toggleFlag(i); return; }
     if (c.f) { return; }
     if (!started) { plant(i); }
+    SND.play("klick");
     reveal(i);
   }
 

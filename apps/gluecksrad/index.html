@@ -95,14 +95,17 @@
     if (items.length < 2) { toast("Bitte mindestens zwei Einträge"); return; }
     var n = items.length, seg = Math.PI * 2 / n, win = rnd(n), off = (0.15 + rnd(700) / 1000) * seg;
     var target = win * seg + off, start = rot, two = Math.PI * 2;
-    var delta = ((-target - rot) % two + two) % two + two * (5 + rnd(3)), dur = 4200 + rnd(800), t0 = 0;
+    var delta = ((-target - rot) % two + two) % two + two * (5 + rnd(3)), dur = 4200 + rnd(800), t0 = 0, seg0 = current(), tk = 0;
     spinning = true; $("#wRes").textContent = ""; $("#wSpin").disabled = true;
     function step(t) {
       if (!t0) { t0 = t; }
       var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       rot = start + delta * e; draw();
+      var sg = current();
+      if (sg !== seg0 && t - tk > 60) { seg0 = sg; tk = t; SND.play("ratsche"); }   // Klick je Feld, höchstens alle 60 ms
       if (p < 1) { raf(step); return; }
       rot = rot % two; spinning = false; $("#wSpin").disabled = false;
+      SND.play("bonus", { delay: 0.1 });
       done(items[current()]);
     }
     raf(step);
