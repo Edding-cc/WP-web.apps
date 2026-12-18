@@ -50,7 +50,7 @@
   function flap() {
     if (state === "dead") { if (+new Date() - deadAt > 600) { reset(); draw(); } return; }
     if (state === "ready") { state = "run"; addPipe(WW + 40); loop(); }
-    vy = M().flap;
+    vy = M().flap; SND.play("flattern");
   }
   function loop() { if (!loopOn) { loopOn = true; last = 0; acc = 0; raf(frame); } }
   function frame(t) {
@@ -71,7 +71,7 @@
     if (by < BR) { by = BR; vy = 0; }
     for (i = 0; i < pipes.length; i++) {
       p = pipes[i]; p.x -= m.speed * dt;
-      if (!p.done && p.x + PIPEW < BX - BR) { p.done = true; score++; hud(); }
+      if (!p.done && p.x + PIPEW < BX - BR) { p.done = true; score++; hud(); SND.play("punkt"); }
       /* Kreis gegen Säulen und ihre etwas breiteren Köpfe */
       var gt = p.cy - m.gap / 2, gb = p.cy + m.gap / 2;
       if (hitRect(p.x, -50, PIPEW, gt + 50) || hitRect(p.x - 3, gt - 14, PIPEW + 6, 14) || hitRect(p.x, gb, PIPEW, WH) || hitRect(p.x - 3, gb, PIPEW + 6, 14)) { die(); return; }
@@ -83,6 +83,7 @@
   }
   function die() {
     state = "dead"; deadAt = +new Date();
+    SND.play(score > (best[mode] || 0) && score > 0 ? "sieg" : "aus");   // neuer Bestwert: Sieg-Ton
     if (score > best[mode]) { best[mode] = score; store.set("flap.best", best); toast("Neuer Rekord!"); }
     hud();
     if (window.LBC) { LBC.submit("flattervogel." + mode, score, null, "Flattervogel", ["Entspannt", "Normal"][mode]); }

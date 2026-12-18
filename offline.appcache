@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # edding sytes WP 8.1 Version – Offline-Speicher (Application Cache, IE11)
 # Bei JEDER Änderung an einer Datei die Version erhöhen, sonst lädt IE11 nichts Neues.
-# Version 2026-12-18.1
+# Version 2026-12-18.2
 
 CACHE:
 ./
@@ -17,11 +17,39 @@ assets/arena.js
 assets/planck.min.js
 assets/live.js
 assets/qrcode.js
+assets/toene/abprall.mp3
+assets/toene/aus.mp3
+assets/toene/bonus.mp3
+assets/toene/dran.mp3
+assets/toene/explosion.mp3
+assets/toene/flattern.mp3
+assets/toene/karte.mp3
 assets/toene/klick.mp3
-assets/toene/treffer.mp3
-assets/toene/wuerfel.mp3
-assets/toene/sieg.mp3
+assets/toene/linie.mp3
+assets/toene/los.mp3
+assets/toene/muenze.mp3
 assets/toene/niederlage.mp3
+assets/toene/platsch.mp3
+assets/toene/pop.mp3
+assets/toene/punkt.mp3
+assets/toene/ratsche.mp3
+assets/toene/reihe.mp3
+assets/toene/remis.mp3
+assets/toene/rochade.mp3
+assets/toene/schach.mp3
+assets/toene/schlag.mp3
+assets/toene/schuss.mp3
+assets/toene/sieg.mp3
+assets/toene/sprung.mp3
+assets/toene/stein.mp3
+assets/toene/tick.mp3
+assets/toene/treffer.mp3
+assets/toene/versenkt.mp3
+assets/toene/wand.mp3
+assets/toene/wuerfel.mp3
+assets/toene/wuerfel2.mp3
+assets/toene/zisch.mp3
+assets/toene/zug.mp3
 einstellungen/
 tools/datenvolumen/
 tools/fps/
