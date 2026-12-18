@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Parkplatzchaos · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.ctl.c1 button { width: 98%; }
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+.pp-tier { margin: 14px 0 8px; font-size: 16px; }
+.pp-grid { font-size: 0; margin: 0 -1%; }
+.pp-grid button { display: inline-block; vertical-align: top; width: 18%; margin: 0 1% 8px; border: 0; border-radius: 12px; padding: 8px 2px; min-height: 58px; cursor: pointer; font-family: inherit; font-size: 14px; }
+.pp-grid button b { display: block; font-size: 19px; line-height: 1.2; }
+.pp-grid button span { display: block; font-size: 12px; white-space: nowrap; }
+.pp-grid button[disabled] { opacity: .4; cursor: default; }
+#ppPick { display: none; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+<script src="../../assets/einzel.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Parkplatzchaos</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="chips" id="ppMode"><button data-m="0">Level</button><button data-m="1">Zeitrennen (3 min)</button></div>
+<div class="stats"><div><b id="ppA">1</b><span id="ppAL">Level</span></div><div><b id="ppB">0</b><span id="ppBL">Züge</span></div><div><b id="ppC">–</b><span id="ppCL">Bestwert</span></div></div>
+<p class="msg center" id="ppMsg" role="status"></p>
+<div id="ppGame">
+<div class="board" id="ppBoard"><canvas aria-label="Parkplatz"></canvas></div>
+<div class="ctl"><button id="ppUndo">Zurück</button><button id="ppRestart">Neu starten</button><button id="ppHint">Tipp</button></div>
+<div class="ctl c1"><button id="ppNew" class="ac">Level wählen</button></div>
+</div>
+<div id="ppPick"><div id="ppPickList"></div><div class="ctl c1" style="margin-top:12px"><button id="ppPickClose" class="ac">Zurück zum Spiel</button></div></div>
+<p class="muted help" style="font-size:14px">Schiebe die Fahrzeuge mit dem Finger vor oder zurück, bis das rote Auto durch die Ausfahrt rechts fahren kann. Autos sind 2 Felder lang, Transporter 3, und keins kann sich drehen. Ein Zug ist ein Fahrzeug beliebig weit verschoben (Tastatur: Z = zurück). „Level“: 60 Level in 4 Stufen, jedes ist geprüft lösbar, die Mindestzahl an Zügen steht dabei, dein Fortschritt bleibt gespeichert. „Zeitrennen“: 3 Minuten ab dem ersten Zug, die Level werden immer schwerer, jedes geschaffte Level bringt 1 Punkt – das zählt für die Rangliste.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="parkplatz.js"></script>
+</body>
+</html>
