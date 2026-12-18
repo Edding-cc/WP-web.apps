@@ -53,7 +53,7 @@
   function arm() {
     state = "wait"; show("wait", "Warten …", "Tippe erst, wenn es grün wird");
     timer = setTimeout(function () {
-      state = "go"; show("go", "Jetzt!", "Tippen!");
+      state = "go"; show("go", "Jetzt!", "Tippen!"); SND.play("tick");
       /* Startzeit erst beim nächsten Bild, also wenn Grün wirklich angezeigt wird */
       raf(function () { t0 = now(); });
       if (!t0) { t0 = now(); }
@@ -68,7 +68,7 @@
     }
     if (state === "wait") {
       clearTimeout(timer); state = "early";
-      show("", "Zu früh!", "Tippe, um diesen Versuch zu wiederholen"); return;
+      SND.play("wand"); show("", "Zu früh!", "Tippe, um diesen Versuch zu wiederholen"); return;
     }
     if (state === "go") {
       ms = Math.round(now() - t0); tries.push(ms); state = "result";
