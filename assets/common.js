@@ -485,13 +485,13 @@
      denselben Klängen wie in systemtools-web erzeugt sind (alle Töne; Würfeln mit 2+ Würfeln = wuerfel2). Nur der Zeichenblock-Stift
      und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
      Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
-  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch plop pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer versenkt wand wuerfel wuerfel2 zisch zug";
+  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch plop pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer tropfen versenkt wand wuerfel wuerfel2 zisch zug";
   var SND_APPS = ["schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
     "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen",
     "asteroiden", "snake", "tetris", "mauerbrecher", "flattervogel", "pingpong", "bubbles", "messer", "holzfaeller", "wheelie", "animaltower", "blockpuzzle",
-    "minesweeper", "2048", "sudoku", "memory", "solitaer", "popit", "ringsort", "parkplatz", "zahlenpaare", "codeknacken", "galgen", "schiebepuzzle", "lichteraus", "reaktion", "wuerfel", "gluecksrad", "zaehler"];
+    "minesweeper", "2048", "sudoku", "memory", "solitaer", "popit", "ringsort", "parkplatz", "matheheft", "zahlenpaare", "codeknacken", "galgen", "schiebepuzzle", "lichteraus", "reaktion", "wuerfel", "gluecksrad", "zaehler"];
   var SND = (function () {
     var VOL = [0.3, 0.6, 1], pool = {}, ok = !!w.Audio;
     function cfg() { var c = store.get("snd", null) || {}; return { on: c.on !== false, vol: VOL[c.vol] != null ? c.vol : 1 }; }
@@ -633,6 +633,7 @@
     { id: "blockpuzzle", dir: "apps", title: "Block-Puzzle" },
     { id: "ringsort", dir: "apps", title: "Ringe sortieren" },
     { id: "parkplatz", dir: "apps", title: "Parkplatzchaos" },
+    { id: "matheheft", dir: "apps", title: "Matheheft-Jagd" },
     { id: "popit", dir: "apps", title: "Pop-It" },
     { id: "zahlenpaare", dir: "apps", title: "Zahlenpaare" },
     { id: "popitduell", dir: "apps", title: "Pop-It zu zweit" },
