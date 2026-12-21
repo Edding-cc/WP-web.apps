@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Matheheft-Jagd · edding sytes WP 8.1 Version</title>
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/rangliste.js"></script>
+<script src="../../assets/einzel.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Matheheft-Jagd</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="stats"><div><b id="mhScore">0</b><span>Punkte</span></div><div><b id="mhLevel">1</b><span>Level</span></div><div><b id="mhLives">3</b><span>Leben</span></div><div><b id="mhBest">0</b><span>Rekord</span></div></div>
+<div class="board" id="mhBoard"><canvas aria-label="Spielfeld"></canvas></div>
+<p class="msg" id="mhMsg" role="status"></p>
+<div class="ctl" id="mhPad">
+<button id="mhStart" class="ac">Start</button><button data-d="0" aria-label="Hoch">↑</button><button id="mhNew" class="tonal">Neu</button>
+<button data-d="1" aria-label="Links">←</button><button data-d="2" aria-label="Runter">↓</button><button data-d="3" aria-label="Rechts">→</button>
+</div>
+<p class="muted help" style="font-size:14px">Wische übers Spielfeld oder nutze Pfeiltasten, WASD oder die Tasten unten. Eine Richtung kannst du schon vor der Kreuzung vorwählen, Leertaste oder P pausiert. Sammle alle Tintentropfen im Matheheft und weiche den vier Radierern aus: Rubbel jagt dich direkt, Krümel nur, wenn er dich im selben Gang sieht, Fussel läuft meist kreuz und quer und Schmier kommt erst später aus dem Federmäppchen. Nach einem Tintenfass sind die Radierer eine Weile verschmiert und fliehen – erwischst du einen, gibt es 200, 400, 800 oder 1600 Punkte. Die Büroklammer bringt Bonuspunkte. 3 Leben, ein Extraleben bei 10.000 Punkten; die Punkte zählen für die Rangliste.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="matheheft.js"></script>
+</body>
+</html>
