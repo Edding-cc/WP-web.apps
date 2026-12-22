@@ -345,7 +345,10 @@
 
   /* ---------- Vollbild ----------
      Auf App-Seiten blendet der Vollbildmodus Kopfzeile und Hilfetexte (.help) aus; Spiele passen ihr
-     Feld mit fitWidth/availHeight an die Fensterhöhe an. In Browsern mit Fullscreen-API zusätzlich echtes Vollbild. */
+     Feld mit fitWidth/availHeight an die Fensterhöhe an. In Browsern mit Fullscreen-API zusätzlich echtes Vollbild.
+     Dort folgt die Ansicht dem echten Vollbild (Wunsch vom 21.12.2026): Beendet das Gerät es, kommt sofort die normale Ansicht
+     zurück, und jede Seite startet normal, weil der Browser es bei jedem Seitenwechsel beendet.
+     Ohne echtes Vollbild (IE11, siehe toggleFs) bleibt die Ansicht wie gewählt und gilt für alle Apps (Schlüssel fs). */
   /* Regeln stehen hier statt in style.css: so passen sie immer zur Logik, auch wenn der
      Offline-Speicher oder ein Zwischenspeicher eine ältere style.css liefert */
   var FS_CSS = "#fsExit{float:right;margin:0 0 6px 8px;width:38px;height:38px;border-radius:50%;border:0;padding:0;cursor:pointer;display:none}" +
@@ -353,7 +356,8 @@
     "html.fs header.top,html.fs .help{display:none}html.fs main.wrap{padding-top:6px;padding-bottom:8px}" +
     "html.fs h2{margin-top:12px}html.fs .stats{margin-bottom:6px}html.fs .stats>div{padding:3px 4px}html.fs .stats b{font-size:17px}html.fs .stats span{font-size:11px}" +
     "html.fs .chips button{min-height:32px;padding:4px 12px;font-size:13px;margin-bottom:4px}html.fs .ctl button{height:48px}";
-  var isApp = w.ROOT === "../../", fsOn = isApp && !!store.get("fs", false);
+  var isApp = w.ROOT === "../../", canFs = !!(d.fullscreenEnabled || d.webkitFullscreenEnabled),
+    fsOn = isApp && !canFs && !!store.get("fs", false), fsReal = false;
   var FS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
   var FS_EXIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>';
   function isFs() { return fsOn; }
@@ -380,9 +384,22 @@
     return Math.max(160, Math.min(W, Math.floor(availHeight(board) / aspect)));
   }
   function relayout() { if (typeof w.onresize === "function") { try { w.onresize(); } catch (e) {} } }
+  function setFs(on) { fsOn = on; if (!canFs) { store.set("fs", on); } setFsClass(); }
+  /* Echtes Vollbild ist zu Ende (Gerät, Esc, Zurück-Taste): Ansicht zurückschalten */
+  function syncFs() {
+    if (d.fullscreenElement || d.webkitFullscreenElement) { fsReal = true; return; }
+    if (!fsReal) { return; }
+    fsReal = false;
+    if (fsOn) { setFs(false); relayout(); setTimeout(relayout, 350); }
+  }
+  if (isApp && canFs) {
+    d.addEventListener("fullscreenchange", syncFs, false);
+    d.addEventListener("webkitfullscreenchange", syncFs, false);
+    d.addEventListener("visibilitychange", syncFs, false);
+  }
   function toggleFs() {
     var el = d.documentElement;
-    fsOn = !fsOn; store.set("fs", fsOn); setFsClass();
+    setFs(!fsOn);
     try {
       /* bewusst ohne msRequestFullscreen: im IE11 auf Windows Phone sperrt das Scrollen und verschiebt die Breite */
       if (fsOn) { if (el.requestFullscreen) { el.requestFullscreen(); } else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); } }
@@ -711,6 +728,8 @@
   })();
 
   w.favList = favList; w.isFav = isFav; w.toggleFav = toggleFav; w.starSvg = starSvg;
+  /* Per Zurück wiederhergestellte Seiten neu laden, damit geänderte Einstellungen gelten (Design, Töne) */
+  if (w.addEventListener) { w.addEventListener("pageshow", function (e) { if (e.persisted) { w.location.reload(); } }, false); }
   if (d.body) { initFavBtn(); } else { d.addEventListener("DOMContentLoaded", initFavBtn, false); }
   if (d.body) { initSndBtn(); } else { d.addEventListener("DOMContentLoaded", initSndBtn, false); }
   w.$ = $; w.$$ = $$; w.closest = closest; w.esc = esc; w.assign = assign; w.store = store;
