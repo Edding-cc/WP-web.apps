@@ -19,6 +19,7 @@
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/wuerfelspiel.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Würfel & Münze</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -104,7 +105,8 @@
     setTimeout(function () { c.className = "roll"; c.textContent = k ? "Kopf" : "Zahl"; if (k) { cfg.k++; } else { cfg.z++; } save(); coinDraw(); }, 120);
   }
   onPress($("#cFlip"), flip); $("#coin").onclick = flip;
-  $("#cClr").onclick = function () { cfg.k = cfg.z = 0; save(); coinDraw(); $("#coin").textContent = "?"; };
+  WS.shake({ can: function () { return cfg.mode !== "num"; }, roll: function () { if (cfg.mode === "coin") { flip(); } else { roll(); } }, after: [$("#wRoll").parentNode, $("#cFlip").parentNode] });   // Schütteln würfelt oder wirft die Münze
+$("#cClr").onclick = function () { cfg.k = cfg.z = 0; save(); coinDraw(); $("#coin").textContent = "?"; };
 
   var uniq = false;
   $("#rUniq").onclick = function () { uniq = !uniq; this.setAttribute("aria-pressed", uniq ? "true" : "false"); };
