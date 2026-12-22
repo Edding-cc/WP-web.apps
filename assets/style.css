@@ -11,7 +11,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button, a, .tool { -ms-touch-action: manipulation; touch-action: manipulation; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 
-header.top .wrap { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-height: 60px; padding-bottom: 0; }
+/* Kopfleiste immer über die ganze Breite (Wunsch vom 22.12.2026) */
+header.top .wrap { max-width: none; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-height: 60px; padding-bottom: 0; }
 header.top h1 { font-size: 20px; margin: 0; -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 header.top h1.brand { white-space: normal; line-height: 1.2; padding: 6px 0; }
 .iconbtn { width: 44px; height: 44px; border: 0; padding: 0; background: none; border-radius: 50%; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; cursor: pointer; -ms-flex: 0 0 auto; flex: 0 0 auto; text-decoration: none; }
@@ -162,3 +163,14 @@ canvas.chart { width: 100%; height: 120px; display: block; border-radius: 12px; 
 #toolList .home-group .tool { padding-right: 46px; }
 #toolList.v-grid .home-group .tool .fav, html.d-metro #toolList .home-group .tool .fav { top: 4px; right: 4px; margin-top: 0; width: 30px; height: 30px; }
 #toolList.v-grid .home-group .tool .fav svg, html.d-metro #toolList .home-group .tool .fav svg { margin-top: 5px; }
+
+/* Seiten mit voller Breite (Verwaltung → Seitenbreite, Klasse „breit“ von design.js); mehrere Spalten nur in Browsern mit Grid */
+@media (min-width: 900px) {
+  header.top .wrap { padding-left: 24px; padding-right: 24px; }
+  html.breit main.wrap { max-width: none; padding-left: 24px; padding-right: 24px; }
+  @supports (display: grid) {
+    html.breit:not(.d-metro) #toolList:not(.v-grid) .home-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); column-gap: 10px; }
+    html.breit:not(.d-metro) #toolList:not(.v-grid) .home-group h2 { grid-column: 1 / -1; }
+    html.breit:not(.d-metro) #toolList:not(.v-grid) .home-group:after { display: none; }
+  }
+}

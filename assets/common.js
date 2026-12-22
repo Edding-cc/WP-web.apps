@@ -378,10 +378,12 @@
     return Math.max(120, vh - other - 4);
   }
   /* Breite eines Spielfelds mit Seitenverhältnis aspect (Höhe/Breite); im Vollbild zusätzlich höhenbegrenzt */
-  function fitWidth(maxW, aspect, board) {
+  function fitWidth(maxW, aspect, board, minW) {
     var W = Math.min(contentWidth(), maxW || 100000);
-    if (!fsOn || !board) { return W; }
-    return Math.max(160, Math.min(W, Math.floor(availHeight(board) / aspect)));
+    /* Breite Seite (Verwaltung → Seitenbreite): nicht höher als das Fenster, aber nie kleiner als minW (sonst: als bei normaler Breite) */
+    var wide = W > 728 && /(^|\s)breit(\s|$)/.test(d.documentElement.className);
+    if (!board || !(fsOn || wide)) { return W; }
+    return Math.max(fsOn ? 160 : minW || 728, Math.min(W, Math.floor(availHeight(board) / aspect)));
   }
   function relayout() { if (typeof w.onresize === "function") { try { w.onresize(); } catch (e) {} } }
   function setFs(on) { fsOn = on; if (!canFs) { store.set("fs", on); } setFsClass(); }
@@ -614,7 +616,7 @@
     { id: "memory", dir: "apps", title: "Memory" },
     { id: "schiebepuzzle", dir: "apps", title: "Schiebepuzzle" },
     { id: "tictactoe", dir: "apps", title: "Tic-Tac-Toe" },
-    { id: "vierreihe", dir: "apps", title: "Vier in einer Reihe" },
+    { id: "vierreihe", dir: "apps", title: "4 Gewinnt" },
     { id: "reversi", dir: "apps", title: "Reversi" },
     { id: "asteroiden", dir: "apps", title: "Asteroiden" },
     { id: "bubbles", dir: "apps", title: "Bubble Shooter" },
