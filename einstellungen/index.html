@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Einstellungen · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../assets/favicon.ico">
 <script src="../assets/design.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
 <script>var ROOT="../";</script>
@@ -13,7 +14,7 @@
 <script src="../assets/rangliste.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="iconbtn" href="../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Einstellungen</h1><a class="iconbtn" href="../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<header class="top"><div class="wrap"><a class="iconbtn" id="backBtn" href="../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Einstellungen</h1><a class="iconbtn" id="setBtn" href="../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
 <main class="wrap">
 <div class="card">
   <h3>Design</h3>
@@ -49,6 +50,22 @@
 <script>
 (function () {
   "use strict";
+  /* Zurück auf die Seite, von der man kam (Spiel, Werkzeug, Übersicht). Direkt aufgerufen: Übersicht (href).
+     Das Zahnrad ist hier ohne Funktion, sonst gälten die Einstellungen selbst als vorige Seite. */
+  /* Nach dem Umstellen des Designs lädt die Seite neu und nennt sich selbst als Herkunft, darum steht die echte im sessionStorage. */
+  var from = document.referrer || "", here = location.protocol + "//" + location.host + "/";
+  try {
+    if (from.split(/[?#]/)[0] === location.href.split(/[?#]/)[0]) { from = sessionStorage.getItem("wp.from") || ""; }
+    else { sessionStorage.setItem("wp.from", from); }
+  } catch (x) {}
+  $("#setBtn").onclick = function () { window.scrollTo(0, 0); return false; };
+  if (from.indexOf(here) === 0) {
+    $("#backBtn").href = from;
+    $("#backBtn").onclick = function (e) {
+      e = e || window.event;
+      if (history.length > 1 && !e.ctrlKey && !e.shiftKey) { history.back(); return false; }
+    };
+  }
   UI.switcher($("#designSw"));
   LBC.settings($("#lbSet"));
   function sndSeg(id, cur, fn) {

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3A5F">
 <title>Bildschirmlicht · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
 <script src="../../assets/design.js"></script>
 <link rel="stylesheet" href="../../assets/style.css">
 <script>var ROOT="../../";</script>
@@ -66,6 +67,11 @@
   }
   $("#lcOn").onclick = function () { show(true); };
   ov.onclick = function () { show(false); };
+  /* Beendet das Gerät das Vollbild, geht auch die leuchtende Fläche weg */
+  function fsEnd() { if (!document.fullscreenElement && !document.msFullscreenElement && !document.webkitFullscreenElement) { ov.style.display = "none"; } }
+  document.addEventListener("fullscreenchange", fsEnd, false);
+  document.addEventListener("webkitfullscreenchange", fsEnd, false);
+  document.addEventListener("MSFullscreenChange", fsEnd, false);
 })();
 </script>
 </body>
