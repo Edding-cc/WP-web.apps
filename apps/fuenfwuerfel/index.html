@@ -30,6 +30,7 @@ html.fs .card { padding: 4px 10px !important; }
 </style>
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/wuerfelspiel.js"></script>
 <script src="../../assets/rangliste.js"></script>
 </head>
 <body>
@@ -41,7 +42,7 @@ html.fs .card { padding: 4px 10px !important; }
 <div class="ctl c2"><button id="fRoll" class="ac">Würfeln</button><button id="fNew" class="tonal">Neues Spiel</button></div>
 <p class="center" id="fMsg" style="min-height:1.5em;margin:0 0 8px;font-weight:600"></p>
 <div class="card" style="padding:8px 10px"><table class="tbl" id="fs"></table></div>
-<p class="muted help" style="font-size:14px">Bis zu dreimal pro Runde würfeln. Würfel antippen hält sie fest. Dann ein freies Feld in der Tabelle antippen – die grauen Zahlen zeigen, was du dort bekämst. Oben ab 63 Punkten gibt es 35 Bonus. Rekord: <b id="fBest">0</b> Punkte.</p>
+<p class="muted help" style="font-size:14px">Bis zu dreimal pro Runde würfeln. Würfel antippen hält sie fest. Dann ein freies Feld in der Tabelle antippen – die grauen Zahlen zeigen, was du dort bekämst. Oben ab 63 Punkten gibt es 35 Bonus. Hat dein Gerät einen Bewegungssensor, kannst du auch durch kräftiges Schütteln würfeln. Rekord: <b id="fBest">0</b> Punkte.</p>
 </main>
 <div id="fpsOverlay"></div>
 <div class="toast" id="toast" role="status"><span></span></div>
@@ -156,6 +157,7 @@ html.fs .card { padding: 4px 10px !important; }
   };
   $("#fs").onclick = function (e) { var r = closest(e.target, "tr"); if (r && r.getAttribute("data-k") != null) { pick(+r.getAttribute("data-k")); } };
   $("#fRoll").onclick = roll;
+  WS.shake({ can: function () { return !G.over && G.rolls < 3 && !spinning; }, roll: roll, after: [$("#fRoll").parentNode] });
   $("#fNew").onclick = function () { if (!G.over && G.rolls + G.sheets[0].join("").length && !confirm("Laufendes Spiel abbrechen?")) { return; } newGame(); };
   $("#fPl").onclick = function (e) {
     var b = closest(e.target, "button"); if (!b) { return; }
