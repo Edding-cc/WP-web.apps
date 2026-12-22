@@ -616,7 +616,7 @@
     { id: "memory", dir: "apps", title: "Memory" },
     { id: "schiebepuzzle", dir: "apps", title: "Schiebepuzzle" },
     { id: "tictactoe", dir: "apps", title: "Tic-Tac-Toe" },
-    { id: "vierreihe", dir: "apps", title: "Vier in einer Reihe" },
+    { id: "vierreihe", dir: "apps", title: "4 Gewinnt" },
     { id: "reversi", dir: "apps", title: "Reversi" },
     { id: "asteroiden", dir: "apps", title: "Asteroiden" },
     { id: "bubbles", dir: "apps", title: "Bubble Shooter" },
