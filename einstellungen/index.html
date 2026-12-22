@@ -12,6 +12,7 @@
 <script>var ROOT="../";</script>
 <script src="../assets/common.js"></script>
 <script src="../assets/rangliste.js"></script>
+<script src="../assets/blockieren.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" id="backBtn" href="../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Einstellungen</h1><a class="iconbtn" id="setBtn" href="../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -29,6 +30,10 @@
 <div class="card">
   <h3>Rangliste</h3>
   <div id="lbSet"></div>
+</div>
+<div class="card">
+  <h3>Blockierte Personen</h3>
+  <div id="blSet"></div>
 </div>
 <div class="card">
   <h3>Farben</h3>
@@ -68,6 +73,7 @@
   }
   UI.switcher($("#designSw"));
   LBC.settings($("#lbSet"));
+  BL.settings($("#blSet"));
   function sndSeg(id, cur, fn) {
     var el = $(id), bs = el.getElementsByTagName("button"), i;
     function up(v) { for (var k = 0; k < bs.length; k++) { bs[k].setAttribute("aria-pressed", bs[k].getAttribute("data-v") === String(v) ? "true" : "false"); } }
