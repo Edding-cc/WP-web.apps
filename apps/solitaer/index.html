@@ -134,7 +134,7 @@
   }
   function slot(x, y, id, label) { return '<div class="slot" data-p="' + id + '" style="left:' + x + "px;top:" + y + "px;width:" + cw + "px;height:" + ch + "px;line-height:" + ch + 'px">' + label + "</div>"; }
   function render() {
-    var W = contentWidth(), h = "", k, j, x, y, p, maxY = 0, dDown, dUp, wn, ws;
+    var W = isFs() ? contentWidth() : fitWidth(0, 0.8, $("#sb")), h = "", k, j, x, y, p, maxY = 0, dDown, dUp, wn, ws;
     cw = Math.floor((W - gap * 6) / 7); ch = Math.round(cw * 1.4);
     dDown = Math.round(ch * 0.14); dUp = Math.round(ch * 0.3);
     /* Talon und Ablagestapel */
