@@ -691,6 +691,7 @@
     { id: "timer", dir: "apps", title: "Timer & Pomodoro" },
     { id: "wuerfel", dir: "apps", title: "Würfel & Münze" },
     { id: "passwort", dir: "apps", title: "Passwortgenerator" },
+    { id: "einmal", dir: "apps", title: "Einmal-Nachricht" },
     { id: "einheiten", dir: "apps", title: "Einheitenrechner" },
     { id: "prozent", dir: "apps", title: "Prozentrechner" },
     { id: "trinkgeld", dir: "apps", title: "Trinkgeldrechner" },
