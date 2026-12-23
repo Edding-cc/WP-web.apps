@@ -16,6 +16,7 @@
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
 <script src="../../assets/blockieren.js"></script>
+<script src="../../assets/zuschauen.js"></script>
 <script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
@@ -134,7 +135,7 @@
     raf(step);
   }
   /* online: Rot (1) gehört dem Sitz, der die erste Partie der Revanche-Folge begonnen hat – die Farbe bleibt bei der Revanche */
-  function myP() { return MP.seat() === MP.origin() ? 1 : 2; }
+  function myP() { return MP.watching() ? 0 : MP.seat() === MP.origin() ? 1 : 2; }   // 0 = schaut nur zu
   function seatOf(p) { return p === 1 ? MP.origin() : 1 - MP.origin(); }
   function cpuTurn() { return mode === "cpu" && turn === cpuP; }
   function locked() { return cpuTurn() || (mode === "online" && turn !== myP()); }
@@ -149,7 +150,7 @@
     $("#cAl").textContent = lab(1); $("#cBl").textContent = lab(2);
     $("#cA").textContent = score.a; $("#cB").textContent = score.b; $("#cD").textContent = score.d;
     $("#cNew").disabled = mode === "online";
-    if (!over) { $("#cMsg").textContent = mode === "local" ? cname(turn) + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
+    if (!over) { $("#cMsg").textContent = mode === "local" ? cname(turn) + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : (MP.watching() ? MP.seatName(seatOf(turn)) : "Gegner") + " ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
   }
   function newRound() {
     var j;
@@ -171,12 +172,12 @@
       if (win) { score[(mode === "cpu" ? p === human : p === 1) ? "a" : "b"]++; } else { score.d++; }
       if (mode !== "online") { store.set("c4.score", score); }
       me = mode === "online" ? myP() : human;
-      $("#cMsg").textContent = !win ? "Unentschieden – das Feld ist voll" : mode === "local" ? cname(p) + " gewinnt!" : p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
+      $("#cMsg").textContent = !win ? "Unentschieden – das Feld ist voll" : MP.watching() ? MP.seatName(seatOf(p)) + " gewinnt" : mode === "local" ? cname(p) + " gewinnt!" : p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
       if (mode === "online") { MP.end(win ? seatOf(p) : -1); }
     } else { turn = 3 - p; }
     if (quiet) { return; }
     SND.play("stein");
-    if (over) { setTimeout(function () { SND.end(!win ? null : mode === "local" || p === (mode === "online" ? myP() : human)); }, 300); }
+    if (over) { setTimeout(function () { SND.end(!win || MP.watching() ? null : mode === "local" || p === (mode === "online" ? myP() : human)); }, 300); }
     labels(); draw();
     if (!over && cpuTurn()) { cpuT = setTimeout(cpu, 60); }
     flush();
@@ -215,7 +216,7 @@
     levels: [["easy", "Leicht"], ["mid", "Mittel"], ["hard", "Schwer"]], level: "mid",
     start: function (c) {
       var j;
-      if (c.mode !== mode) { score = c.mode === "online" ? { a: 0, b: 0, d: 0 } : store.get("c4.score", { a: 0, b: 0, d: 0 }); }
+      if (c.mode !== mode || (c.watch && !c.again)) { score = c.mode === "online" ? { a: 0, b: 0, d: 0 } : store.get("c4.score", { a: 0, b: 0, d: 0 }); }
       mode = c.mode; level = c.level || level; starter = 1;
       newRound();
       if (mode === "online" && c.moves && c.moves.length) {

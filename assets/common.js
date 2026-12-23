@@ -522,7 +522,7 @@
     }
     function now(f, v) {
       var a = get(f); if (!a) { return; }
-      try { a.volume = Math.max(0, Math.min(1, VOL[cfg().vol] * v)); if (a.currentTime) { a.currentTime = 0; } a.play(); } catch (e) {}
+      try { a.volume = Math.max(0, Math.min(1, VOL[cfg().vol] * v)); if (a.currentTime) { a.currentTime = 0; } v = a.play(); if (v && v["catch"]) { v["catch"](function () {}); } } catch (e) {}   // ohne Tippen auf der Seite sperrt der Browser den Ton
     }
     function play(name, opt) {
       var f = name === "wuerfel" && opt && opt.n > 1 ? "wuerfel2" : name, v = opt && opt.vol != null ? opt.vol : 1;
