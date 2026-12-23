@@ -695,6 +695,7 @@
     { id: "trinkgeld", dir: "apps", title: "Trinkgeldrechner" },
     { id: "zaehler", dir: "apps", title: "Zähler" },
     { id: "datum", dir: "apps", title: "Datum & Fristen" },
+    { id: "terminfinder", dir: "apps", title: "Terminfinder" },
     { id: "text", dir: "apps", title: "Textwerkzeuge" },
     { id: "subnetz", dir: "apps", title: "Subnetzrechner" },
     { id: "zahlensysteme", dir: "apps", title: "Zahlensysteme" },
