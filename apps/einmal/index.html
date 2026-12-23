@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Einmal-Nachricht · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.em-seg { margin-bottom: 12px; }
+.em-klein { font-size: 13px; }
+.em-ab { margin-top: 14px; }
+#emTxt { min-height: 140px; }
+#emErr:empty { display: none; }
+.em-los { width: 100%; min-height: 52px; font-size: 17px; }
+.em-wahl { position: relative; border: 2px dashed; border-radius: 12px; padding: 26px 14px; text-align: center; overflow: hidden; }
+.em-wahl b { display: block; word-wrap: break-word; }
+.em-wahl input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 100px; }
+.em-link { padding: 12px 14px; border-radius: 12px; word-wrap: break-word; word-break: break-all; }
+html.d-metro .em-link, html.d-metro .em-wahl { border-radius: 0; }
+.em-kn { margin-top: 12px; }
+.em-kn .btn { margin: 0 8px 8px 0; }
+.em-qr { text-align: center; margin-top: 14px; }
+.em-qr img { border-radius: 8px; max-width: 100%; }
+.em-z { -ms-flex-align: center; align-items: center; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Einmal-Nachricht</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div id="em"></div>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script>themeCss(function (T) { return ".em-link{background:" + T.sf2 + "}.em-wahl{border-color:" + T.bd + "}.em-z .ok{color:" + T.ok + " !important}"; });</script>
+<script src="../../assets/nacl-fast.min.js"></script>
+<script src="../../assets/einmal.js"></script>
+<script src="einmal.js"></script>
+</body>
+</html>
