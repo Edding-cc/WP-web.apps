@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Tagesaufgabe · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ctl button[disabled] { opacity: .45; cursor: default; }
+.msg { text-align: center; min-height: 1.5em; margin: 0 0 8px; font-weight: 600; }
+.board canvas { display: block; border-radius: 12px; }
+#taPad button { font-size: 22px; }
+.ta-day{margin:0 0 10px;font-size:18px;font-weight:600}
+#taGrid{border-collapse:collapse;margin:0 auto;table-layout:fixed;-ms-touch-action:manipulation;touch-action:manipulation}
+#taGrid td{padding:0;text-align:center;vertical-align:middle;cursor:pointer;font-weight:600;overflow:hidden}
+#taGrid td.g{font-weight:700}
+#taGrid .nt{font-size:0;line-height:0}
+#taGrid .nt i{display:inline-block;width:33.3%;font-style:normal;font-weight:400;text-align:center}
+#taList{width:100%;border-collapse:collapse;margin:0 0 12px}
+#taList td{padding:8px 6px}
+#taList td:first-child{width:36px;font-weight:700}
+#taList td:last-child{text-align:right;white-space:nowrap}
+#taDone{text-align:center;margin:0 0 14px}
+#taDone .btn{margin:0 4px 8px}
+#taRank p{margin:0 0 8px}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/blockieren.js"></script>
+<script src="../../assets/rangliste.js"></script>
+<script src="../../assets/einzel.js"></script>
+<script src="../../assets/parkfeld.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Tagesaufgabe</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<p class="ta-day" id="taDay">Heute</p>
+<div class="card" id="taIntro"><h3 id="taName">Tagesaufgabe</h3><p id="taText">Lädt …</p><p class="muted" id="taRule">Die Uhr läuft ab dem Start durch, auch wenn du die Seite verlässt. Nur deine erste Lösung zählt.</p><button type="button" class="btn" id="taStart" style="display:none">Starten</button><button type="button" class="btn" id="taRetry" style="display:none">Nochmal versuchen</button></div>
+<div id="taPlay" style="display:none">
+<div class="stats"><div><b id="taTime">00:00</b><span>Zeit</span></div><div><b id="taMoves">0</b><span id="taMovesL">Züge</span></div><div id="taMinBox"><b id="taMin">–</b><span>Mindestzüge</span></div></div>
+<p class="msg" id="taMsg" role="status"></p>
+<div class="board" id="taPark"><canvas aria-label="Parkplatz"></canvas></div>
+<div class="board" id="taSud"><table id="taGrid" aria-label="Sudoku-Feld"></table></div>
+<div class="ctl c5" id="taPad"></div>
+<div class="ctl c2"><button type="button" id="taUndo">Zurück</button><button type="button" id="taNotes">Notizen: aus</button><button type="button" id="taRestart">Neu starten</button></div>
+<div id="taDone" style="display:none"><button type="button" class="btn" id="taSend">In die Tagesrangliste eintragen</button> <button type="button" class="btn tonal" id="taAgain">Nochmal üben</button> <button type="button" class="btn" id="taNew" style="display:none">Zur neuen Aufgabe</button></div>
+</div>
+<div class="card fsx help" id="taRank"><h3>Tagesrangliste</h3><div class="chips" id="taTabs"><button type="button" data-t="0" aria-pressed="true">Heute</button><button type="button" data-t="1" aria-pressed="false">Gestern</button></div><p class="muted" id="taSub"></p><table id="taList"></table><p class="muted" id="taNext"></p></div>
+<p class="muted help" style="font-size:14px">Jeden Tag gibt es für alle dieselbe Aufgabe, neu um Mitternacht (deutsche Zeit). Montag, Mittwoch, Freitag und Sonntag ist es Parkplatzchaos, Dienstag, Donnerstag und Samstag Sudoku. Montag ist es leicht, bis Sonntag wird es schwerer. Tipps gibt es nicht. Beim Sudoku werden nur doppelte Zahlen markiert. Nach deiner Lösung kannst du weiter üben, das zählt nicht mehr. Tastatur: Z = Zug zurück; im Sudoku Ziffern, Pfeiltasten, Entf und N für Notizen.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="tagesaufgabe.js"></script>
+</body>
+</html>
