@@ -505,7 +505,7 @@
      und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
      Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
   var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch plop pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer tropfen versenkt wand wuerfel wuerfel2 zisch zug";
-  var SND_APPS = ["schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
+  var SND_APPS = ["turnier", "schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
     "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen",
@@ -620,6 +620,7 @@
     { id: "reversi", dir: "apps", title: "Reversi" },
     { id: "asteroiden", dir: "apps", title: "Asteroiden" },
     { id: "bubbles", dir: "apps", title: "Bubble Shooter" },
+    { id: "turnier", dir: "apps", title: "Turnier" },
     { id: "werwolf", dir: "apps", title: "Werwolf" },
     { id: "ultimate", dir: "apps", title: "Ultimate Tic-Tac-Toe" },
     { id: "mancala", dir: "apps", title: "Mancala" },

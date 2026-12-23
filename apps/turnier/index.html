@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Turnier · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.tn-note{font-size:14px;opacity:.85;margin:0 0 10px}.tn-last{margin:10px 0 0}.tn-kind{font-size:13px;opacity:.8;margin:0 0 4px}
+.tn-row{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;margin:10px 0 0}.tn-row>*{margin:0 8px 8px 0}
+#tnCode{width:150px;font-size:20px;letter-spacing:.12em;text-transform:uppercase}#tnErr:empty{display:none}#tnTop h3{font-size:20px;margin:0 0 4px}#tnTop p{margin:0 0 10px}#tnTop p:last-child{margin-bottom:0}#tnTop .tn-last{margin-top:10px}
+#tnTop a.btn{display:inline-block;text-decoration:none;box-sizing:border-box}
+.tn-code{font-size:34px;font-weight:800;letter-spacing:.14em;line-height:1.1;margin:2px 0 6px}
+.tn-list{list-style:none;margin:8px 0 10px;padding:0}.tn-list li{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.tn-g{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;padding-right:8px;word-wrap:break-word}.tn-g small{display:block;font-size:13px;opacity:.8}.tn-list i,.tn-p i{font-style:normal;font-size:13px}
+.tn-col h3{font-size:15px;margin:14px 0 6px}
+.tn-m{margin:0 0 10px;padding:6px 12px;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.tn-m small{display:block;font-size:13px;opacity:.8;padding:2px 0 4px}
+.tn-p{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:32px;padding:2px 0}.tn-p+.tn-p{border-top:1px solid rgba(128,128,128,.25)}
+.tn-p b{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tn-p.win b,.tn-p.me b{font-weight:700}.tn-p.win i{margin-left:auto;padding-left:8px}
+.tn-p.lost b{text-decoration:line-through;opacity:.75}.tn-p.open{font-size:14px;opacity:.75}
+html.d-metro .tn-m,html.d-metro #tnTop a.btn{border-radius:0}
+@media (min-width:620px){.tn-tree{display:-ms-flexbox;display:flex}.tn-col{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;margin-right:12px;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column}.tn-col:last-child{margin-right:0}
+.tn-ms{-ms-flex:1 1 auto;flex:1 1 auto;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;-ms-flex-pack:distribute;justify-content:space-around}}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/blockieren.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Turnier</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="tn"></div>
+  <p class="muted help" style="font-size:14px">Unentschieden: Die Partie wird einmal wiederholt, danach entscheidet ein Reflex-Rennen. Den Sieg einfordern kannst du, wenn dein Gegner 60 Sekunden weg ist, 5 Minuten nicht zieht oder 3 Minuten nicht zur Partie erscheint. Die Partien zählen für die Elo-Wertung, kampflose Siege und das Stechen nicht.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="turnier.js"></script>
+</body>
+</html>
