@@ -93,7 +93,7 @@
     $("#tXl").textContent = lab("X"); $("#tOl").textContent = lab("O");
     $("#tX").textContent = score.X; $("#tO").textContent = score.O; $("#tD").textContent = score.D;
     $("#tNew").disabled = mode === "online";
-    if (!over) { $("#tMsg").textContent = mode === "local" ? turn + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : (MP.watching() ? MP.name(seatOf(turn)) : "Gegner") + " ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
+    if (!over) { $("#tMsg").textContent = mode === "local" ? turn + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : (MP.watching() ? MP.seatName(seatOf(turn)) : "Gegner") + " ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
   }
   /* Symbole als kleine Grafik statt Schrift: sitzen auf jedem Gerät genau mittig */
   function sym(v, s) {
@@ -118,7 +118,7 @@
       over = true; score[key(w.p)]++;
       if (mode !== "online") { store.set("ttt.score", score); }
       me = mode === "online" ? mySym() : human;
-      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : MP.watching() ? MP.name(seatOf(w.p)) + " gewinnt" : mode === "local" ? w.p + " gewinnt!" : w.p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
+      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : MP.watching() ? MP.seatName(seatOf(w.p)) + " gewinnt" : mode === "local" ? w.p + " gewinnt!" : w.p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
       if (mode === "online") { MP.end(w.p === "D" ? -1 : seatOf(w.p)); }
       if (!quiet) { setTimeout(function () { SND.end(w.p === "D" || MP.watching() ? null : mode === "local" || w.p === me); }, 300); }
       labels(); render(w.l); return true;
