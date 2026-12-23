@@ -622,6 +622,7 @@
     { id: "asteroiden", dir: "apps", title: "Asteroiden" },
     { id: "bubbles", dir: "apps", title: "Bubble Shooter" },
     { id: "turnier", dir: "apps", title: "Turnier" },
+    { id: "imposter", dir: "apps", title: "Imposter" },
     { id: "werwolf", dir: "apps", title: "Werwolf" },
     { id: "ultimate", dir: "apps", title: "Ultimate Tic-Tac-Toe" },
     { id: "mancala", dir: "apps", title: "Mancala" },
