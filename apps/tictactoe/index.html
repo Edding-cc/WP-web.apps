@@ -20,6 +20,7 @@
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
 <script src="../../assets/blockieren.js"></script>
+<script src="../../assets/zuschauen.js"></script>
 <script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
@@ -45,7 +46,7 @@
   /* Zählerstand gegen das Gerät: X = du, O = Gerät (unabhängig von der Form) */
   function key(sym) { return mode === "cpu" ? (sym === "D" ? "D" : sym === human ? "X" : "O") : sym; }
   /* online: X gehört dem Sitz, der die erste Partie der Revanche-Folge begonnen hat – die Form bleibt bei der Revanche */
-  function mySym() { return MP.seat() === MP.origin() ? "X" : "O"; }
+  function mySym() { return MP.watching() ? "" : MP.seat() === MP.origin() ? "X" : "O"; }   // "" = schaut nur zu
   function seatOf(sym) { return sym === "X" ? MP.origin() : 1 - MP.origin(); }
   function isCpu() { return mode === "cpu" && turn === cpuSym; }
   function blocked() { return isCpu() || (mode === "online" && turn !== mySym()); }
@@ -92,7 +93,7 @@
     $("#tXl").textContent = lab("X"); $("#tOl").textContent = lab("O");
     $("#tX").textContent = score.X; $("#tO").textContent = score.O; $("#tD").textContent = score.D;
     $("#tNew").disabled = mode === "online";
-    if (!over) { $("#tMsg").textContent = mode === "local" ? turn + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : "Gegner ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
+    if (!over) { $("#tMsg").textContent = mode === "local" ? turn + " ist dran" : mode === "online" ? (turn === me ? "Du bist dran" : (MP.watching() ? MP.seatName(seatOf(turn)) : "Gegner") + " ist dran …") : turn === human ? "Du bist dran" : "Computer denkt …"; }
   }
   /* Symbole als kleine Grafik statt Schrift: sitzen auf jedem Gerät genau mittig */
   function sym(v, s) {
@@ -117,9 +118,9 @@
       over = true; score[key(w.p)]++;
       if (mode !== "online") { store.set("ttt.score", score); }
       me = mode === "online" ? mySym() : human;
-      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : mode === "local" ? w.p + " gewinnt!" : w.p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
+      $("#tMsg").textContent = w.p === "D" ? "Unentschieden" : MP.watching() ? MP.seatName(seatOf(w.p)) + " gewinnt" : mode === "local" ? w.p + " gewinnt!" : w.p === me ? "Du gewinnst!" : mode === "online" ? "Gegner gewinnt." : "Der Computer gewinnt.";
       if (mode === "online") { MP.end(w.p === "D" ? -1 : seatOf(w.p)); }
-      if (!quiet) { setTimeout(function () { SND.end(w.p === "D" ? null : mode === "local" || w.p === me); }, 300); }
+      if (!quiet) { setTimeout(function () { SND.end(w.p === "D" || MP.watching() ? null : mode === "local" || w.p === me); }, 300); }
       labels(); render(w.l); return true;
     }
     turn = turn === "X" ? "O" : "X";
@@ -140,7 +141,7 @@
     levels: [["easy", "Leicht"], ["hard", "Unschlagbar"]], level: "hard",
     start: function (c) {
       var i;
-      if (c.mode !== mode) { score = c.mode === "online" ? { X: 0, O: 0, D: 0 } : store.get("ttt.score", { X: 0, O: 0, D: 0 }); }
+      if (c.mode !== mode || (c.watch && !c.again)) { score = c.mode === "online" ? { X: 0, O: 0, D: 0 } : store.get("ttt.score", { X: 0, O: 0, D: 0 }); }
       mode = c.mode; level = c.level || level; starter = "X";
       newRound();
       if (mode === "online" && c.moves && c.moves.length) {

@@ -16,6 +16,7 @@
 <script>var ROOT="../../";</script>
 <script src="../../assets/common.js"></script>
 <script src="../../assets/blockieren.js"></script>
+<script src="../../assets/zuschauen.js"></script>
 <script src="../../assets/mehrspieler.js"></script>
 </head>
 <body>
@@ -136,7 +137,7 @@
     }
   }
   /* online: Schwarz (1) gehört dem Sitz, der beginnt */
-  function myP() { return MP.seat() === MP.first() ? 1 : 2; }
+  function myP() { return MP.watching() ? 0 : MP.seat() === MP.first() ? 1 : 2; }   // 0 = schaut nur zu
   function seatOf(p) { return p === 1 ? MP.first() : 1 - MP.first(); }
   function cpuTurn() { return mode === "cpu" && turn === 2; }
   function locked() { return cpuTurn() || (mode === "online" && turn !== myP()); }
@@ -162,7 +163,7 @@
     b = []; for (k = 0; k < N * N; k++) { b.push(0); }
     b[27] = 2; b[36] = 2; b[28] = 1; b[35] = 1;
     turn = 1; over = false; last = -1; busy = false;
-    msg(mode === "local" ? "Schwarz beginnt" : mode === "online" ? (myP() === 1 ? "Du beginnst (Schwarz)" : "Gegner beginnt (Schwarz)") : "Du beginnst (Schwarz)");
+    msg(mode === "local" ? "Schwarz beginnt" : mode === "online" ? (myP() === 1 ? "Du beginnst (Schwarz)" : opp() + " beginnt (Schwarz)") : "Du beginnst (Schwarz)");
     labels(); draw();
   }
   function finish() {
@@ -170,11 +171,13 @@
     over = true;
     if (n[0] === n[1]) { msg("Unentschieden, " + n[0] + " zu " + n[1]); if (mode === "cpu") { rec.d++; } }
     else if (mode === "local") { msg((n[0] > n[1] ? "Schwarz" : "Weiß") + " gewinnt " + Math.max(n[0], n[1]) + " zu " + Math.min(n[0], n[1])); }
+    else if (MP.watching()) { msg(name(n[0] > n[1] ? 1 : 2) + " gewinnt " + Math.max(n[0], n[1]) + " zu " + Math.min(n[0], n[1])); }
     else if (mine > theirs) { msg("Du gewinnst " + mine + " zu " + theirs + "!"); if (mode === "cpu") { rec.w++; } }
     else { msg((mode === "online" ? "Gegner gewinnt " : "Der Computer gewinnt ") + theirs + " zu " + mine + "."); if (mode === "cpu") { rec.l++; } }
     if (mode === "cpu") { store.set("rev.rec", rec); }
     if (mode === "online") { MP.end(n[0] === n[1] ? -1 : seatOf(n[0] > n[1] ? 1 : 2)); }
   }
+  function opp() { return MP.watching() ? name(turn) : "Gegner"; }
   /* online: wer nicht ziehen kann, passt automatisch (der Server wechselt nach jedem Zug den Spieler) */
   function autoPass() {
     clearTimeout(passT);
@@ -191,7 +194,7 @@
     if (!qm && !tm) { finish(); }
     else if (mode === "online") {
       turn = q;
-      msg(!qm ? (turn === myP() ? "Du musst passen" : "Gegner muss passen") : turn === myP() ? "Du bist dran" : "Gegner ist dran …");
+      msg(!qm ? (turn === myP() ? "Du musst passen" : opp() + " muss passen") : turn === myP() ? "Du bist dran" : opp() + " ist dran …");
     }
     else if (qm) { turn = q; msg(mode === "local" ? name(turn) + " ist dran" : turn === 1 ? "Du bist dran" : "Computer denkt …"); }
     else { msg(name(q) + (mode !== "local" && q === 1 ? " musst passen" : " muss passen") + " – " + (mode === "local" ? name(turn) + " ist noch einmal dran" : turn === 1 ? "du bist noch einmal dran" : "der Computer zieht noch einmal")); }
@@ -204,13 +207,13 @@
     if (!m || over) { return; }
     b = apply(b, m, turn); last = m.i;
     next(quiet);
-    if (!quiet) { SND.play("stein"); if (over) { var n = count(b), me = mode === "online" ? myP() : 1; setTimeout(function () { SND.end(n[0] === n[1] ? null : mode === "local" || n[me - 1] > n[2 - me]); }, 350); } }
+    if (!quiet) { SND.play("stein"); if (over) { var n = count(b), me = mode === "online" ? myP() : 1; setTimeout(function () { SND.end(n[0] === n[1] || MP.watching() ? null : mode === "local" || n[me - 1] > n[2 - me]); }, 350); } }
   }
   /* Zug aus der Online-Partie (Feld oder Passen) */
   function onlineMove(d, quiet) {
     var f;
     if (!d || over) { return; }
-    if (d.pass) { turn = 3 - turn; if (!quiet) { msg("Gegner musste passen – du bist noch einmal dran"); labels(); draw(); } return; }
+    if (d.pass) { turn = 3 - turn; if (!quiet) { msg(MP.watching() ? name(3 - turn) + " musste passen – " + opp() + " ist noch einmal dran" : "Gegner musste passen – du bist noch einmal dran"); labels(); draw(); } return; }
     f = flips(b, d.i, turn);
     if (f.length) { doMove({ i: d.i, f: f }, quiet); }
   }
@@ -235,7 +238,7 @@
       newGame();
       if (mode === "online" && c.moves && c.moves.length) {
         for (j = 0; j < c.moves.length; j++) { onlineMove(c.moves[j].d, true); }
-        if (!over) { msg(turn === myP() ? "Du bist dran" : "Gegner ist dran …"); }
+        if (!over) { msg(turn === myP() ? "Du bist dran" : opp() + " ist dran …"); }
         labels(); draw(); autoPass();
       }
     },
