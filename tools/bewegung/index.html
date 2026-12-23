@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Bewegung · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+canvas.chart { height: 96px; }
+.bw { margin-bottom: 16px; }
+.bw-h { overflow: hidden; margin-bottom: 4px; }
+.bw-v { float: right; white-space: nowrap; }
+.bw-h b { float: left; }
+.bw-p { font-size: 13px; margin-top: 4px; }
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Bewegung</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div class="hint">Bewege das Gerät und sieh den Verlauf der letzten 10 Sekunden. Die Richtungen gelten immer fürs Gerät, auch wenn du es quer hältst. Alles bleibt in diesem Browser, nichts wird gespeichert oder gesendet.</div>
+<div class="row" style="margin-bottom:4px"><button class="btn" id="bwGo">Start</button><div class="seg" id="bwMode" role="group" aria-label="Anzeige"><button data-m="move" aria-pressed="true">Bewegung</button><button data-m="rot" aria-pressed="false">Drehung</button></div></div>
+<div class="hint" id="bwMsg" role="status" style="display:none"></div>
+<div class="card">
+  <div id="bwList"></div>
+  <div class="switch" id="bwGravRow"><span>Schwerkraft mit anzeigen</span><button class="tg" id="bwGrav" aria-pressed="false" aria-label="Schwerkraft mit anzeigen"></button></div>
+  <div style="margin-top:8px"><button class="btn tonal" id="bwReset">Höchstwerte zurücksetzen</button></div>
+</div>
+</main>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="../../assets/bewegung.js"></script>
+</body>
+</html>

@@ -601,6 +601,7 @@
   var TOOLS = [
     { id: "rechner", dir: "tools", title: "Rechner" },
     { id: "fps", dir: "tools", title: "Bildrate (FPS)" },
+    { id: "bewegung", dir: "tools", title: "Bewegung" },
     { id: "geraeteinfo", dir: "tools", title: "Geräteinfo" },
     { id: "netzwerk", dir: "tools", title: "Netzwerk" },
     { id: "speedtest", dir: "tools", title: "Speedtest" },

@@ -14,7 +14,7 @@ Reines HTML, CSS und ES5-JavaScript ohne Build-Schritt und ohne externe Abhängi
 | `index.html` | Startseite mit Suche, gruppiert |
 | `assets/common.js` | Theme, Speicher, Touch-Helfer (`onPress`, `onSwipe`), Zufall (`crypto`/`msCrypto`), Formatierung, App-Liste `TOOLS` |
 | `assets/style.css` | Layout für IE11 Mobile (Flexbox mit `-ms-`-Präfix, kein Grid, keine CSS-Variablen) |
-| `tools/NAME/` | Werkzeuge (Rechner, FPS, Geräteinfo, Netzwerk, Speedtest, Datenvolumen, Bildschirmlicht, Palette, Verknüpfungen) |
+| `tools/NAME/` | Werkzeuge (Rechner, FPS, Bewegung, Geräteinfo, Netzwerk, Speedtest, Datenvolumen, Bildschirmlicht, Palette, Verknüpfungen) |
 | `apps/NAME/` | Spiele, Unterhaltung, Alltag, Technik & Lernen |
 | `einstellungen/` | Hell/Dunkel, OLED, Offline-Status, Daten löschen |
 | `offline.appcache` | Liste aller Seiten für die Offline-Nutzung (Application Cache) |
@@ -45,7 +45,7 @@ Die Kachel öffnet direkt `https://pass.telekom.de/`; `tools/datenvolumen/` leit
 
 ## Nicht enthalten
 
-Akku, Sensoren, Blitz-Taschenlampe, Wach halten, Vibration, Geräteliste (Kamera, Mikrofon, USB, Bluetooth), Transkription (WebAssembly/WebGPU) und Netzwerkscan: Der Browser des Windows Phones bietet die nötigen Schnittstellen nicht.
+Akku, Sensoren (außer Bewegung), Blitz-Taschenlampe, Wach halten, Vibration, Geräteliste (Kamera, Mikrofon, USB, Bluetooth), Transkription (WebAssembly/WebGPU) und Netzwerkscan: Der Browser des Windows Phones bietet die nötigen Schnittstellen nicht.
 
 ## Offline
 
