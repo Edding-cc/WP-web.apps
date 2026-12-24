@@ -27,6 +27,7 @@ canvas.chart { height: 96px; }
 <div class="row" style="margin-bottom:4px"><button class="btn" id="bwGo">Start</button><div class="seg" id="bwMode" role="group" aria-label="Anzeige"><button data-m="move" aria-pressed="true">Bewegung</button><button data-m="rot" aria-pressed="false">Drehung</button></div></div>
 <div class="hint" id="bwMsg" role="status" style="display:none"></div>
 <div class="card">
+  <div class="muted" id="bwTip" style="font-size:14px;margin-bottom:12px">Der erste Ausschlag zeigt die Richtung. Beim Abbremsen schlägt die Linie in die Gegenrichtung aus.</div>
   <div id="bwList"></div>
   <div class="switch" id="bwGravRow"><span>Schwerkraft mit anzeigen</span><button class="tg" id="bwGrav" aria-pressed="false" aria-label="Schwerkraft mit anzeigen"></button></div>
   <div style="margin-top:8px"><button class="btn tonal" id="bwReset">Höchstwerte zurücksetzen</button></div>
