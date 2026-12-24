@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>QR-Code · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.qr-art { margin-bottom: 6px; }
+.chips button { border: 1px solid; min-height: 40px; font-size: 15px; }
+input[type=color] { border-radius: 12px; padding: 10px 12px; outline: none; width: 100%; }
+input[type=color] { padding: 4px 8px; height: 44px; }
+html.d-metro #qr input, html.d-metro #qr textarea, html.d-metro #qrBild { border-radius: 0; }
+.qr-klein { font-size: 13px; margin: 6px 0 0; }
+.qr-klein:empty { display: none; }
+.qr-ab { margin-top: 14px; }
+div.fld { font-size: 13px; margin-bottom: 4px; }
+.qr-paar { overflow: hidden; margin: 0 -6px; }
+.qr-paar > div { float: left; width: 50%; padding: 0 6px; }
+.qr-aus { text-align: center; }
+#qrBild { display: block; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 12px; }
+#qrLeer { padding: 40px 12px; }
+.qr-kn { margin-top: 14px; }
+.qr-kn .btn { margin: 0 4px 8px; }
+.qr-farben { text-align: left; }
+.qr-farben > div { display: inline-block; vertical-align: bottom; width: 110px; margin-right: 12px; }
+#qrVoll { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; cursor: pointer; text-align: center; outline: none; }
+#qrVoll img { width: 100%; max-width: 100vh; max-width: 86vh; margin: 0 auto; display: block; }
+#qrVoll p { margin: 0; padding: 8px; font-size: 14px; }
+#qrBlatt { display: none; }
+@media print{
+  html,body{background:#fff!important;color:#000!important;min-height:0!important}
+  html::before,html::after,body::before,body::after{display:none!important}
+  body>*{display:none!important}
+  body>#qrBlatt{display:block!important;text-align:center;font-family:Arial,sans-serif;color:#000}
+  #qrBlatt h1{font-size:44pt;margin:10mm 0 2mm;color:#000}
+  #qrBlatt p{font-size:16pt;margin:0 0 6mm;color:#000}
+  #qrBlatt img{width:110mm;height:110mm}
+  #qrBlatt dl{margin:8mm 0 0}
+  #qrBlatt dt{font-size:13pt;color:#444}
+  #qrBlatt dd{font-size:24pt;font-weight:bold;margin:0 0 5mm;word-wrap:break-word;font-family:Consolas,"Courier New",monospace}
+}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>QR-Code</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+<div id="qr"></div>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script>themeCss(function (T) { return "input[type=color]{background:" + T.sf + ";border:1px solid " + T.bd + ";color:" + T.tx + "}"; });</script>
+<script src="../../assets/qrcode.js"></script>
+<script src="qr.js"></script>
+</body>
+</html>

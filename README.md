@@ -25,7 +25,7 @@ Reines HTML, CSS und ES5-JavaScript ohne Build-Schritt und ohne externe Abhängi
 
 **Unterhaltung:** Zeichenblock, Glücksrad, Laufschrift, Social (Bluesky und Mastodon)
 
-**Alltag:** Notizen, To-do-Liste, Stoppuhr, Timer & Pomodoro, Würfel & Münze, Passwortgenerator, Einheitenrechner, Prozentrechner, Trinkgeldrechner, Zähler, Datum & Fristen, Ausgaben teilen und Terminfinder (nur auf dem edding-Server), Textwerkzeuge
+**Alltag:** Notizen, To-do-Liste, Stoppuhr, Timer & Pomodoro, Würfel & Münze, Passwortgenerator, QR-Code, Einheitenrechner, Prozentrechner, Trinkgeldrechner, Zähler, Datum & Fristen, Ausgaben teilen und Terminfinder (nur auf dem edding-Server), Textwerkzeuge
 
 **Technik & Lernen:** Subnetzrechner (IPv4), Zahlensysteme mit Übungsmodus, Ports, Lernkarten Netzwerk, Befehle (Windows/Linux), Buchstabieren & Morse
 
