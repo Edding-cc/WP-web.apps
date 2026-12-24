@@ -80,6 +80,8 @@ apps/ausgaben/ausgaben.js
 apps/terminfinder/
 apps/terminfinder/terminfinder.js
 assets/nacl-fast.min.js
+apps/listen/
+apps/listen/listen.js
 apps/einheiten/
 apps/farbfolge/
 apps/flattervogel/

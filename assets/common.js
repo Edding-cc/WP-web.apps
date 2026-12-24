@@ -689,6 +689,7 @@
     { id: "social", dir: "apps", title: "Social" },
     { id: "notizen", dir: "apps", title: "Notizen" },
     { id: "todo", dir: "apps", title: "To-do-Liste" },
+    { id: "listen", dir: "apps", title: "Gemeinsame Listen" },
     { id: "stoppuhr", dir: "apps", title: "Stoppuhr" },
     { id: "timer", dir: "apps", title: "Timer & Pomodoro" },
     { id: "wuerfel", dir: "apps", title: "Würfel & Münze" },
