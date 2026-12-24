@@ -711,6 +711,7 @@
     { id: "zahlensysteme", dir: "apps", title: "Zahlensysteme" },
     { id: "ports", dir: "apps", title: "Ports" },
     { id: "lernkarten", dir: "apps", title: "Lernkarten Netzwerk" },
+    { id: "phishing", dir: "apps", title: "Phishing-Trainer" },
     { id: "befehle", dir: "apps", title: "Befehle" },
     { id: "buchstabieren", dir: "apps", title: "Buchstabieren & Morse" }
   ];
