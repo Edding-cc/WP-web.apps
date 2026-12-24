@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de" manifest="../../offline.appcache">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A5F">
+<title>Spieleabend · edding sytes WP 8.1 Version</title>
+<link rel="icon" href="../../assets/favicon.ico">
+<script src="../../assets/design.js"></script>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.sa-note{font-size:14px;opacity:.85;margin:0 0 10px}.sa-last{margin:10px 0 0}.sa-kind{font-size:13px;opacity:.8;margin:0 0 4px}
+.sa-row{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-align:center;align-items:center;margin:10px 0 0}.sa-row>*{margin:0 8px 8px 0}
+#saCode{width:150px;font-size:20px;letter-spacing:.12em;text-transform:uppercase}#saErr:empty,#sWarum:empty,.sa-g small:empty{display:none}#saTop h3{font-size:20px;margin:0 0 4px}#saTop p{margin:0 0 10px}
+.sa-code{font-size:34px;font-weight:800;letter-spacing:.14em;line-height:1.1;margin:2px 0 6px}#saQrBox{margin-top:12px}
+.sa-list{list-style:none;margin:8px 0 10px;padding:0}.sa-list li{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.sa-list li>b{font-size:18px;margin:0 4px 0 8px}.sa-list li>span.bl-dots{visibility:hidden}.sa-list select{width:auto;max-width:170px;margin:0}
+.sa-g{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;padding-right:8px;word-wrap:break-word}.sa-g.me{font-weight:700}.sa-g small{display:block;font-size:13px;font-weight:400;opacity:.8;line-height:1.5}.sa-g i{font-style:normal;font-size:13px}
+.sa-pl{font-style:normal;width:32px;-ms-flex:none;flex:none}
+.sa-spiele{display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.sa-spiel{-ms-flex:1 1 140px;flex:1 1 140px;min-width:0;margin:4px;padding:10px 14px;min-height:60px;text-align:left;border:1px solid rgba(128,128,128,.45);border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}
+.sa-spiel b{display:block;font-weight:600}.sa-spiel small{display:block;font-size:13px;opacity:.8}.sa-spiel:hover,.sa-spiel:focus{background:rgba(128,128,128,.15)}.sa-spiel[disabled]{opacity:.5;cursor:default;background:none}
+.sa-ck{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;min-height:40px;cursor:pointer}.sa-ck input{width:22px;height:22px;margin:0 10px 0 0;-ms-flex:none;flex:none}.sa-aus{font-size:13px;opacity:.85;margin:12px 0 0}
+.sa-mitte{text-align:center}.sa-mitte h3{font-size:22px;margin:0 0 14px;word-wrap:break-word}
+.sa-pod{display:-ms-flexbox;display:flex;-ms-flex-align:end;align-items:flex-end;max-width:460px;margin:0 auto}.sa-pod>div{-ms-flex:1 1 0px;flex:1 1 0;min-width:0;margin:0 3px}
+.sa-pod b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sa-pod small{display:block;font-size:14px;opacity:.85;margin:0 0 6px}
+.sa-pod i{display:block;font-style:normal;font-size:30px;font-weight:800;color:#fff;border-radius:10px 10px 0 0;padding-top:10px;box-sizing:border-box}
+.sa-s1 i{height:130px;background:#a86f00}.sa-s2 i{height:92px;background:#66717d}.sa-s3 i{height:66px;background:#96592a}
+html.d-metro .sa-spiel,html.d-metro .sa-pod i{border-radius:0}
+</style>
+<script>var ROOT="../../";</script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/blockieren.js"></script>
+<script src="../../assets/mehrspieler.js"></script>
+<script src="../../assets/abend.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="iconbtn" href="../../" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Spieleabend</h1><a class="iconbtn" href="../../einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
+<main class="wrap">
+  <div id="sa"></div>
+  <p class="muted help" style="font-size:14px">Punkte je Spiel: 10 für Platz 1, dann 7, 5, 3, 2 und ab Platz 6 noch 1. Bei Teamspielen wie Werwolf bekommen die Sieger 7, oder 10, wenn sie in der Unterzahl waren, die Verlierer 2. Wer moderiert oder aussetzt, bekommt den Durchschnitt der anderen. Ranglisten, Elo-Wertung und Erfolge bleiben davon unberührt.</p>
+</main>
+<div id="fpsOverlay"></div>
+<div class="toast" id="toast" role="status"><span></span></div>
+<script src="spieleabend.js"></script>
+</body>
+</html>
