@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # edding sytes WP 8.1 Version – Offline-Speicher (Application Cache, IE11)
 # Bei JEDER Änderung an einer Datei die Version erhöhen, sonst lädt IE11 nichts Neues.
-# Version 2026-12-24.21
+# Version 2026-12-24.22
 
 CACHE:
 ./
@@ -60,6 +60,34 @@ assets/toene/wuerfel.mp3
 assets/toene/wuerfel2.mp3
 assets/toene/zisch.mp3
 assets/toene/zug.mp3
+assets/toene/schritt1.mp3
+assets/toene/schritt2.mp3
+assets/toene/stecker.mp3
+assets/toene/falsch.mp3
+assets/toene/wischen.mp3
+assets/toene/luefteran.mp3
+assets/toene/platteraus.mp3
+assets/toene/platterein.mp3
+assets/toene/hebel.mp3
+assets/toene/stroman.mp3
+assets/toene/kassette.mp3
+assets/toene/tasse.mp3
+assets/toene/schalter.mp3
+assets/toene/generator.mp3
+assets/toene/ventil.mp3
+assets/toene/wasser.mp3
+assets/toene/rechneraus.mp3
+assets/toene/alarm.mp3
+assets/toene/hitze.mp3
+assets/toene/lichtaus.mp3
+assets/toene/lichtan.mp3
+assets/toene/nachricht.mp3
+assets/toene/stimme.mp3
+assets/toene/sekunde.mp3
+assets/toene/letzte.mp3
+assets/toene/kommt.mp3
+assets/toene/summen.mp3
+assets/toene/kaffee.mp3
 einstellungen/
 tools/bewegung/
 tools/datenvolumen/

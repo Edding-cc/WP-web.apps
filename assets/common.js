@@ -504,7 +504,7 @@
      denselben Klängen wie in systemtools-web erzeugt sind (alle Töne; Würfeln mit 2+ Würfeln = wuerfel2). Nur der Zeichenblock-Stift
      und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
      Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
-  var SND_FILES = "abprall aus bonus dran explosion flattern karte klick linie los muenze niederlage platsch plop pop punkt ratsche reihe remis rochade schach schlag schuss sieg sprung stein tick treffer tropfen versenkt wand wuerfel wuerfel2 zisch zug";
+  var SND_FILES = "abprall alarm aus bonus dran explosion falsch flattern generator hebel hitze karte kassette klick kommt letzte lichtan lichtaus linie los luefteran muenze nachricht niederlage platsch platteraus platterein plop pop punkt ratsche rechneraus reihe remis rochade schach schalter schlag schritt1 schritt2 schuss sekunde sieg sprung stecker stein stimme stroman tasse tick treffer tropfen ventil versenkt wand wasser wischen wuerfel wuerfel2 zisch zug", SND_LOOPS = " summen kaffee ";
   var SND_APPS = ["spieleabend", "turnier", "bluescreen", "quiz", "montagsmaler", "drumherum", "stadtland", "maumau", "schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
@@ -530,8 +530,19 @@
       if (opt && opt.delay) { setTimeout(function () { now(f, v); }, opt.delay * 1000); } else { now(f, v); }
     }
     function set(c) { store.set("snd", assign({}, store.get("snd", {}), c)); }
+    // Dauerton -> {stop} oder null; sperrt der Browser den Ton noch, beginnt er beim nächsten Tippen
+    function loop(name) {
+      var a, an = true, ev = ["click", "touchend", "keydown"], k;
+      if (!ok || !cfg().on || d.hidden || SND_LOOPS.indexOf(" " + name + " ") < 0) { return null; }
+      function los() { var p; if (!an || d.hidden) { return; } try { p = a.play(); if (p && p["catch"]) { p["catch"](function () {}); } } catch (e) {} }
+      function tipp() { if (a.paused) { los(); } }
+      function sicht() { if (d.hidden) { a.pause(); } else { los(); } }
+      try { a = new w.Audio((w.ROOT || "") + "assets/toene/" + name + ".mp3"); a.loop = true; a.volume = VOL[cfg().vol]; } catch (e) { return null; }
+      for (k = 0; k < ev.length; k++) { d.addEventListener(ev[k], tipp, true); } d.addEventListener("visibilitychange", sicht, false); los();
+      return { stop: function () { if (!an) { return; } an = false; for (k = 0; k < ev.length; k++) { d.removeEventListener(ev[k], tipp, true); } d.removeEventListener("visibilitychange", sicht, false); try { a.pause(); a.removeAttribute("src"); } catch (e) {} } };
+    }
     return {
-      play: play, cfg: cfg, set: set,
+      play: play, loop: loop, cfg: cfg, set: set,
       on: function () { return cfg().on; },
       end: function (won) { play(won == null ? "remis" : won ? "sieg" : "niederlage"); },
       pen: function () { return { move: function () {}, stop: function () {} }; },
