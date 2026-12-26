@@ -426,7 +426,7 @@
 
   /* ---------- Favoriten ----------
      Apps und Tools mit dem Stern als Favorit markieren (Schlüssel fav, nur in diesem Browser).
-     Auf der Startseite stehen Favoriten oben; auf jeder App-/Tool-Seite gibt es den Stern in der Kopfzeile. */
+     Auf der Startseite stehen die Favoriten des gewählten Bereichs (Tools oder Spiele) oben; auf jeder App-/Tool-Seite gibt es den Stern in der Kopfzeile. */
   function favList() { var f = store.get("fav", []); return Object.prototype.toString.call(f) === "[object Array]" ? f : []; }
   function isFav(id) { return favList().indexOf(id) >= 0; }
   function toggleFav(id) {
