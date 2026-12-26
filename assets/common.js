@@ -185,7 +185,7 @@
       ".ui-switch button{border:0;background:none;padding:8px 14px;min-height:40px;color:" + t.tx + ";cursor:pointer}" +
       ".ui-switch button[aria-pressed=\"true\"]{background:" + t.acs + ";font-weight:600}" +
       ".ui-std{color:" + t.mu + ";font-size:13px;font-weight:400}.ui-switch button[aria-pressed=\"true\"] .ui-std{color:" + t.tx + "}" +
-      ".ui-note{font-size:14px;color:" + t.mu + ";margin:10px 0 0}#lbPanel .lb-x{color:" + t.tx + "}" +
+      ".ui-note{font-size:14px;color:" + t.mu + ";margin:10px 0 0}#lbPanel .lb-x{color:" + t.tx + "}#lbChip{background:" + t.acs + ";color:" + t.tx + "}" +
       ".switch input[type=checkbox]{width:22px;height:22px;-ms-flex:0 0 22px;flex:0 0 22px}";
   }
   /* Metro (Windows Phone 8.1): eckig, flach, Segoe in dünnen Schnitten. Muss im IE11 laufen. */
@@ -214,7 +214,7 @@
       /* Bereiche wie ein Pivot unter Windows Phone */
       ".areas a{-ms-flex:none;flex:none;padding:0;margin-right:22px;border:0;background:none;color:" + t.mu + ";font-family:\"Segoe UI Light\",\"Segoe WP Light\",\"Segoe UI\",sans-serif;font-weight:300;font-size:26px;text-transform:lowercase}" +
       ".areas a.on{background:none;color:" + t.tx + "}" +
-      "#lbPanel{background:" + t.ac + ";color:" + t.onac + "}#lbPanel .btn{border-color:" + t.onac + ";color:" + t.onac + "}#lbPanel .lb-x{color:" + t.onac + "}" +
+      "a#lbChip{border-radius:0;background:" + t.ac + ";color:" + t.onac + "}#lbPanel{background:" + t.ac + ";color:" + t.onac + "}#lbPanel .btn{border-color:" + t.onac + ";color:" + t.onac + "}#lbPanel .lb-x{color:" + t.onac + "}" +
       /* Startseite: Kacheln (float statt Grid für IE11) */
       ".home-group:after{content:\"\";display:block;clear:both}.home-group h2{clear:both}" +
       ".home-group .tool{display:block;position:relative;float:left;width:48%;width:calc(50% - 8px);height:0;padding:0 0 48%;padding:0 0 calc(50% - 8px);margin:0 8px 8px 0;border:0;background:" + t.ac + ";color:" + t.onac + "}" +
@@ -256,7 +256,7 @@
       ".ui-switch button[aria-pressed=\"true\"] .ui-std{color:var(--h-hi)}" +
       ".tg{background:rgba(255,255,255,.14)}.tg[aria-pressed=\"true\"]{background:" + holo + ";box-shadow:0 0 14px -4px rgba(var(--h-hc-rgb),.8)}" +
       ".hint{background:rgba(var(--h-hc-rgb),.07);border:1px solid rgba(var(--h-hc-rgb),.14)}" +
-      "#lbPanel{box-shadow:0 20px 60px -10px rgba(0,0,0,.8),0 0 40px -14px rgba(var(--h-hc-rgb),.6)}" +
+      "#lbChip{background:#2b2660;color:#ffe27a}#lbChip span{color:#e3e6ff}#lbPanel{box-shadow:0 20px 60px -10px rgba(0,0,0,.8),0 0 40px -14px rgba(var(--h-hc-rgb),.6)}" +
       "#lbPanel .lb-rank{display:inline-block;padding-bottom:.15em;margin-bottom:-.15em;color:transparent;background:linear-gradient(180deg,#fff,#ffe27a 60%,#c9961f);-webkit-background-clip:text;background-clip:text}";
   }
   function saveSettings() { store.set("settings", settings); }
