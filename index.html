@@ -315,7 +315,8 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
     setArea(t.getAttribute("data-a"), true);
   };
-  /* ---------- Favoriten: Stern an jedem Eintrag, Favoriten-Gruppe ganz oben ---------- */
+  /* ---------- Favoriten: Stern an jedem Eintrag, Favoriten-Gruppe ganz oben.
+     Gezeigt werden nur die Favoriten des gewählten Bereichs, gespeichert bleiben immer alle. ---------- */
   function toolId(a) { var m = /(?:apps|tools)\/([^\/]+)\//.exec(a.getAttribute("href") || ""); return m ? m[1] : ""; }
   function star(a) {
     var id = toolId(a), on = isFav(id), s = a.querySelector(".fav");
@@ -331,7 +332,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     favBox.innerHTML = "<h2>Favoriten</h2>";
     for (k = 0; k < f.length; k++) {
       for (j = 0; j < list.length; j++) {
-        if (toolId(list[j]) === f[k] && passes(list[j])) { fl.push(list[j]); break; }
+        if (toolId(list[j]) === f[k] && closest(list[j], ".home-group").getAttribute("data-area") === area && passes(list[j])) { fl.push(list[j]); break; }
       }
     }
     fl.sort(byTitle);
