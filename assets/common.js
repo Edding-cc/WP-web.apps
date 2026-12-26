@@ -718,6 +718,7 @@
     { id: "ausgaben", dir: "apps", title: "Ausgaben teilen" },
     { id: "terminfinder", dir: "apps", title: "Terminfinder" },
     { id: "text", dir: "apps", title: "Textwerkzeuge" },
+    { id: "textvergleich", dir: "apps", title: "Text-Vergleich" },
     { id: "subnetz", dir: "apps", title: "Subnetzrechner" },
     { id: "zahlensysteme", dir: "apps", title: "Zahlensysteme" },
     { id: "ports", dir: "apps", title: "Ports" },
