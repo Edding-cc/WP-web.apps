@@ -12,6 +12,7 @@ button, a, .tool { -ms-touch-action: manipulation; touch-action: manipulation; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; }
 
 /* Kopfleiste immer über die ganze Breite (Wunsch vom 22.12.2026) */
+header.top { position: relative; }
 header.top .wrap { max-width: none; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-height: 60px; padding-bottom: 0; }
 header.top h1 { font-size: 20px; margin: 0; -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 header.top h1.brand { white-space: normal; line-height: 1.2; padding: 6px 0; }
