@@ -40,6 +40,7 @@
 <div class="switch"><span>Ziffern 0–9</span><button class="tg" data-k="di" aria-label="Ziffern"></button></div>
 <div class="switch"><span>Sonderzeichen !#$%…</span><button class="tg" data-k="sy" aria-label="Sonderzeichen"></button></div>
 </div>
+<div class="switch" id="pSimSw" hidden><span>Nur einfache Sonderzeichen <span class="mono" style="white-space:nowrap">!@#$%&amp;*+=?</span></span><button class="tg" id="pSim" aria-label="Nur einfache Sonderzeichen"></button></div>
 <div class="switch" id="pAmbSw"><span>Verwechselbare Zeichen meiden (I l 1 O 0 …)</span><button class="tg" id="pAmb" aria-label="Verwechselbare meiden"></button></div>
 <div class="meter bg-sf2"><i id="pBar"></i></div><div class="muted" style="font-size:13px" id="pEnt"></div>
 </div>
@@ -63,10 +64,11 @@
   "use strict";
   var SETS = { up: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", lo: "abcdefghijklmnopqrstuvwxyz", di: "0123456789", sy: "!#$%&*+-=?@^_~.,:;()[]{}<>/" };
   var AMB = /[Il1O0o|`'"]/g;
-  var cfg = assign({ len: 16, up: true, lo: true, di: true, sy: true, amb: false, mode: "chars", pinLen: 6, blk: false, bOn: {}, bLen: {} }, store.get("pw", {}));
+  var cfg = assign({ len: 16, up: true, lo: true, di: true, sy: true, amb: false, mode: "chars", pinLen: 6, blk: false, sim: false, bOn: {}, bLen: {} }, store.get("pw", {}));
   /* Blockschema abcd-1234-EFGH-!@#$: Reihenfolge fest, je Block an/aus und 3 bis 6 Zeichen, mindestens zwei Blöcke an */
   var BLOCKS = [["lo", "Kleinbuchstaben", "abcdef"], ["di", "Ziffern", "123456"], ["up", "Großbuchstaben", "EFGHIJ"], ["sy", "Sonderzeichen", "!@#$%&"]];
   var BMIN = 3, BMAX = 6;
+  var SIMPLE = "!@#$%&*+=?";   /* „Nur einfache Sonderzeichen“, falls eine Seite die übrigen ablehnt */
   (function () {
     var on = {}, ln = {}, i, k, n = 0;
     for (i = 0; i < BLOCKS.length; i++) {
@@ -85,7 +87,7 @@
   }
   /* Zeichen eines Blocks; der Bindestrich trennt die Blöcke und kommt deshalb nicht als Sonderzeichen vor */
   function blockSet(k) {
-    var s = SETS[k].replace("-", "");
+    var s = k === "sy" && cfg.sim ? SIMPLE : SETS[k].replace("-", "");
     return cfg.amb ? s.replace(AMB, "") : s;
   }
   function pick(set, n) { var out = "", i; for (i = 0; i < n; i++) { out += set.charAt(rnd(set.length)); } return out; }
@@ -156,6 +158,7 @@
     $("#pLen").value = len(); $("#pLenV").textContent = len();
     $("#pBlkSw").hidden = $("#pAmbSw").hidden = pin;
     $("#pBlocks").hidden = !blk; $("#pLenBox").hidden = blk; $("#pSets").hidden = pin || blk;
+    $("#pSimSw").hidden = !(blk && cfg.bOn.sy); $("#pSim").setAttribute("aria-pressed", cfg.sim ? "true" : "false");
     $("#pBlk").setAttribute("aria-pressed", cfg.blk ? "true" : "false"); $("#pAmb").setAttribute("aria-pressed", cfg.amb ? "true" : "false");
     for (i = 0; i < BLOCKS.length; i++) {
       k = BLOCKS[i][0]; n = cfg.bLen[k]; row = $('#pBlocks [data-b="' + k + '"]'); rg = row.querySelector("input");
@@ -166,13 +169,14 @@
     for (i = 0; i < sets.length; i++) { sets[i].setAttribute("aria-pressed", cfg[sets[i].getAttribute("data-k")] ? "true" : "false"); }
     $("#pEnt").textContent = "ca. " + Math.round(bits) + " Bit Entropie – " + bar($("#pBar"), bits) + (cfg.mode === "pin" ? " (PINs schützen nur mit Fehlversuchssperre)" : "");
   }
-  function save() { store.set("pw", { len: cfg.len, up: cfg.up, lo: cfg.lo, di: cfg.di, sy: cfg.sy, amb: cfg.amb, mode: cfg.mode, pinLen: cfg.pinLen, blk: cfg.blk, bOn: cfg.bOn, bLen: cfg.bLen }); }
+  function save() { store.set("pw", { len: cfg.len, up: cfg.up, lo: cfg.lo, di: cfg.di, sy: cfg.sy, amb: cfg.amb, mode: cfg.mode, pinLen: cfg.pinLen, blk: cfg.blk, sim: cfg.sim, bOn: cfg.bOn, bLen: cfg.bLen }); }
   $("#pLen").oninput = $("#pLen").onchange = function () {
     if (cfg.mode === "pin") { cfg.pinLen = +this.value; } else { cfg.len = +this.value; }
     save(); ui();
   };
   $("#pSets").onclick = function (e) { var b = closest(e.target, ".tg"); if (b) { var k = b.getAttribute("data-k"); cfg[k] = !cfg[k]; save(); ui(); run(); } };
   $("#pAmb").onclick = function () { cfg.amb = !cfg.amb; save(); ui(); run(); };
+  $("#pSim").onclick = function () { cfg.sim = !cfg.sim; save(); ui(); run(); };
   $("#pBlk").onclick = function () { cfg.blk = !cfg.blk; save(); ui(); run(); };
   $("#pBlocks").onclick = function (e) {
     var b = closest(e.target, ".tg"), k;
