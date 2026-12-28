@@ -11,6 +11,14 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
 .pw { font-family: Consolas, "Courier New", monospace; font-size: 17px; word-break: break-all; }
+.pw.blk { word-break: normal; word-wrap: break-word; }
+.brow { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; padding: 4px 0; }
+.brow .nm { -ms-flex: 0 0 98px; flex: 0 0 98px; line-height: 1.25; margin-right: 10px; }
+.brow .nm b { display: block; font-family: Consolas, "Courier New", monospace; }
+.brow .nm small { font-size: 12px; }
+.brow input[type=range] { -ms-flex: 1 1 0px; flex: 1 1 0px; width: 0; min-width: 0; }
+.brow .n { -ms-flex: 0 0 12px; flex: 0 0 12px; margin: 0 10px; }
+.brow.off .nm, .brow.off .n, .brow.off input[type=range] { opacity: .45; }
 .meter { height: 8px; border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 4px; }
 </style>
@@ -23,14 +31,16 @@
 <div class="seg" id="pMode" style="margin-bottom:12px"><button data-m="chars">Passwort</button><button data-m="pin">PIN</button><button data-m="check">Prüfen</button></div>
 <div id="pGen">
 <div class="card">
-<label class="fld" for="pLen">Länge: <b id="pLenV"></b> Zeichen</label><input type="range" id="pLen" min="4" max="64">
+<div class="switch" id="pBlkSw"><span>In Blöcken: <span class="mono" style="white-space:nowrap">abcd-1234-EFGH-!@#$</span></span><button class="tg" id="pBlk" aria-label="In Blöcken"></button></div>
+<div id="pBlocks" hidden></div>
+<div id="pLenBox"><label class="fld" for="pLen">Länge: <b id="pLenV"></b> Zeichen</label><input type="range" id="pLen" min="4" max="64"></div>
 <div id="pSets">
 <div class="switch"><span>Großbuchstaben A–Z</span><button class="tg" data-k="up" aria-label="Großbuchstaben"></button></div>
 <div class="switch"><span>Kleinbuchstaben a–z</span><button class="tg" data-k="lo" aria-label="Kleinbuchstaben"></button></div>
 <div class="switch"><span>Ziffern 0–9</span><button class="tg" data-k="di" aria-label="Ziffern"></button></div>
 <div class="switch"><span>Sonderzeichen !#$%…</span><button class="tg" data-k="sy" aria-label="Sonderzeichen"></button></div>
-<div class="switch"><span>Verwechselbare Zeichen meiden (I l 1 O 0 …)</span><button class="tg" data-k="amb" aria-label="Verwechselbare meiden"></button></div>
 </div>
+<div class="switch" id="pAmbSw"><span>Verwechselbare Zeichen meiden (I l 1 O 0 …)</span><button class="tg" id="pAmb" aria-label="Verwechselbare meiden"></button></div>
 <div class="meter bg-sf2"><i id="pBar"></i></div><div class="muted" style="font-size:13px" id="pEnt"></div>
 </div>
 <div class="ctl c2"><button id="pGo" class="ac">Erzeugen</button><button id="pCp" class="tonal">Erstes kopieren</button></div>
@@ -53,7 +63,42 @@
   "use strict";
   var SETS = { up: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", lo: "abcdefghijklmnopqrstuvwxyz", di: "0123456789", sy: "!#$%&*+-=?@^_~.,:;()[]{}<>/" };
   var AMB = /[Il1O0o|`'"]/g;
-  var cfg = assign({ len: 16, up: true, lo: true, di: true, sy: true, amb: false, mode: "chars", pinLen: 6 }, store.get("pw", {}));
+  var cfg = assign({ len: 16, up: true, lo: true, di: true, sy: true, amb: false, mode: "chars", pinLen: 6, blk: false, bOn: {}, bLen: {} }, store.get("pw", {}));
+  /* Blockschema abcd-1234-EFGH-!@#$: Reihenfolge fest, je Block an/aus und 3 bis 6 Zeichen, mindestens zwei Blöcke an */
+  var BLOCKS = [["lo", "Kleinbuchstaben", "abcdef"], ["di", "Ziffern", "123456"], ["up", "Großbuchstaben", "EFGHIJ"], ["sy", "Sonderzeichen", "!@#$%&"]];
+  var BMIN = 3, BMAX = 6;
+  (function () {
+    var on = {}, ln = {}, i, k, n = 0;
+    for (i = 0; i < BLOCKS.length; i++) {
+      k = BLOCKS[i][0];
+      on[k] = (cfg.bOn || {})[k] !== false; if (on[k]) { n++; }
+      ln[k] = Math.min(BMAX, Math.max(BMIN, Math.round((cfg.bLen || {})[k]) || 4));
+    }
+    if (n < 2) { for (i = 0; i < BLOCKS.length; i++) { on[BLOCKS[i][0]] = true; } }
+    cfg.bOn = on; cfg.bLen = ln;
+  })();
+  function blocks() { return cfg.mode !== "pin" && cfg.blk; }
+  function active() {
+    var a = [], i;
+    for (i = 0; i < BLOCKS.length; i++) { if (cfg.bOn[BLOCKS[i][0]]) { a.push(BLOCKS[i][0]); } }
+    return a;
+  }
+  /* Zeichen eines Blocks; der Bindestrich trennt die Blöcke und kommt deshalb nicht als Sonderzeichen vor */
+  function blockSet(k) {
+    var s = SETS[k].replace("-", "");
+    return cfg.amb ? s.replace(AMB, "") : s;
+  }
+  function pick(set, n) { var out = "", i; for (i = 0; i < n; i++) { out += set.charAt(rnd(set.length)); } return out; }
+  (function () {
+    var h = "", i, b;
+    for (i = 0; i < BLOCKS.length; i++) {
+      b = BLOCKS[i];
+      h += '<div class="brow" data-b="' + b[0] + '"><div class="nm"><b></b><small class="muted">' + b[1] + '</small></div>' +
+        '<input type="range" min="' + BMIN + '" max="' + BMAX + '" step="1" aria-label="' + b[1] + ': Anzahl Zeichen"><span class="n"></span>' +
+        '<button class="tg" aria-label="Block ' + b[1] + '"></button></div>';
+    }
+    $("#pBlocks").innerHTML = h + '<p class="muted" style="font-size:13px;margin:4px 0 8px">' + BMIN + " bis " + BMAX + " Zeichen je Block, mindestens zwei Blöcke bleiben an.</p>";
+  })();
   $("#pSrc").textContent = secureRandom ? "Zufall: crypto.getRandomValues (im IE11: msCrypto). Passwörter werden nicht gespeichert." : "Achtung: Dieser Browser bietet keinen kryptografischen Zufall (crypto/msCrypto). Erzeugte Passwörter sind nicht sicher.";
 
   function pools() {
@@ -63,7 +108,15 @@
     return p;
   }
   function len() { return cfg.mode === "pin" ? cfg.pinLen : cfg.len; }
-  function entropy() { var all = pools().join(""); return all ? len() * Math.log(all.length) / Math.LN2 : 0; }
+  function entropy() {
+    var a, i, sum = 0;
+    if (blocks()) {
+      a = active();
+      for (i = 0; i < a.length; i++) { sum += cfg.bLen[a[i]] * Math.log(blockSet(a[i]).length) / Math.LN2; }
+      return sum;
+    }
+    var all = pools().join(""); return all ? len() * Math.log(all.length) / Math.LN2 : 0;
+  }
   function rating(bits) {
     return bits < 40 ? ["schwach", 0.25, "err"] : bits < 60 ? ["mittel", 0.5, "mu"] : bits < 80 ? ["stark", 0.75, "ok"] : ["sehr stark", 1, "ok"];
   }
@@ -74,10 +127,15 @@
     return r[0];
   }
   function gen() {
-    var p = pools(), all = p.join(""), n = len(), out, i, ok, tries = 0;
+    var p = pools(), all = p.join(""), n = len(), out, i, ok, tries = 0, a;
+    if (blocks()) {
+      a = active();
+      for (i = 0; i < a.length; i++) { a[i] = pick(blockSet(a[i]), cfg.bLen[a[i]]); }
+      return a.join("-");
+    }
     if (!all) { return ""; }
     do {
-      out = ""; for (i = 0; i < n; i++) { out += all.charAt(rnd(all.length)); }
+      out = pick(all, n);
       ok = true;
       if (n >= p.length) { for (i = 0; i < p.length; i++) { if (!new RegExp("[" + p[i].replace(/[\]\\^\-\[]/g, "\\$&") + "]").test(out)) { ok = false; } } }
     } while (!ok && ++tries < 200);
@@ -85,27 +143,54 @@
   }
   function run() {
     var h = "", i, pw;
-    if (!pools().join("")) { $("#pOut").innerHTML = '<p class="err" style="margin:0">Mindestens eine Zeichenart wählen.</p>'; return; }
+    if (!blocks() && !pools().join("")) { $("#pOut").innerHTML = '<p class="err" style="margin:0">Mindestens eine Zeichenart wählen.</p>'; return; }
     for (i = 0; i < 5; i++) {
       pw = gen();
-      h += '<div class="list-item" style="align-items:center"><div class="grow pw">' + esc(pw) + '</div><button class="btn tonal" data-pw="' + esc(pw) + '">Kopieren</button></div>';
+      h += '<div class="list-item" style="align-items:center"><div class="grow pw' + (blocks() ? " blk" : "") + '">' + esc(pw) + '</div><button class="btn tonal" data-pw="' + esc(pw) + '">Kopieren</button></div>';
     }
     $("#pOut").innerHTML = h;
   }
   function ui() {
-    var bits = entropy(), sets = $$("#pSets .tg"), i;
+    var bits = entropy(), sets = $$("#pSets .tg"), pin = cfg.mode === "pin", blk = blocks(), i, k, n, row, rg;
     $("#pLen").min = cfg.mode === "pin" ? 4 : 4; $("#pLen").max = cfg.mode === "pin" ? 12 : 64;
     $("#pLen").value = len(); $("#pLenV").textContent = len();
-    $("#pSets").hidden = cfg.mode === "pin";
+    $("#pBlkSw").hidden = $("#pAmbSw").hidden = pin;
+    $("#pBlocks").hidden = !blk; $("#pLenBox").hidden = blk; $("#pSets").hidden = pin || blk;
+    $("#pBlk").setAttribute("aria-pressed", cfg.blk ? "true" : "false"); $("#pAmb").setAttribute("aria-pressed", cfg.amb ? "true" : "false");
+    for (i = 0; i < BLOCKS.length; i++) {
+      k = BLOCKS[i][0]; n = cfg.bLen[k]; row = $('#pBlocks [data-b="' + k + '"]'); rg = row.querySelector("input");
+      row.className = cfg.bOn[k] ? "brow" : "brow off";
+      row.querySelector("b").textContent = BLOCKS[i][2].slice(0, n); row.querySelector(".n").textContent = n;
+      rg.value = n; rg.disabled = !cfg.bOn[k]; row.querySelector(".tg").setAttribute("aria-pressed", cfg.bOn[k] ? "true" : "false");
+    }
     for (i = 0; i < sets.length; i++) { sets[i].setAttribute("aria-pressed", cfg[sets[i].getAttribute("data-k")] ? "true" : "false"); }
     $("#pEnt").textContent = "ca. " + Math.round(bits) + " Bit Entropie – " + bar($("#pBar"), bits) + (cfg.mode === "pin" ? " (PINs schützen nur mit Fehlversuchssperre)" : "");
   }
-  function save() { store.set("pw", { len: cfg.len, up: cfg.up, lo: cfg.lo, di: cfg.di, sy: cfg.sy, amb: cfg.amb, mode: cfg.mode, pinLen: cfg.pinLen }); }
+  function save() { store.set("pw", { len: cfg.len, up: cfg.up, lo: cfg.lo, di: cfg.di, sy: cfg.sy, amb: cfg.amb, mode: cfg.mode, pinLen: cfg.pinLen, blk: cfg.blk, bOn: cfg.bOn, bLen: cfg.bLen }); }
   $("#pLen").oninput = $("#pLen").onchange = function () {
     if (cfg.mode === "pin") { cfg.pinLen = +this.value; } else { cfg.len = +this.value; }
     save(); ui();
   };
   $("#pSets").onclick = function (e) { var b = closest(e.target, ".tg"); if (b) { var k = b.getAttribute("data-k"); cfg[k] = !cfg[k]; save(); ui(); run(); } };
+  $("#pAmb").onclick = function () { cfg.amb = !cfg.amb; save(); ui(); run(); };
+  $("#pBlk").onclick = function () { cfg.blk = !cfg.blk; save(); ui(); run(); };
+  $("#pBlocks").onclick = function (e) {
+    var b = closest(e.target, ".tg"), k;
+    if (!b) { return; }
+    k = closest(b, "[data-b]").getAttribute("data-b");
+    if (cfg.bOn[k] && active().length <= 2) { toast("Mindestens zwei Blöcke müssen an bleiben"); return; }
+    cfg.bOn[k] = !cfg.bOn[k]; save(); ui(); run();
+  };
+  /* IE11 meldet beim Schieben nur change, nicht input */
+  (function () {
+    var rs = $$("#pBlocks input"), i;
+    function slide() {
+      var k = closest(this, "[data-b]").getAttribute("data-b"), n = +this.value;
+      if (n === cfg.bLen[k]) { return; }
+      cfg.bLen[k] = n; save(); ui(); run();
+    }
+    for (i = 0; i < rs.length; i++) { rs[i].oninput = rs[i].onchange = slide; }
+  })();
   onPress($("#pGo"), run);
   $("#pCp").onclick = function () { var b = $("#pOut [data-pw]"); if (b) { copy(b.getAttribute("data-pw")); } };
   $("#pOut").onclick = function (e) { var b = closest(e.target, "[data-pw]"); if (b) { copy(b.getAttribute("data-pw")); } };
