@@ -10,8 +10,9 @@
 <script src="assets/design.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-/* Platz der Bildlaufleiste immer freihalten: sonst rückt die ganze Seite, sobald die Liste kurz genug für den Bildschirm wird (nur neue Browser) */
+/* Platz der Bildlaufleiste immer freihalten: sonst rückt die ganze Seite, sobald die Liste kurz genug für den Bildschirm wird */
 html { scrollbar-gutter: stable; }
+@media all and (-ms-high-contrast: none), all and (-ms-high-contrast: active) { html { overflow-y: scroll; } }   /* IE11 */
 #toolList { overflow-anchor: none; }
 .qrow { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; margin-bottom: 10px; }
 .qrow .search { margin: 0 8px 0 0; -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; width: auto; }
@@ -287,7 +288,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     $("#viewBtn").innerHTML = v === "grid" ? ICON_LIST : ICON_GRID;
     $("#viewBtn").setAttribute("aria-label", v === "grid" ? "Als Liste anzeigen" : "Als Kacheln anzeigen");
   }
-  $("#viewBtn").onclick = function () { view = (view || (metro() ? "grid" : "list")) === "grid" ? "list" : "grid"; store.set("home.view", view); Gleiten.blende(applyView); };
+  $("#viewBtn").onclick = function () { view = (view || (metro() ? "grid" : "list")) === "grid" ? "list" : "grid"; store.set("home.view", view); Gleiten.blende(applyView, $("#toolList")); };
   applyView();
   function filter() {
     var q = $("#q").value.replace(/^\s+|\s+$/g, "").toLowerCase(), n = 0, j, hit, g;
@@ -301,7 +302,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     $("#noHit").hidden = n > 0;
     $("#noHit").style.display = n > 0 ? "none" : "";
   }
-  /* Alles, was sich beim Umschalten verschiebt, gleitet an seinen neuen Platz (assets/gleiten.js); im IE11 springt es wie bisher */
+  /* Alles, was sich beim Umschalten verschiebt, gleitet an seinen neuen Platz (assets/gleiten.js) */
   function teile() {
     var o = [["sub-" + area, "#areaSub"], ["such", ".qrow"], ["flt", "#flt"], ["leer", "#noHit"]], l = [], g = $$("#toolList .home-group"), t, a, b;
     for (a = 0; a < o.length; a++) { l.push({ k: o[a][0], el: $(o[a][1]) }); }
