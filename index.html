@@ -10,6 +10,9 @@
 <script src="assets/design.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <style>
+/* Platz der Bildlaufleiste immer freihalten: sonst rückt die ganze Seite, sobald die Liste kurz genug für den Bildschirm wird (nur neue Browser) */
+html { scrollbar-gutter: stable; }
+#toolList { overflow-anchor: none; }
 .qrow { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; margin-bottom: 10px; }
 .qrow .search { margin: 0 8px 0 0; -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; width: auto; }
 .qrow .iconbtn { -ms-flex: 0 0 auto; flex: 0 0 auto; }
@@ -35,6 +38,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
 </style>
 <script>var ROOT="";</script>
 <script src="assets/common.js"></script>
+<script src="assets/gleiten.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="iconbtn" id="homeBtn" href="/" aria-label="Zurück zur edding-Startseite" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1 class="brand">edding sytes WP 8.1 Version</h1><a class="iconbtn" href="einstellungen/" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a></div></header>
@@ -224,7 +228,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
   var GAMES = { "Spiele": 1, "Unterhaltung": 1 };
   for (i = 0; i < groups.length; i++) {
     var h = groups[i].getElementsByTagName("h2")[0];
-    groups[i].setAttribute("data-area", h && GAMES[h.textContent] ? "spiele" : "tools");
+    groups[i].setAttribute("data-g", i); groups[i].setAttribute("data-area", h && GAMES[h.textContent] ? "spiele" : "tools");
   }
   var m = /[?&]bereich=([a-z]+)/.exec(location.search), area = m && AREAS[m[1]] ? m[1] : store.get("area", "tools");
   if (!AREAS[area]) { area = "tools"; }
@@ -260,14 +264,15 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     var id = " " + idOf(a) + " ";
     return flt === "online" ? ONLINE.indexOf(id) >= 0 : flt === "zweit" ? LOCAL2.indexOf(id) >= 0 : flt === "rang" ? RANKED.indexOf(id) >= 0 : flt === "offline" ? NEEDS_NET.indexOf(id) < 0 : true;
   }
+  for (fi = 0; fi < FILTERS.length; fi++) { fh += '<button type="button" data-f="' + FILTERS[fi][0] + '">' + FILTERS[fi][1] + "</button>"; }
+  $("#flt").innerHTML = fh;
   function drawFilters() {
-    var h2 = "", k;
-    for (k = 0; k < FILTERS.length; k++) { h2 += '<button type="button" data-f="' + FILTERS[k][0] + '" aria-pressed="' + (FILTERS[k][0] === flt) + '">' + FILTERS[k][1] + "</button>"; }
-    $("#flt").innerHTML = h2;
+    var b = $$("#flt button"), k;
+    for (k = 0; k < b.length; k++) { b[k].setAttribute("aria-pressed", b[k].getAttribute("data-f") === flt ? "true" : "false"); }
   }
   $("#flt").onclick = function (e) {
     var b = closest(e.target || e.srcElement, "button"); if (!b || !b.getAttribute("data-f")) { return; }
-    flt = b.getAttribute("data-f"); store.set("home.filter", flt); drawFilters(); filter();
+    flt = b.getAttribute("data-f"); store.set("home.filter", flt); drawFilters(); gleite(filter);
   };
   drawFilters();
   themeCss(function (t) { return "html.d-metro #flt button[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + "}"; });
@@ -282,7 +287,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     $("#viewBtn").innerHTML = v === "grid" ? ICON_LIST : ICON_GRID;
     $("#viewBtn").setAttribute("aria-label", v === "grid" ? "Als Liste anzeigen" : "Als Kacheln anzeigen");
   }
-  $("#viewBtn").onclick = function () { view = (view || (metro() ? "grid" : "list")) === "grid" ? "list" : "grid"; store.set("home.view", view); applyView(); };
+  $("#viewBtn").onclick = function () { view = (view || (metro() ? "grid" : "list")) === "grid" ? "list" : "grid"; store.set("home.view", view); Gleiten.blende(applyView); };
   applyView();
   function filter() {
     var q = $("#q").value.replace(/^\s+|\s+$/g, "").toLowerCase(), n = 0, j, hit, g;
@@ -296,7 +301,22 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     $("#noHit").hidden = n > 0;
     $("#noHit").style.display = n > 0 ? "none" : "";
   }
+  /* Alles, was sich beim Umschalten verschiebt, gleitet an seinen neuen Platz (assets/gleiten.js); im IE11 springt es wie bisher */
+  function teile() {
+    var o = [["sub-" + area, "#areaSub"], ["such", ".qrow"], ["flt", "#flt"], ["leer", "#noHit"]], l = [], g = $$("#toolList .home-group"), t, a, b;
+    for (a = 0; a < o.length; a++) { l.push({ k: o[a][0], el: $(o[a][1]) }); }
+    for (a = 0; a < g.length; a++) {
+      t = $$("h2,.tool", g[a]);
+      for (b = 0; b < t.length; b++) { l.push({ k: (g[a].id || g[a].getAttribute("data-g")) + "/" + (t[b].getAttribute("href") || ""), el: t[b] }); }
+    }
+    return l;
+  }
+  function gleite(tun, von, halt) { Gleiten.los({ box: $("#toolList"), klasse: "home-group", liste: teile, tun: tun, von: von, halt: halt }); }
   function setArea(a, push) {
+    /* Neue Kacheln kommen von der Seite, auf der ihr Reiter liegt */
+    if (push) { gleite(function () { showArea(a, push); }, a === area ? 0 : a === "spiele" ? 14 : -14); } else { showArea(a, push); }
+  }
+  function showArea(a, push) {
     area = a; store.set("area", a);
     for (var k = 0; k < tabs.length; k++) {
       var on = tabs[k].getAttribute("data-a") === a;
@@ -304,7 +324,7 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     }
     // Metro-Pivot auf schmalen Bildschirmen: gewählten Bereich an den Anfang rollen
     var box = $("#areas"), cur = $('#areas a[data-a="' + a + '"]');
-    box.scrollLeft = cur ? cur.offsetLeft - box.offsetLeft : 0;
+    Gleiten.rolle(box, cur ? cur.offsetLeft - box.offsetLeft : 0, !push);
     $("#areaSub").innerHTML = AREAS[a];
     if (push && history.replaceState) { try { history.replaceState(null, "", "?bereich=" + a); } catch (e) {} }
     filter();
@@ -347,13 +367,20 @@ html.d-metro #toolList.v-list .home-group .tool .d { display: block; font-size: 
     if (!t) { return; }
     if (e.preventDefault) { e.preventDefault(); } else { e.returnValue = false; }
     if (e.stopPropagation) { e.stopPropagation(); }
-    toast(toggleFav(t.getAttribute("data-fav")) ? "Zu den Favoriten hinzugefügt" : "Aus den Favoriten entfernt");
-    drawFavs();
+    var id = t.getAttribute("data-fav"), g = closest(t, ".home-group"), key = "", l = teile(), k;
+    for (k = 0; k < l.length; k++) { if (l[k].el === closest(t, ".tool")) { key = l[k].k; } }
+    toast(toggleFav(id) ? "Zu den Favoriten hinzugefügt" : "Aus den Favoriten entfernt");
+    gleite(drawFavs, 0, function () {
+      /* Sind die Favoriten nach oben aus dem Bild gerollt, bleibt die angetippte Kachel stehen, statt weggeschoben zu werden */
+      var zu = favBox.style.display === "none", rand = (zu ? $("#toolList") : favBox).getBoundingClientRect();
+      return g !== favBox && (zu ? rand.top : rand.bottom) < 0 ? key : null;
+    });
+    if (g !== favBox) { Gleiten.plopp(t); }
   };
   for (i = 0; i < list.length; i++) { star(list[i]); }
   var filter0 = filter;
   filter = function () { filter0(); drawFavs(); };
-  $("#q").oninput = filter;
+  $("#q").oninput = function () { gleite(filter); };
   setArea(area, false);
   var ov = $("#iconOv");
   $("#iconBtn").onclick = function () { ov.className = "show"; };
