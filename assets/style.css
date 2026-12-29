@@ -6,7 +6,8 @@
 html, body { margin: 0; padding: 0; }
 /* Platz der Bildlaufleiste freihalten, damit die Seite nicht rückt, sobald ihr Inhalt länger oder kürzer als der Bildschirm wird (nur neue Browser) */
 html.gleitet { scrollbar-gutter: stable; }
-html.gleitet.fs { scrollbar-gutter: auto; }
+@media all and (-ms-high-contrast: none), all and (-ms-high-contrast: active) { html.gleitet { overflow-y: scroll; } }   /* IE11 */
+html.gleitet.fs { scrollbar-gutter: auto; overflow-y: auto; }
 /* IE kennt <main> nicht und stellt es inline dar (clientWidth = 0) */
 main { display: block; }
 body { font: 16px/1.5 "Segoe WP", "Segoe UI", Roboto, Arial, sans-serif; background: #111316; color: #e6e8eb; -ms-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
