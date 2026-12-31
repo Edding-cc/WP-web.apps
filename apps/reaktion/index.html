@@ -87,6 +87,11 @@
   }
   onPress(pad, tap);
   document.addEventListener("keydown", function (e) { if (e.keyCode === 32 || e.keyCode === 13) { e.preventDefault(); tap(); } }, false);
+  /* Spielanleitung offen: laufenden Versuch abbrechen, er zählt nicht */
+  window.addEventListener("anleitung", function () {
+    if (!Anleitung.offen || (state !== "wait" && state !== "go")) { return; }
+    clearTimeout(timer); state = "early"; show("", "Angehalten", "Tippe, um diesen Versuch zu wiederholen");
+  }, false);
   $("#rRestart").onclick = function () { clearTimeout(timer); tries = []; state = "idle"; show("", "Start", "Tippe hier, um zu beginnen"); hud(); };
   $("#rClear").onclick = function () { rec = { avg: 0, top: 0 }; store.set("react.rec", rec); hud(); };
   hud();
