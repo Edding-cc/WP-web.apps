@@ -117,6 +117,12 @@
   };
   document.addEventListener("keydown", function (e) { if (e.keyCode >= 49 && e.keyCode <= 52) { press(e.keyCode - 49); } }, false);
   window.onresize = size;
+  /* Spielanleitung offen: Folge anhalten und danach noch einmal von vorn zeigen */
+  var halt = "";
+  window.addEventListener("anleitung", function () {
+    if (Anleitung.offen) { halt = phase === "show" || phase === "wait" ? phase : ""; if (halt) { clearTimers(); phase = "halt"; for (var k = 0; k < pads.length; k++) { pads[k].className = "dim"; } } }
+    else if (halt && phase === "halt") { if (halt === "wait") { next(); } else { show(); } }
+  }, false);
   size(); hud();
 })();
 </script>
