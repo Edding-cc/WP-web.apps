@@ -111,7 +111,7 @@
     if (!wrap) { ctx.strokeStyle = t.bd; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, W - 2); }
     if (food) { ctx.fillStyle = t.err; ctx.beginPath(); ctx.arc((food[0] + 0.5) * px, (food[1] + 0.5) * px, px * 0.38, 0, Math.PI * 2); ctx.fill(); }
     if (!snake) { return; }
-    for (i = snake.length - 1; i >= 0; i--) { cell(snake[i][0], snake[i][1], 1, i ? t.ac : (dead ? t.err : t.tx)); }
+    for (i = snake.length - 1; i >= 0; i--) { cell(snake[i][0], snake[i][1], 1, i ? t.act : (dead ? t.err : t.tx)); }
   }
 
   onSwipe($("#sBoard"), turn, 16);

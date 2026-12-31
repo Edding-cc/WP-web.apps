@@ -119,7 +119,7 @@
       ctx.fillStyle = br.hp > 1 ? mix(ROWC[br.r % 8], "#000000", 0.6) : ROWC[br.r % 8];
       roundRect(br.x, br.y, BW, BH, 3);
     }
-    ctx.fillStyle = t.ac; roundRect(px - PW / 2, PY, PW, PH, 4);
+    ctx.fillStyle = t.act; roundRect(px - PW / 2, PY, PW, PH, 4);
     ctx.fillStyle = t.tx; ctx.beginPath(); ctx.arc(ball.x, ball.y, BR, 0, Math.PI * 2); ctx.fill();
     if (msg) {
       ctx.fillStyle = t.dark ? "rgba(0,0,0,.55)" : "rgba(255,255,255,.75)"; ctx.fillRect(0, WH / 2 - 26, WW, 44);

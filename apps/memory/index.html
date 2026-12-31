@@ -45,7 +45,7 @@
   var pairs = store.get("mem.size", 8), players = store.get("mem.pl", 1), best = store.get("mem.best", {});
   var deck, open, lock, moves, found, t0, timer, turn, pts, started;
 
-  themeCss(function (t) { return "#mg .k{background:" + mix(t.ac, t.sf2, t.dark ? 0.55 : 0.75) + ";color:" + t.tx + "}#mg .k.up{background:" + t.sf2 + ";box-shadow:inset 0 0 0 2px " + t.bd + "}"; });
+  themeCss(function (t) { return "#mg .k{background:" + mix(t.act, t.sf2, t.dark ? 0.55 : 0.75) + ";color:" + t.tx + "}#mg .k.up{background:" + t.sf2 + ";box-shadow:inset 0 0 0 2px " + t.bd + "}"; });
 
   function cols() { return pairs === 8 ? 4 : pairs === 10 ? 4 : 4; }
   function newGame() {

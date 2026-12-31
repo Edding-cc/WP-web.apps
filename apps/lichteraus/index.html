@@ -36,7 +36,7 @@
   var N = 5;
   var level = store.get("lights.level", 1), gen, start, cells, user, moves, done;
 
-  themeCss(function (t) { return "#lg button{background:" + t.sf2 + ";box-shadow:inset 0 0 0 1px " + t.bd + "}#lg button.on{background:" + t.ac + ";box-shadow:0 0 12px " + t.ac + "}"; });
+  themeCss(function (t) { return "#lg button{background:" + t.sf2 + ";box-shadow:inset 0 0 0 1px " + t.bd + "}#lg button.on{background:" + t.act + ";box-shadow:0 0 12px " + t.act + "}"; });
 
   function toggle(bd, i) {
     var x = i % N, y = (i - x) / N;
