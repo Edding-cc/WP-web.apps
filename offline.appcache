@@ -1,7 +1,7 @@
 CACHE MANIFEST
 # edding sytes WP 8.1 Version – Offline-Speicher (Application Cache, IE11)
 # Bei JEDER Änderung an einer Datei die Version erhöhen, sonst lädt IE11 nichts Neues.
-# Version 2026-12-31.4
+# Version 2026-12-31.7
 
 CACHE:
 ./
@@ -85,6 +85,7 @@ apps/weristes/anleitung.js
 apps/werwolf/anleitung.js
 apps/western/anleitung.js
 apps/wheelie/anleitung.js
+apps/wortbombe/anleitung.js
 apps/zahlenpaare/anleitung.js
 apps/zielschiessen/anleitung.js
 assets/design.js
@@ -243,6 +244,12 @@ apps/maumau/stil.css
 apps/maumau/karten.js
 apps/maumau/regeln.js
 apps/maumau/maumau.js
+apps/luegenbecher/
+apps/luegenbecher/stil.css
+apps/luegenbecher/bilder.js
+apps/luegenbecher/regeln.js
+apps/luegenbecher/luegenbecher.js
+apps/luegenbecher/anleitung.js
 apps/quiz/
 apps/quiz/stil.css
 apps/quiz/editor.js
@@ -264,6 +271,12 @@ apps/montagsmaler/woerter.js
 apps/montagsmaler/maler.js
 apps/montagsmaler/geraet.js
 apps/montagsmaler/montagsmaler.js
+apps/krakelkette/
+apps/krakelkette/stil.css
+apps/krakelkette/saetze.js
+apps/krakelkette/geraet.js
+apps/krakelkette/krakelkette.js
+apps/krakelkette/anleitung.js
 apps/drumherum/
 apps/drumherum/stil.css
 apps/drumherum/karten.js
@@ -277,6 +290,10 @@ apps/funkspruch/stil.css
 apps/funkspruch/woerter.js
 apps/funkspruch/funkspruch.js
 apps/funkspruch/anleitung.js
+apps/wortbombe/
+apps/wortbombe/stil.css
+apps/wortbombe/folgen.js
+apps/wortbombe/wortbombe.js
 apps/werwolf/
 apps/werwolf/werwolf.js
 apps/ultimate/
