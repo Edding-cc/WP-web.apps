@@ -505,7 +505,7 @@
      und eigene Klänge (SND.fx) bleiben still. Ein/Aus und Lautstärke wie dort (Schlüssel wp.snd = {on, vol}; Standard an, Mittel).
      Gleiche Schnittstelle: SND.play(name, {delay, vol, n}), SND.end(true|false|null), SND.pen() (still), SND.fx() (still). */
   var SND_FILES = "abprall alarm aus bonus dran explosion falsch flattern generator hebel hitze karte kassette klick kommt letzte lichtan lichtaus linie los luefteran muenze nachricht niederlage platsch platteraus platterein plop pop punkt ratsche rechneraus reihe remis rochade schach schalter schlag schritt1 schritt2 schuss sekunde sieg sprung stecker stein stimme stroman tasse tick treffer tropfen ventil versenkt wand wasser wischen wuerfel wuerfel2 zisch zug", SND_LOOPS = " summen kaffee ";
-  var SND_APPS = ["spieleabend", "turnier", "bluescreen", "quiz", "montagsmaler", "drumherum", "funkspruch", "stadtland", "maumau", "schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
+  var SND_APPS = ["spieleabend", "turnier", "bluescreen", "quiz", "montagsmaler", "drumherum", "funkspruch", "wortbombe", "stadtland", "maumau", "schach", "dame", "reversi", "mancala", "backgammon", "ludo", "leiter", "tictactoe", "ultimate", "vierreihe",
     "kaesekaestchen", "weristes", "carrom", "stb", "fuenfwuerfel", "schiffe",
     "autoduell", "brokentiles", "gravityrun", "happybirds", "hockey", "kartoffel", "kicker", "mathe", "popitduell", "reflex",
     "saebel", "schlangen", "schleuder", "slotcars", "spikes", "sumo", "symbole", "tauziehen", "taxirennen", "western", "zielschiessen",
@@ -642,6 +642,7 @@
     { id: "montagsmaler", dir: "apps", title: "Montagsmaler" },
     { id: "drumherum", dir: "apps", title: "Drumherum" },
     { id: "funkspruch", dir: "apps", title: "Funkspruch" },
+    { id: "wortbombe", dir: "apps", title: "Wortbombe" },
     { id: "werwolf", dir: "apps", title: "Werwolf" },
     { id: "ultimate", dir: "apps", title: "Ultimate Tic-Tac-Toe" },
     { id: "mancala", dir: "apps", title: "Mancala" },
@@ -817,7 +818,7 @@
    Anleitung.halten(true) hält alles an, was über requestAnimationFrame läuft, bis halten(false) kommt. */
 (function (w, d) {
   var SPIELE = " minesweeper 2048 snake asteroiden bubbles tetris sudoku memory schiebepuzzle tictactoe vierreihe reversi spieleabend turnier imposter " +
-      "stadtland maumau bluescreen quiz montagsmaler drumherum funkspruch werwolf ultimate mancala kaesekaestchen ludo backgammon ssp reflex mathe stb leiter " +
+      "stadtland maumau bluescreen quiz montagsmaler drumherum funkspruch wortbombe werwolf ultimate mancala kaesekaestchen ludo backgammon ssp reflex mathe stb leiter " +
       "kartoffel tauziehen hockey schlangen zielschiessen schleuder slotcars autoduell taxirennen western sumo saebel kicker carrom weristes messer " +
       "wheelie holzfaeller blockpuzzle ringsort tagesaufgabe parkplatz matheheft popit zahlenpaare popitduell happybirds gravityrun spikes " +
       "brokentiles dame symbole animaltower schach schiffe codeknacken galgen mauerbrecher flattervogel farbfolge lichteraus reaktion solitaer " +
