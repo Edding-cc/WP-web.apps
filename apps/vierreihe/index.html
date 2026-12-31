@@ -116,7 +116,7 @@
   function draw() {
     var t = getTheme(), c, r, v, W = cs * C, H = cs * R;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = t.ac; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = t.act; ctx.fillRect(0, 0, W, H);
     for (c = 0; c < C; c++) { for (r = 0; r < R; r++) {
       v = b[c * R + r];
       disc((c + 0.5) * cs, (R - r - 0.5) * cs, v ? COL[v] : t.bg, win && win.indexOf(c * R + r) >= 0 ? (t.dark ? "#ffffff" : "#111111") : null);

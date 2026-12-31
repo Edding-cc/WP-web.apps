@@ -125,7 +125,7 @@
   function bar(el, bits) {
     var r = rating(bits), t = getTheme();
     el.style.width = Math.max(4, Math.min(100, bits / 100 * 100)) + "%";
-    el.style.background = r[2] === "err" ? t.err : r[2] === "ok" ? t.ok : t.ac;
+    el.style.background = r[2] === "err" ? t.err : r[2] === "ok" ? t.ok : t.act;
     return r[0];
   }
   function gen() {

@@ -95,7 +95,7 @@
     ] }
   ];
   var cfg = assign({ d: 0, rev: false, weak: false }, store.get("lk", {})), prog = store.get("lk.prog", {}), queue = [], idx = -1, shown = false;
-  themeCss(function (t) { return "#lc{background:" + t.sf + ";border:1px solid " + t.bd + "}#lc .a{border-top:1px dashed " + t.bd + "}#lc .tag{color:" + t.mu + "}#lBar{background:" + t.ac + "}"; });
+  themeCss(function (t) { return "#lc{background:" + t.sf + ";border:1px solid " + t.bd + "}#lc .a{border-top:1px dashed " + t.bd + "}#lc .tag{color:" + t.mu + "}#lBar{background:" + t.act + "}"; });
   var h = ""; for (var i = 0; i < DECKS.length; i++) { h += '<option value="' + i + '">' + DECKS[i].n + " (" + DECKS[i].c.length + ")</option>"; }
   $("#lDeck").innerHTML = h;
   function key(i) { return cfg.d + ":" + DECKS[cfg.d].c[i][0]; }

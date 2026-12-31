@@ -120,7 +120,7 @@
     f.hidden = false; $("#spPlay").textContent = "Stopp"; i = 0;
     (function step() {
       if (i >= seq.length) { f.style.background = ""; f.hidden = true; playing = 0; $("#spPlay").textContent = "Als Lichtsignal abspielen"; return; }
-      f.style.background = seq[i][0] ? t.ac : t.sf2;
+      f.style.background = seq[i][0] ? t.act : t.sf2;
       playing = setTimeout(step, seq[i][1]); i++;
     })();
   }

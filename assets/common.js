@@ -141,8 +141,8 @@
       ".sub,.muted,.tool .d,h2,.kv dt,.badge,label.fld,.list-item small,.nope li{color:" + t.mu + "}" +
       ".nope b{color:" + t.tx + "}" +
       ".search,input[type=text],input[type=url],input[type=search],input[type=number],input[type=tel],input[type=password],select,textarea{background:" + t.sf + ";border:1px solid " + t.bd + ";color:" + t.tx + "}" +
-      ".search:focus,input:focus,select:focus,textarea:focus{border-color:" + t.ac + "}" +
-      ".tool{background:" + t.sf + ";border:1px solid " + t.bd + ";color:" + t.tx + "}.tool:active{border-color:" + t.ac + "}" +
+      ".search:focus,input:focus,select:focus,textarea:focus{border-color:" + t.act + "}" +
+      ".tool{background:" + t.sf + ";border:1px solid " + t.bd + ";color:" + t.tx + "}.tool:active{border-color:" + t.act + "}" +
       ".tool .ic{background:" + t.acs + ";color:" + t.tx + "}" +
       ".card{background:" + t.sf + ";border:1px solid " + t.bd + "}" +
       ".hint{background:" + t.sf2 + ";color:" + t.mu + "}" +
@@ -165,7 +165,7 @@
       ".stats>div,.result{background:" + t.sf2 + "}.stats span{color:" + t.mu + "}" +
       ".ctl button{background:" + t.sf2 + ";color:" + t.tx + "}.ctl button.ac{background:" + t.ac + ";color:" + t.onac + "}.ctl button.tonal{background:" + t.acs + "}" +
       ".ctl button:active,.ctl button.down{background:" + t.acs + "}" +
-      ".chips button{border:1px solid " + t.bd + ";background:" + t.sf + ";color:" + t.tx + "}.chips button[aria-pressed=\"true\"]{background:" + t.acs + ";border-color:" + t.ac + "}" +
+      ".chips button{border:1px solid " + t.bd + ";background:" + t.sf + ";color:" + t.tx + "}.chips button[aria-pressed=\"true\"]{background:" + t.acs + ";border-color:" + t.act + "}" +
       ".cb{border:2px solid " + t.mu + ";background:none;color:" + t.onac + "}.cb[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + "}" +
       ".tbl td,.tbl th{border-top:1px solid " + t.bd + "}.tbl th{color:" + t.mu + "}" +
       ".ok{color:" + t.ok + "}.bg-sf2{background:" + t.sf2 + "}.bg-acs{background:" + t.acs + "}" +
@@ -202,13 +202,13 @@
       ".btn.text{border-color:transparent}.btn:active,.btn.tonal:active{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + "}" +
       ".btn.danger{background:transparent;border-color:" + t.err + ";color:" + t.err + "}" +
       ".search,input[type=text],input[type=url],input[type=search],input[type=number],input[type=tel],input[type=password],select,textarea{background:" + inBg + ";color:#000;border:2px solid " + (t.dark ? inBg : "#999999") + "}" +
-      ".search:focus,input:focus,select:focus,textarea:focus{background:#fff;border-color:" + t.ac + "}" +
+      ".search:focus,input:focus,select:focus,textarea:focus{background:#fff;border-color:" + t.act + "}" +
       ".seg{border:0;background:none;overflow:visible}.seg button{border:2px solid " + t.tx + ";margin:0 8px 8px 0;text-transform:lowercase}" +
       ".seg button[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + ";font-weight:400}" +
       ".tg{border-radius:0;background:transparent;border:2px solid " + t.tx + ";width:50px;height:24px;-ms-flex:0 0 50px;flex:0 0 50px}" +
       ".tg:after{border-radius:0;top:2px;left:2px;width:12px;height:16px;background:" + t.tx + "}" +
       ".tg[aria-pressed=\"true\"]{background:" + t.ac + "}.tg[aria-pressed=\"true\"]:after{left:32px}" +
-      ".hint{background:none;border-left:3px solid " + t.ac + ";padding:6px 12px}" +
+      ".hint{background:none;border-left:3px solid " + t.act + ";padding:6px 12px}" +
       ".ui-switch{border:0;background:none;overflow:visible;white-space:normal}.ui-switch button{border:2px solid " + t.tx + ";margin:0 8px 8px 0;text-transform:lowercase}" +
       ".ui-switch button[aria-pressed=\"true\"]{background:" + t.ac + ";border-color:" + t.ac + ";color:" + t.onac + ";font-weight:400}.ui-std{display:none}" +
       /* Bereiche wie ein Pivot unter Windows Phone */
